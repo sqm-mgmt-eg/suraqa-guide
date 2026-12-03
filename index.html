@@ -66,7 +66,7 @@ header.brand .tag{
   font-weight:600;opacity:.95;
 }
 .menu-btn{
-  position:absolute;top:14px;left:0;width:42px;height:42px;border-radius:50%;
+  position:absolute;top:14px;right:0;left:auto;width:44px;height:44px;border-radius:14px;
   display:flex;align-items:center;justify-content:center;
   border:1px solid rgba(230,182,133,.35);color:var(--gold);background:rgba(255,255,255,.04);
 }
@@ -479,7 +479,7 @@ body{padding-bottom:16px}
 <div class="wrap">
   <header class="brand">
     <button class="menu-btn" id="menuBtn" aria-label="خيارات">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6.5h16"/><path d="M4 12h16"/><path d="M4 17.5h16"/></svg>
     </button>
     <img class="lockup" id="lockup" alt="سُراقَة للعطور">
     <p class="tag" id="tagline">دليل العطور والأسعار</p>
@@ -924,6 +924,34 @@ function norm(s){
     .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
     .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
     .replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/\s+/g," ").trim();
+}
+function enDigits(v){ return fixDigits(v); }
+var DIG_RE=/[\u0660-\u0669\u06F0-\u06F9]/;
+function enDigitsIn(node){
+  if(!node) return;
+  if(node.nodeType===3){ if(DIG_RE.test(node.nodeValue||"")) node.nodeValue=fixDigits(node.nodeValue); return; }
+  if(node.nodeType!==1) return;
+  if(node.tagName==="SCRIPT"||node.tagName==="STYLE") return;
+  var w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT,null),n,list=[];
+  while((n=w.nextNode())){ if(DIG_RE.test(n.nodeValue||"")) list.push(n); }
+  for(var i=0;i<list.length;i++) list[i].nodeValue=fixDigits(list[i].nodeValue);
+}
+function watchDigits(){
+  enDigitsIn(document.body);
+  try{
+    var ob=new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){
+        var m=muts[i];
+        if(m.type==="characterData"){ if(m.target&&DIG_RE.test(m.target.nodeValue||"")) m.target.nodeValue=fixDigits(m.target.nodeValue); }
+        else if(m.addedNodes){ for(var j=0;j<m.addedNodes.length;j++) enDigitsIn(m.addedNodes[j]); }
+      }
+    });
+    ob.observe(document.body,{childList:true,subtree:true,characterData:true});
+  }catch(e){}
+  document.addEventListener("input",function(e){
+    var t=e.target;
+    if(t&&t.tagName==="INPUT"&&t.type!=="password"&&DIG_RE.test(t.value||"")) t.value=fixDigits(t.value);
+  },true);
 }
 function numOnly(v){
   v=fixDigits(v).replace(/[^\d.]/g,"");
@@ -2690,6 +2718,7 @@ function boot(){
   }).catch(function(){ return null; }).then(function(){
     var lk=$("#lockup"); if(lk){ lk.src=$("#splash img").src; }
     v4Mount();
+    watchDigits();
     render(); renderOrders(); renderReports();
     showTab("d");
     setTimeout(hideSplash,520);
