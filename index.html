@@ -452,6 +452,24 @@ body{padding-bottom:78px}
   .view[hidden]{display:none!important}
   .profcard,.rcard,.calcbox{border-color:#ccc!important;box-shadow:none!important}
 }
+
+/* ===== side drawer (RTL, from the right) ===== */
+.tabs{display:none!important}
+body{padding-bottom:16px}
+#menuOverlay.drawer{align-items:stretch;justify-content:flex-start;padding:0}
+#menuOverlay.drawer .sheet{
+  width:min(84%,320px);max-width:320px;height:100%;max-height:100%;
+  border-radius:22px 0 0 22px;
+  animation:drawerIn .24s cubic-bezier(.2,.85,.25,1);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+@keyframes drawerIn{from{transform:translateX(102%)}to{transform:translateX(0)}}
+#menuOverlay.drawer .sheet-head{padding:16px 16px 12px;border-bottom:1px solid rgba(230,182,133,.35)}
+#menuOverlay.drawer .sheet-body{padding:10px 14px 26px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#menuOverlay.drawer .menu-item{min-height:52px;padding:14px 6px;border-radius:12px;border-bottom:1px solid rgba(230,182,133,.22)}
+#menuOverlay.drawer .menu-item.on{background:rgba(230,182,133,.20)}
+#menuOverlay.drawer .menu-item.on .t{color:var(--green-deep)}
+.drawer-sec{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--gold-d);margin:14px 6px 6px}
 </style>
 </head>
 <body>
@@ -646,6 +664,19 @@ body{padding-bottom:78px}
       </button>
     </div>
     <div class="sheet-body">
+      <div class="drawer-sec">الأقسام</div>
+      <button class="menu-item" data-goto="p">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v2.5h-4z"/><path d="M9 4.5h6l1.2 3.2c.2.5.3 1 .3 1.6V19a2.5 2.5 0 0 1-2.5 2.5h-4A2.5 2.5 0 0 1 7.5 19V9.3c0-.6.1-1.1.3-1.6z"/><path d="M7.6 13.5h8.8"/></svg>
+        <span><span class="t">دليل العطور</span><br><span class="s">الأسعار والصور وأحجام كل عطر</span></span>
+      </button>
+      <button class="menu-item" data-goto="o">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z"/><path d="M9.5 9h5"/></svg>
+        <span><span class="t">الطلبات</span><br><span class="s">تسجيل الأوردرات وحالاتها والتكاليف</span></span>
+      </button>
+      <button class="menu-item" data-goto="r">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+        <span><span class="t">التقارير</span><br><span class="s">أرباح ومبيعات بالفترات + تصدير</span></span>
+      </button>
       <button class="menu-item" data-goto="d">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>
         <span><span class="t">لوحة التحكم</span><br><span class="s">مبيعات وأرباح اليوم، التنبيهات، آخر الطلبات</span></span>
@@ -682,6 +713,7 @@ body{padding-bottom:78px}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
         <span><span class="t">كلمة السر</span><br><span class="s">قفل البرنامج على الجهاز ده</span></span>
       </button>
+      <div class="drawer-sec">الإعدادات والنسخ</div>
       <button class="menu-item" id="costBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
         <span><span class="t">إعدادات التكاليف</span><br><span class="s">أسعار الاستيكر والكرتونة والشنطة والتغليف وغيرها</span></span>
@@ -1910,6 +1942,9 @@ function showTab(which){
     var b=document.getElementById(id); if(b) b.classList.toggle("on",map[id]===which);
   });
   var tg=$("#tagline"); if(tg) tg.textContent=VIEWS[which].tag;
+  [].slice.call(document.querySelectorAll("#menuOverlay [data-goto]")).forEach(function(b){
+    b.classList.toggle("on", b.dataset.goto===which);
+  });
   window.scrollTo(0,0);
   if(VIEWS[which].render) VIEWS[which].render();
 }
@@ -2510,6 +2545,12 @@ function v4Mount(){
   });
 
   var td=$("#tabD"); if(td) td.addEventListener("click",function(){ showTab("d"); });
+  var mo=$("#menuOverlay");
+  if(mo){
+    mo.classList.add("drawer");
+    var dsh=mo.querySelector(".sheet"); if(dsh) dsh.classList.add("drawer-sheet");
+    var mb=$("#menuBtn"); if(mb) mb.setAttribute("aria-label","القائمة");
+  }
   VIEWS.p={el:"viewP",tag:"دليل العطور والأسعار",render:render};
   VIEWS.o={el:"viewO",tag:"إدارة الطلبات",render:renderOrders};
   VIEWS.r={el:"viewR",tag:"التقارير والأرباح",render:renderReports};
