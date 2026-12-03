@@ -170,7 +170,7 @@ header.brand .tag{
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes up{from{transform:translateY(22px)}to{transform:translateY(0)}}
 .sheet{
-  width:100%;max-width:600px;background:var(--card);color:var(--ink);
+  width:100%;max-width:600px;min-width:0;background:var(--card);color:var(--ink);
   border-radius:22px 22px 0 0;max-height:94dvh;display:flex;flex-direction:column;
   animation:up .22s ease;overflow:hidden;
 }
@@ -242,6 +242,90 @@ header.brand .tag{
 .menu-item .s{font-size:12px;color:var(--muted)}
 .note{font-size:12.5px;color:var(--muted);line-height:1.7;background:var(--ivory);border-radius:12px;padding:10px 12px;border:1px solid rgba(230,182,133,.5)}
 
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:rgba(1,46,42,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid rgba(230,182,133,.35);
+  display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+}
+.tabs button{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:7px 4px;border-radius:14px;color:rgba(247,241,232,.62);font-size:12px;font-weight:700;
+}
+.tabs button svg{width:22px;height:22px}
+.tabs button.on{color:var(--gold);background:rgba(230,182,133,.10)}
+body{padding-bottom:78px}
+
+/* ---------- orders ---------- */
+.ocard{
+  background:var(--card);border:1px solid rgba(230,182,133,.65);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:14px;color:var(--ink);cursor:pointer;
+}
+.otop{display:flex;align-items:center;gap:8px}
+.oname{margin:0;font-size:18px;font-weight:800;color:var(--green);flex:1;overflow-wrap:anywhere}
+.onum{font-size:12px;font-weight:800;color:var(--gold-d);background:var(--ivory);border:1px solid rgba(230,182,133,.7);border-radius:999px;padding:2px 9px}
+.ochips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ochips .chip{font-weight:700;font-size:12.5px}
+.ofoot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:11px;border-top:1px dashed rgba(230,182,133,.55)}
+.ocount{font-size:13px;font-weight:700;color:var(--muted)}
+.ototal{font-size:19px;font-weight:800;color:var(--green)}
+.ototal small{font-size:12px;font-weight:700;color:var(--gold-d)}
+
+.ototalbox{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--green);color:var(--ivory);border-radius:16px;padding:14px 16px;margin:14px 0 4px;
+  border:1.5px solid var(--gold);
+}
+.ototalbox .lb{font-size:14px;font-weight:800;color:var(--gold);letter-spacing:.04em}
+.ototalbox .vl{font-size:24px;font-weight:800}
+.ototalbox .vl small{font-size:13px;font-weight:700;color:var(--gold);margin-inline-start:4px}
+
+.oitem{
+  border:1.5px solid rgba(230,182,133,.85);border-radius:15px;background:var(--ivory);
+  padding:10px 12px 12px;margin-bottom:10px;
+}
+.oitem-top{display:flex;align-items:center;gap:8px}
+.oitem-top input{
+  flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);
+  font-size:16px;font-weight:700;padding:4px 0;
+}
+.oitem-top input::placeholder{color:#A9B4AE;font-weight:600}
+.oitem-top .oi-del{
+  width:30px;height:30px;border-radius:9px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  color:var(--danger);background:rgba(168,67,47,.07);border:1px solid rgba(168,67,47,.3);font-size:18px;line-height:1;
+}
+.oitem-bot{display:grid;grid-template-columns:34% minmax(0,1fr);gap:8px;margin-top:8px}
+.oitem-bot select{
+  width:100%;min-width:0;border:1px solid rgba(230,182,133,.9);background:#fff;border-radius:11px;
+  color:var(--green);font-weight:800;font-size:15px;padding:0 8px;height:44px;outline:0;
+}
+.oitem-bot .inp{min-width:0;width:auto;height:44px;background:#fff}
+.oitem-bot .inp input{width:100%;min-width:0;font-size:16px;font-weight:700;color:var(--green)}
+.payrow{display:flex;flex-wrap:wrap;gap:7px}
+.payrow button{
+  font-size:13.5px;font-weight:800;color:var(--green);background:var(--ivory);
+  border:1.5px solid rgba(230,182,133,.85);border-radius:999px;padding:8px 14px;
+}
+.payrow button.on{background:var(--green);color:var(--ivory);border-color:var(--green)}
+.addline{
+  width:100%;height:48px;border-radius:14px;border:1.5px dashed rgba(230,182,133,.9);
+  background:rgba(230,182,133,.10);color:var(--green);font-weight:800;font-size:15px;
+  display:flex;align-items:center;justify-content:center;gap:7px;margin-top:2px;
+}
+.dl{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px 0;border-bottom:1px dashed rgba(230,182,133,.5);font-size:14.5px;color:var(--ink)}
+.dl:last-child{border-bottom:0}
+.dl .k{color:var(--muted);font-weight:700}
+.dl .v{font-weight:800;color:var(--green);text-align:left;overflow-wrap:anywhere}
+.ditems{margin:6px 0 0}
+.ditem{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed rgba(230,182,133,.5)}
+.ditem:last-child{border-bottom:0}
+.ditem .nm{flex:1;font-weight:800;color:var(--ink);font-size:15px;overflow-wrap:anywhere}
+.ditem .sz{font-size:12px;font-weight:800;color:var(--gold-d);background:var(--ivory);border:1px solid rgba(230,182,133,.7);border-radius:999px;padding:2px 8px}
+.ditem .pr{font-weight:800;color:var(--green);font-size:15px;min-width:74px;text-align:left}
+.sub{font-size:13px;font-weight:800;color:var(--gold-d);letter-spacing:.06em;margin:16px 0 4px}
+
 /* toast */
 #toast{
   position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));right:50%;transform:translate(50%,20px);
@@ -263,9 +347,10 @@ header.brand .tag{
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg>
     </button>
     <img class="lockup" id="lockup" alt="سُراقَة للعطور">
-    <p class="tag">دليل العطور والأسعار</p>
+    <p class="tag" id="tagline">دليل العطور والأسعار</p>
   </header>
 
+  <section class="view" id="viewP">
   <div class="toolbar">
     <div class="search" id="searchWrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
@@ -292,7 +377,47 @@ header.brand .tag{
     <h3 id="emptyTitle">لسه مفيش عطور</h3>
     <p id="emptySub">ابدأ بإضافة أول عطر من زرار «إضافة عطر جديد».</p>
   </div>
+  </section>
+
+  <section class="view" id="viewO" hidden>
+    <div class="toolbar">
+      <div class="search" id="osearchWrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+        <input id="oq" type="search" inputmode="search" autocomplete="off" placeholder="ابحث باسم العميل أو رقم الهاتف">
+        <button class="clr" id="oclr" aria-label="مسح البحث">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="add-row">
+        <button class="btn btn-gold" id="newOrderBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          طلب جديد
+        </button>
+      </div>
+    </div>
+
+    <main class="list" id="olist"></main>
+
+    <div class="empty" id="oempty" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z"/>
+      </svg>
+      <h3 id="oemptyTitle">لسه مفيش طلبات</h3>
+      <p id="oemptySub">سجّل أول طلب من زرار «طلب جديد».</p>
+    </div>
+  </section>
 </div>
+
+<nav class="tabs">
+  <button id="tabP" class="on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v2.5h-4z"/><path d="M9 4.5h6l1.2 3.2c.2.5.3 1 .3 1.6V19a2.5 2.5 0 0 1-2.5 2.5h-4A2.5 2.5 0 0 1 7.5 19V9.3c0-.6.1-1.1.3-1.6z"/></svg>
+    دليل العطور
+  </button>
+  <button id="tabO">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z"/><path d="M9.5 8h5M9.5 12h5"/></svg>
+    إدارة الطلبات
+  </button>
+</nav>
 
 <!-- add / edit sheet -->
 <div class="overlay" id="sheetOverlay" hidden>
@@ -367,7 +492,7 @@ header.brand .tag{
 <div class="overlay" id="menuOverlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true">
     <div class="sheet-head">
-      <h2>نسخة احتياطية</h2>
+      <h2>نسخة احتياطية (عطور + طلبات)</h2>
       <button class="icon-btn" id="menuClose" aria-label="إغلاق">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -375,19 +500,84 @@ header.brand .tag{
     <div class="sheet-body">
       <button class="menu-item" id="exportBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>
-        <span><span class="t">تنزيل نسخة احتياطية</span><br><span class="s">ملف فيه كل العطور والصور والأسعار</span></span>
+        <span><span class="t">تنزيل نسخة احتياطية</span><br><span class="s">ملف فيه العطور والصور والأسعار وكل الطلبات</span></span>
       </button>
       <button class="menu-item" id="importBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M7.5 13.5L12 9l4.5 4.5"/><path d="M4 7V4.5A1.5 1.5 0 0 1 5.5 3h13A1.5 1.5 0 0 1 20 4.5V7"/></svg>
-        <span><span class="t">استعادة من نسخة</span><br><span class="s">يضيف العطور اللي في الملف، وبيحدّث الموجود</span></span>
+        <span><span class="t">استعادة من نسخة</span><br><span class="s">يضيف العطور والطلبات اللي في الملف، وبيحدّث الموجود</span></span>
       </button>
       <p class="note" style="margin-top:14px">
-        البيانات محفوظة على الجهاز ده لوحده. لو غيّرت الموبايل أو مسحت البرنامج، استخدم نسخة احتياطية واستعادة. مفيش مزامنة تلقائية بين الأجهزة.
+        العطور والطلبات محفوظين على الجهاز ده لوحده، جوه البرنامج. مش بيترفعوا على الإنترنت ومش بيتزامنوا لوحدهم بين الأجهزة. لو مسحت بيانات المتصفح أو غيّرت الموبايل: نزّل نسخة احتياطية الأول، وبعدين استخدم «استعادة من نسخة» في الجهاز الجديد. النسخة الاحتياطية هي الطريقة الوحيدة لنقل البيانات بين الأجهزة.
       </p>
       <p class="note" style="margin-top:10px" id="storageNote"></p>
     </div>
   </div>
 </div>
+
+
+<!-- order form -->
+<div class="overlay" id="oformOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2 id="oformTitle">طلب جديد</h2>
+      <button class="icon-btn" id="oformClose" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <label for="oName">اسم العميل</label>
+        <div class="inp"><input id="oName" type="text" placeholder="اسم العميل" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="oPhone">رقم الهاتف</label>
+        <div class="inp"><input id="oPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="oAddr">العنوان بالتفصيل</label>
+        <div class="inp"><input id="oAddr" type="text" placeholder="المحافظة، المدينة، الشارع، رقم العمارة" autocomplete="off"></div>
+      </div>
+
+      <div class="sec-title">العطور المطلوبة</div>
+      <div id="oItems"></div>
+      <button class="addline" id="oAddItem" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        إضافة عطر آخر
+      </button>
+
+      <div class="ototalbox">
+        <span class="lb">إجمالي الطلب</span>
+        <span class="vl"><span id="oTotalV">0</span><small>ج.م</small></span>
+      </div>
+
+      <div class="sec-title">طريقة الدفع</div>
+      <div class="payrow" id="oPay"></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn-save" id="oSave">حفظ الطلب</button>
+      <button class="btn-ghost" id="oCancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- order details -->
+<div class="overlay" id="odetailOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2 id="odTitle">تفاصيل الطلب</h2>
+      <button class="icon-btn" id="odClose" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="odBody"></div>
+    <div class="sheet-foot">
+      <button class="btn-save" id="odEdit">تعديل الطلب</button>
+      <button class="btn-danger" id="odDelete">حذف</button>
+    </div>
+  </div>
+</div>
+
+<datalist id="perfumeList"></datalist>
 
 <input id="importFile" type="file" accept="application/json,.json" class="sr">
 <div id="toast" role="status"></div>
@@ -397,8 +587,9 @@ header.brand .tag{
 "use strict";
 
 var SIZES=[5,10,20,30,55,100];
-var DB_NAME="suraqa_perfume_guide", STORE="perfumes", LS_KEY="suraqa_perfumes_v1";
-var db=null, useLS=false, items=[], editingId=null, formImage=null, formImageTouched=false;
+var DB_NAME="suraqa_perfume_guide", STORE="perfumes", OSTORE="orders", LS_KEY="suraqa_perfumes_v1", LS_ORDERS="suraqa_orders_v1";
+var db=null, useLS=false, items=[], orders=[], editingId=null, formImage=null, formImageTouched=false;
+var editingOrder=null, oitems=[], opay="";
 
 /* ---------- helpers ---------- */
 function $(s,r){return (r||document).querySelector(s);}
@@ -440,8 +631,11 @@ function openDB(){
   return new Promise(function(res,rej){
     if(!("indexedDB" in window)) return rej(new Error("no idb"));
     var r;
-    try{ r=indexedDB.open(DB_NAME,1); }catch(e){ return rej(e); }
-    r.onupgradeneeded=function(){ var d=r.result; if(!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE,{keyPath:"id"}); };
+    try{ r=indexedDB.open(DB_NAME,2); }catch(e){ return rej(e); }
+    r.onupgradeneeded=function(){ var d=r.result;
+      if(!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE,{keyPath:"id"});
+      if(!d.objectStoreNames.contains(OSTORE)) d.createObjectStore(OSTORE,{keyPath:"id"});
+    };
     r.onsuccess=function(){ res(r.result); };
     r.onerror=function(){ rej(r.error||new Error("idb error")); };
     r.onblocked=function(){ rej(new Error("idb blocked")); };
@@ -737,7 +931,7 @@ $("#menuClose").addEventListener("click",function(){ $("#menuOverlay").hidden=tr
 $("#menuOverlay").addEventListener("click",function(e){ if(e.target===this) this.hidden=true; });
 
 $("#exportBtn").addEventListener("click",function(){
-  var data={app:"suraqa-perfume-guide",version:1,exportedAt:new Date().toISOString(),perfumes:items};
+  var data={app:"suraqa-perfume-guide",version:2,exportedAt:new Date().toISOString(),perfumes:items,orders:orders};
   var blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
   var a=document.createElement("a");
   var d=new Date();
@@ -756,9 +950,10 @@ $("#importFile").addEventListener("change",function(){
     var obj;
     try{ obj=JSON.parse(fr.result); }catch(e){ toast("الملف مش صالح"); return; }
     var list=(obj&&obj.perfumes)||(Array.isArray(obj)?obj:null);
-    if(!list||!list.length){ toast("مفيش عطور في الملف"); return; }
-    var added=0, updated=0, chain=Promise.resolve();
-    list.forEach(function(p){
+    var olist=(obj&&obj.orders)||[];
+    if((!list||!list.length)&&(!olist||!olist.length)){ toast("مفيش بيانات في الملف"); return; }
+    var added=0, updated=0, oadded=0, oupdated=0, chain=Promise.resolve();
+    (list||[]).forEach(function(p){
       if(!p||!p.name) return;
       var rec={
         id:p.id||uid(), name:String(p.name),
@@ -770,14 +965,316 @@ $("#importFile").addEventListener("change",function(){
       if(ex) updated++; else added++;
       chain=chain.then(function(){ return persist(rec); });
     });
+    (olist||[]).forEach(function(o){
+      if(!o||!o.customer||!o.customer.name) return;
+      var rec={id:o.id||uid(),no:o.no||nextOrderNo(),
+        customer:{name:String(o.customer.name),phone:o.customer.phone||"",address:o.customer.address||""},
+        items:(o.items||[]).map(function(it){return {name:String(it.name||""),size:String(it.size||""),price:String(it.price||"")};}),
+        payment:o.payment||PAYMENTS[0], total:o.total||0,
+        createdAt:o.createdAt||Date.now(), updatedAt:Date.now()};
+      var exo=orders.find(function(x){return x.id===rec.id;});
+      if(exo) oupdated++; else oadded++;
+      chain=chain.then(function(){ return persistOrder(rec); });
+    });
     chain.then(function(){
-      render(); $("#menuOverlay").hidden=true;
-      toast("تمت الاستعادة: "+added+" جديد، "+updated+" محدّث");
+      render(); renderOrders(); $("#menuOverlay").hidden=true;
+      toast("تمت الاستعادة: "+(added+oadded)+" جديد، "+(updated+oupdated)+" محدّث");
     }).catch(function(){ toast("حصلت مشكلة في الاستعادة"); });
   };
   fr.readAsText(f);
   this.value="";
 });
+
+
+/* ================= ORDERS ================= */
+var PAYMENTS=["الدفع عند الاستلام","نقداً","إنستا باي","تحويل إلكتروني"];
+var OSIZES=[30,50,100];
+var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+
+function idbAllOrders(){
+  return new Promise(function(res,rej){
+    var tx=db.transaction(OSTORE,"readonly"), rq=tx.objectStore(OSTORE).getAll();
+    rq.onsuccess=function(){ res(rq.result||[]); };
+    rq.onerror=function(){ rej(rq.error); };
+  });
+}
+function idbPutOrder(o){
+  return new Promise(function(res,rej){
+    var tx=db.transaction(OSTORE,"readwrite"), rq=tx.objectStore(OSTORE).put(o);
+    rq.onsuccess=function(){ res(); }; rq.onerror=function(){ rej(rq.error); };
+  });
+}
+function idbDelOrder(id){
+  return new Promise(function(res,rej){
+    var tx=db.transaction(OSTORE,"readwrite"), rq=tx.objectStore(OSTORE).delete(id);
+    rq.onsuccess=function(){ res(); }; rq.onerror=function(){ rej(rq.error); };
+  });
+}
+function lsOrders(){ try{ return JSON.parse(localStorage.getItem(LS_ORDERS)||"[]"); }catch(e){ return []; } }
+function lsSaveOrders(){ try{ localStorage.setItem(LS_ORDERS,JSON.stringify(orders)); return true; }catch(e){ return false; } }
+
+function persistOrder(o){
+  var i=orders.findIndex(function(x){return x.id===o.id;});
+  if(i>-1) orders[i]=o; else orders.push(o);
+  if(useLS) return Promise.resolve(lsSaveOrders());
+  return idbPutOrder(o);
+}
+function removeOrder(id){
+  orders=orders.filter(function(x){return x.id!==id;});
+  if(useLS) return Promise.resolve(lsSaveOrders());
+  return idbDelOrder(id);
+}
+function orderTotal(o){
+  var t=0; (o.items||[]).forEach(function(it){ var v=parseFloat(it.price); if(!isNaN(v)) t+=v; }); return t;
+}
+function money(n){
+  var v=Math.round((n||0)*100)/100;
+  var s=String(v);
+  var parts=s.split(".");
+  parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  return parts.join(".");
+}
+function fmtDate(ts){
+  var d=new Date(ts);
+  return d.getDate()+" "+MONTHS[d.getMonth()]+" "+d.getFullYear();
+}
+function fmtTime(ts){
+  var d=new Date(ts);
+  var hh=d.getHours(), mm=d.getMinutes(), ap=hh<12?"ص":"م";
+  var h12=hh%12; if(h12===0) h12=12;
+  return h12+":"+String(mm).padStart(2,"0")+" "+ap;
+}
+function nextOrderNo(){
+  var m=0; orders.forEach(function(o){ if(o.no>m) m=o.no; }); return m+1;
+}
+
+function visibleOrders(){
+  var q=norm($("#oq").value);
+  var list=orders.slice().sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); });
+  if(!q) return list;
+  return list.filter(function(o){
+    return norm(o.customer.name).indexOf(q)>-1 || norm(o.customer.phone).indexOf(q)>-1;
+  });
+}
+
+function orderCardHTML(o){
+  var n=(o.items||[]).length;
+  return '<article class="ocard" data-order="'+o.id+'">'+
+    '<div class="otop"><h2 class="oname">'+esc(o.customer.name)+'</h2>'+
+      '<span class="onum">#'+(o.no||"")+'</span></div>'+
+    '<div class="ochips">'+
+      (o.customer.phone?'<span class="chip">'+esc(o.customer.phone)+'</span>':'')+
+      '<span class="chip">'+esc(fmtDate(o.createdAt))+'</span>'+
+      '<span class="chip">'+esc(o.payment||"")+'</span>'+
+    '</div>'+
+    '<div class="ofoot"><span class="ocount">'+n+(n===1?" عطر":" عطور")+'</span>'+
+      '<span class="ototal">'+money(orderTotal(o))+' <small>ج.م</small></span></div>'+
+  '</article>';
+}
+
+function renderOrders(){
+  var list=$("#olist"), empty=$("#oempty");
+  var shown=visibleOrders();
+  var hasQuery=norm($("#oq").value).length>0;
+  $("#osearchWrap").classList.toggle("has",hasQuery);
+  if(!orders.length){
+    list.innerHTML=""; empty.hidden=false;
+    $("#oemptyTitle").textContent="لسه مفيش طلبات";
+    $("#oemptySub").textContent="سجّل أول طلب من زرار «طلب جديد».";
+    return;
+  }
+  if(!shown.length){
+    list.innerHTML=""; empty.hidden=false;
+    $("#oemptyTitle").textContent="لا توجد نتائج";
+    $("#oemptySub").textContent="مفيش طلب بالاسم أو الرقم ده.";
+    return;
+  }
+  empty.hidden=true;
+  list.innerHTML=shown.map(orderCardHTML).join("");
+}
+
+/* ---- order form ---- */
+function payButtons(){
+  var box=$("#oPay"); box.innerHTML="";
+  PAYMENTS.forEach(function(p){
+    var b=el("button"); b.type="button"; b.textContent=p;
+    if(p===opay) b.className="on";
+    b.onclick=function(){ opay=p; payButtons(); };
+    box.appendChild(b);
+  });
+}
+function itemRowHTML(it,i){
+  var opts="";
+  OSIZES.forEach(function(s){
+    opts+='<option value="'+s+'"'+(String(it.size)===String(s)?' selected':'')+'>'+s+' ملي</option>';
+  });
+  return '<div class="oitem" data-i="'+i+'">'+
+    '<div class="oitem-top">'+
+      '<input class="oi-name" list="perfumeList" placeholder="اسم العطر" value="'+esc(it.name||"")+'">'+
+      '<button class="oi-del" type="button" data-delitem="'+i+'" aria-label="حذف العطر">&times;</button>'+
+    '</div>'+
+    '<div class="oitem-bot">'+
+      '<select class="oi-size" data-size="'+i+'">'+opts+'</select>'+
+      '<div class="inp"><input class="oi-price" data-price="'+i+'" type="text" inputmode="decimal" placeholder="السعر" value="'+esc(it.price||"")+'"><span class="suf">ج.م</span></div>'+
+    '</div>'+
+  '</div>';
+}
+function renderItems(){
+  $("#oItems").innerHTML=oitems.map(itemRowHTML).join("");
+  updateTotal();
+}
+function updateTotal(){
+  var t=0;
+  oitems.forEach(function(it){ var v=parseFloat(it.price); if(!isNaN(v)) t+=v; });
+  $("#oTotalV").textContent=money(t);
+}
+function perfumeSuggestions(){
+  var dl=$("#perfumeList");
+  dl.innerHTML=items.map(function(p){ return '<option value="'+esc(p.name)+'"></option>'; }).join("");
+}
+function openOrderForm(id){
+  editingOrder=id||null;
+  var o=id?orders.find(function(x){return x.id===id;}):null;
+  $("#oformTitle").textContent=o?("تعديل الطلب رقم "+(o.no||"")):"طلب جديد";
+  $("#oName").value=o?o.customer.name:"";
+  $("#oPhone").value=o?o.customer.phone:"";
+  $("#oAddr").value=o?o.customer.address:"";
+  oitems=o?JSON.parse(JSON.stringify(o.items||[])):[{name:"",size:30,price:""}];
+  if(!oitems.length) oitems=[{name:"",size:30,price:""}];
+  opay=o?(o.payment||PAYMENTS[0]):PAYMENTS[0];
+  perfumeSuggestions();
+  renderItems(); payButtons();
+  $("#oformOverlay").hidden=false;
+  document.body.style.overflow="hidden";
+  setTimeout(function(){ if(!o) $("#oName").focus(); },220);
+}
+function closeOrderForm(){
+  $("#oformOverlay").hidden=true;
+  document.body.style.overflow="";
+  editingOrder=null; oitems=[]; opay="";
+}
+$("#newOrderBtn").addEventListener("click",function(){ openOrderForm(null); });
+$("#oformClose").addEventListener("click",closeOrderForm);
+$("#oCancel").addEventListener("click",closeOrderForm);
+$("#oformOverlay").addEventListener("click",function(e){ if(e.target===this) closeOrderForm(); });
+
+$("#oAddItem").addEventListener("click",function(){
+  oitems.push({name:"",size:30,price:""});
+  renderItems();
+  var rows=$("#oItems").querySelectorAll(".oitem");
+  var last=rows[rows.length-1];
+  if(last){ var inp=last.querySelector(".oi-name"); if(inp) inp.focus(); }
+});
+
+$("#oItems").addEventListener("input",function(e){
+  var t=e.target;
+  if(t.classList.contains("oi-name")){ oitems[+t.closest(".oitem").dataset.i].name=t.value; }
+  if(t.classList.contains("oi-price")){
+    var c=numOnly(t.value); if(c!==t.value) t.value=c;
+    oitems[+t.closest(".oitem").dataset.i].price=c;
+    updateTotal();
+  }
+});
+$("#oItems").addEventListener("change",function(e){
+  var t=e.target;
+  if(t.dataset && t.dataset.size!==undefined){
+    oitems[+t.dataset.size].size=+t.value;
+  }
+});
+$("#oItems").addEventListener("click",function(e){
+  var b=e.target.closest("[data-delitem]");
+  if(!b) return;
+  var i=+b.dataset.delitem;
+  oitems.splice(i,1);
+  if(!oitems.length) oitems=[{name:"",size:30,price:""}];
+  renderItems();
+});
+
+$("#oSave").addEventListener("click",function(){
+  var name=$("#oName").value.trim();
+  if(!name){ toast("اكتب اسم العميل"); $("#oName").focus(); return; }
+  var clean=[];
+  oitems.forEach(function(it){
+    var n=(it.name||"").trim();
+    if(!n) return;
+    clean.push({name:n,size:String(it.size||30),price:numOnly(it.price||"")});
+  });
+  if(!clean.length){ toast("ضيف عطر واحد على الأقل"); return; }
+  var now=Date.now();
+  var rec;
+  if(editingOrder){
+    rec=orders.find(function(x){return x.id===editingOrder;});
+    rec.customer={name:name,phone:fixDigits($("#oPhone").value.trim()),address:$("#oAddr").value.trim()};
+    rec.items=clean; rec.payment=opay; rec.total=orderTotal({items:clean}); rec.updatedAt=now;
+  }else{
+    rec={id:uid(),no:nextOrderNo(),
+      customer:{name:name,phone:fixDigits($("#oPhone").value.trim()),address:$("#oAddr").value.trim()},
+      items:clean,payment:opay,total:orderTotal({items:clean}),createdAt:now,updatedAt:now};
+  }
+  persistOrder(rec).then(function(){
+    closeOrderForm(); renderOrders();
+    toast(editingOrder?"تم تعديل الطلب":"تم حفظ الطلب");
+  }).catch(function(){ toast("حصلت مشكلة في الحفظ"); });
+});
+
+/* ---- order details ---- */
+function openOrderDetail(id){
+  var o=orders.find(function(x){return x.id===id;}); if(!o) return;
+  $("#odTitle").textContent="طلب رقم "+(o.no||"");
+  var rows="";
+  rows+='<div class="sub">بيانات العميل</div>';
+  rows+='<div class="dl"><span class="k">الاسم</span><span class="v">'+esc(o.customer.name)+'</span></div>';
+  if(o.customer.phone) rows+='<div class="dl"><span class="k">الهاتف</span><span class="v">'+esc(o.customer.phone)+'</span></div>';
+  if(o.customer.address) rows+='<div class="dl"><span class="k">العنوان</span><span class="v">'+esc(o.customer.address)+'</span></div>';
+  rows+='<div class="sub">العطور</div><div class="ditems">';
+  (o.items||[]).forEach(function(it){
+    rows+='<div class="ditem"><span class="nm">'+esc(it.name)+'</span><span class="sz">'+esc(it.size)+' ملي</span><span class="pr">'+money(it.price)+' ج.م</span></div>';
+  });
+  rows+='</div>';
+  rows+='<div class="ototalbox"><span class="lb">إجمالي الطلب</span><span class="vl">'+money(orderTotal(o))+'<small>ج.م</small></span></div>';
+  rows+='<div class="dl"><span class="k">طريقة الدفع</span><span class="v">'+esc(o.payment||"")+'</span></div>';
+  rows+='<div class="dl"><span class="k">تاريخ الطلب</span><span class="v">'+esc(fmtDate(o.createdAt))+' · '+esc(fmtTime(o.createdAt))+'</span></div>';
+  $("#odBody").innerHTML=rows;
+  $("#odBody").scrollTop=0;
+  $("#odEdit").onclick=function(){ $("#odetailOverlay").hidden=true; openOrderForm(o.id); };
+  $("#odDelete").onclick=function(){
+    $("#odetailOverlay").hidden=true;
+    $("#confirmTitle").textContent="حذف الطلب";
+    $("#confirmText").textContent="هتحذف طلب «"+o.customer.name+"» بقيمة "+money(orderTotal(o))+" ج.م؟ مش هينفع ترجع تاني.";
+    $("#confirmOverlay").hidden=false;
+    $("#confirmYes").onclick=function(){
+      removeOrder(o.id).then(function(){
+        $("#confirmOverlay").hidden=true; renderOrders(); toast("تم حذف الطلب");
+      });
+    };
+    $("#confirmNo").onclick=function(){ $("#confirmOverlay").hidden=true; };
+  };
+  $("#odetailOverlay").hidden=false;
+  document.body.style.overflow="hidden";
+}
+$("#odClose").addEventListener("click",function(){ $("#odetailOverlay").hidden=true; document.body.style.overflow=""; });
+$("#odetailOverlay").addEventListener("click",function(e){ if(e.target===this){ this.hidden=true; document.body.style.overflow=""; } });
+
+$("#olist").addEventListener("click",function(e){
+  var t=e.target.closest("[data-order]");
+  if(t) openOrderDetail(t.dataset.order);
+});
+$("#oq").addEventListener("input",renderOrders);
+$("#oclr").addEventListener("click",function(){ $("#oq").value=""; renderOrders(); $("#oq").focus(); });
+
+/* ---- tabs ---- */
+function showTab(which){
+  var isP=which==="p";
+  $("#viewP").hidden=!isP;
+  $("#viewO").hidden=isP;
+  $("#tabP").classList.toggle("on",isP);
+  $("#tabO").classList.toggle("on",!isP);
+  $("#tagline").textContent=isP?"دليل العطور والأسعار":"إدارة الطلبات";
+  window.scrollTo(0,0);
+  if(!isP) renderOrders();
+}
+$("#tabP").addEventListener("click",function(){ showTab("p"); });
+$("#tabO").addEventListener("click",function(){ showTab("o"); });
 
 /* ---------- boot ---------- */
 function boot(){
@@ -785,15 +1282,14 @@ function boot(){
   var hideSplash=function(){ splash.classList.add("gone"); setTimeout(function(){ splash.style.display="none"; },500); };
 
   openDB().then(function(d){
-    db=d; return idbAll();
-  }).then(function(all){
-    items=all||[];
+    db=d; return Promise.all([idbAll(), idbAllOrders()]);
+  }).then(function(res){
+    items=res[0]||[]; orders=res[1]||[];
   }).catch(function(){
-    useLS=true;
-    items=lsAll();
+    useLS=true; items=lsAll(); orders=lsOrders();
   }).then(function(){
     var lk=$("#lockup"); if(lk){ lk.src=$("#splash img").src; }
-    render();
+    render(); renderOrders();
     setTimeout(hideSplash,520);
     if("serviceWorker" in navigator && location.protocol==="https:"){
       navigator.serviceWorker.register("sw.js").catch(function(){});
