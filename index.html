@@ -108,7 +108,7 @@ header.brand .tag{
   background:var(--card);border:1px solid rgba(230,182,133,.65);border-radius:var(--r);
   box-shadow:var(--shadow);padding:9px;color:var(--ink);
 }
-.card-top{display:flex;gap:8px;align-items:flex-start}
+.card-top{display:flex;gap:8px;align-items:center}
 .thumb{
   width:46px;height:46px;border-radius:10px;flex:0 0 auto;overflow:hidden;
   background:linear-gradient(160deg,#F3EADC,#EFE3D2);
@@ -2820,7 +2820,7 @@ function boot(){
     v4Mount();
     watchDigits();
     render(); renderOrders(); renderReports();
-    showTab("d");
+    showTab("p");
     setTimeout(hideSplash,520);
     if(CFG.pass) lockShow();
     if("serviceWorker" in navigator && location.protocol==="https:"){
