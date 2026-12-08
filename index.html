@@ -513,6 +513,7 @@ body{padding-bottom:16px}
 .pfield .inp{height:44px;border-radius:12px}
 .pfield .inp input{font-size:15px}
 .pfield .inp .suf{font-size:13px}
+.mixdesc{font-size:13px;line-height:1.55;color:#3f5f57;margin:8px 0 2px;padding:8px 10px;background:rgba(1,62,55,.045);border-radius:10px}
 .ptools{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:8px}
 #partsAdd{color:#141414;border-color:rgba(230,182,133,.9);text-align:center}
 #partsTotal{font-size:12px;color:#4a6b63}
@@ -2420,7 +2421,9 @@ var COLL={
       tot=Math.round(tot*100)/100;
       var chips=parts.map(function(p){ return esc(p.n||"—")+": "+(p.p?esc(p.p)+" جم":"—"); });
       if(o.size) chips.push("حجم الزجاجة: "+esc(o.size)+" ملي");
-      return rowCard("mix",o.id,title,parts.length?esc(String(tot))+' جم':"—",chips);
+      var card=rowCard("mix",o.id,title,parts.length?esc(String(tot))+' جم':"—",chips);
+      if(o.desc) card=card.replace('<div class="rowbtns">','<div class="mixdesc">'+esc(o.desc)+'</div><div class="rowbtns">');
+      return card;
     },
     sum:function(){ return '<b>'+mixes.length+' ميكس</b> محفوظ'; }}
 };
@@ -2463,7 +2466,8 @@ function openCollForm(key,id){
         '<div class="field pfield"><label>النسب</label><div class="pgrid" id="ppcts">'+pv.map(function(p,i){
           return '<div class="inp"><input class="ppct" type="text" inputmode="decimal" value="'+esc(p.p||"")+'" placeholder="0"><span class="suf">جم</span></div>';
         }).join("")+'</div><div class="ptools"><button type="button" class="mini" id="partsAdd">+ إضافة نوع</button><span id="partsTotal"></span></div></div>'+
-        '<div class="field"><label for="cf_size">حجم الزجاجة</label><div class="inp"><input id="cf_size" type="text" inputmode="decimal" value="'+esc(rec&&rec.size?rec.size:"")+'" placeholder="50"><span class="suf">ملي</span></div></div>';
+        '<div class="field"><label for="cf_size">حجم الزجاجة</label><div class="inp"><input id="cf_size" type="text" inputmode="decimal" value="'+esc(rec&&rec.size?rec.size:"")+'" placeholder="50"><span class="suf">ملي</span></div></div>'+
+        '<div class="field"><label for="cf_desc">الوصف</label><div class="inp"><input id="cf_desc" type="text" value="'+esc(rec&&rec.desc?rec.desc:"")+'" placeholder="وصف الميكس" autocomplete="off"></div></div>';
       return;
     }
     if(f.opts){
@@ -2514,6 +2518,8 @@ function saveCollForm(){
       obj.parts=parts;
       var szEl=document.getElementById("cf_size");
       obj.size=szEl?numOnly(String(szEl.value||"")).trim():"";
+      var dEl=document.getElementById("cf_desc");
+      obj.desc=dEl?String(dEl.value||"").trim():"";
       return;
     }
     var e=$("#cf_"+f.k);
@@ -2804,10 +2810,10 @@ function csvInventory(){
   toast("تم تنزيل ملف المخزون");
 }
 function csvMixes(){
-  var rows=[["الأنواع","الجرامات","حجم الزجاجة"]];
+  var rows=[["الأنواع","الجرامات","حجم الزجاجة","الوصف"]];
   mixes.forEach(function(o){
     var parts=(o.parts||[]).filter(function(p){return p&&(p.n||p.p);});
-    rows.push([parts.map(function(p){return p.n||"";}).join(" + "), parts.map(function(p){return (p.p||"")+" جم";}).join(" / "), o.size?o.size+" ملي":""]);
+    rows.push([parts.map(function(p){return p.n||"";}).join(" + "), parts.map(function(p){return (p.p||"")+" جم";}).join(" / "), o.size?o.size+" ملي":"", o.desc||""]);
   });
   csvDownload("suraqa-mixes-"+ymd(new Date())+".csv",rows);
 }
