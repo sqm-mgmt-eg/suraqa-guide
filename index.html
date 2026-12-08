@@ -2414,6 +2414,7 @@ var COLL={
       tot=Math.round(tot*100)/100;
       var chips=parts.map(function(p){ return esc(p.n||"—")+": "+(p.p?esc(p.p)+"%":"—"); });
       if(parts.length&&tot!==100) chips.push('<span class="warn">المجموع '+esc(String(tot))+'%</span>');
+      if(o.size) chips.push("حجم الزجاجة: "+esc(o.size)+" ملي");
       return rowCard("mix",o.id,title,parts.length?esc(String(tot))+'%':"—",chips);
     },
     sum:function(){ return '<b>'+mixes.length+' ميكس</b> محفوظ'; }}
@@ -2456,7 +2457,8 @@ function openCollForm(key,id){
         }).join("")+'</div></div>'+
         '<div class="field"><label>النسب</label><div class="pgrid" id="ppcts">'+pv.map(function(p,i){
           return '<div class="inp"><input class="ppct" type="text" inputmode="decimal" value="'+esc(p.p||"")+'" placeholder="0"><span class="suf">%</span></div>';
-        }).join("")+'</div><div class="ptools"><button type="button" class="mini" id="partsAdd">+ إضافة نوع</button><span id="partsTotal"></span></div></div>';
+        }).join("")+'</div><div class="ptools"><button type="button" class="mini" id="partsAdd">+ إضافة نوع</button><span id="partsTotal"></span></div></div>'+
+        '<div class="field"><label for="cf_size">حجم الزجاجة</label><div class="inp"><input id="cf_size" type="text" inputmode="decimal" value="'+esc(rec&&rec.size?rec.size:"")+'" placeholder="50"><span class="suf">ملي</span></div></div>';
       return;
     }
     if(f.opts){
@@ -2505,6 +2507,8 @@ function saveCollForm(){
       });
       if(!parts.length){ if(!miss) miss="نوع واحد على الأقل"; return; }
       obj.parts=parts;
+      var szEl=document.getElementById("cf_size");
+      obj.size=szEl?numOnly(String(szEl.value||"")).trim():"";
       return;
     }
     var e=$("#cf_"+f.k);
@@ -2795,10 +2799,10 @@ function csvInventory(){
   toast("تم تنزيل ملف المخزون");
 }
 function csvMixes(){
-  var rows=[["الأنواع","النسب"]];
+  var rows=[["الأنواع","النسب","حجم الزجاجة"]];
   mixes.forEach(function(o){
     var parts=(o.parts||[]).filter(function(p){return p&&(p.n||p.p);});
-    rows.push([parts.map(function(p){return p.n||"";}).join(" + "), parts.map(function(p){return (p.p||"")+"%";}).join(" / ")]);
+    rows.push([parts.map(function(p){return p.n||"";}).join(" + "), parts.map(function(p){return (p.p||"")+"%";}).join(" / "), o.size?o.size+" ملي":""]);
   });
   csvDownload("suraqa-mixes-"+ymd(new Date())+".csv",rows);
 }
