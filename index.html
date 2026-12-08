@@ -486,6 +486,20 @@ body{padding-bottom:16px}
 .altname{font-size:13px;line-height:1.25;font-weight:800;color:var(--green);overflow-wrap:anywhere}
 .altprice{font-size:13px;font-weight:800;color:var(--green-deep);white-space:nowrap}
 .altprice small{font-size:10px;color:var(--gold-d);font-weight:800}
+.altrow{cursor:pointer;transition:transform .1s ease}
+.altrow:active{transform:scale(.995)}
+.altrow .chev{width:15px;height:15px;flex:0 0 auto;color:var(--gold-d);opacity:.85}
+.altbig{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.altbig .pic{width:84px;height:84px;border-radius:14px;overflow:hidden;background:var(--ivory);
+  border:1.5px solid rgba(230,182,133,.85);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.altbig .pic img{width:100%;height:100%;object-fit:cover}
+.altbig .pic svg{width:34px;height:34px;color:var(--gold-d)}
+.altbig .nm{font-size:17px;font-weight:800;color:var(--green);line-height:1.35;overflow-wrap:anywhere}
+.altbig .pr{font-size:16px;font-weight:800;color:var(--green-deep);margin-top:4px}
+.altbig .pr small{font-size:11px;color:var(--gold-d);font-weight:800}
+.altnote{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 0}
+.sbox .altp{font-size:15px;font-weight:800;color:var(--green);flex:1 1 auto;text-align:left;min-width:0}
+.alt-hint{font-size:11.5px;color:var(--muted);margin:-6px 0 12px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -648,6 +662,7 @@ body{padding-bottom:16px}
       <div class="field">
         <label for="fAltPrice">سعر العطر البديل</label>
         <div class="inp"><input id="fAltPrice" type="text" inputmode="decimal" placeholder=""><span class="suf">ج.م</span></div>
+        <p class="alt-hint" id="altPriceHint" hidden>السعر اتكتب لوحده من أكبر حجم للعطر اللي اختارته. غيّره لو عايز.</p>
       </div>
       <div class="field">
         <label>صورة العطر البديل</label>
@@ -788,6 +803,19 @@ body{padding-bottom:16px}
       <button class="btn-ghost" id="cfCancel">إلغاء</button>
       <button class="btn-save" id="cfSave">حفظ</button>
     </div>
+  </div>
+</div>
+
+<!-- alternative perfume details -->
+<div class="overlay" id="altSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="altSheetTitle">
+    <div class="sheet-head">
+      <h2 id="altSheetTitle">العطر البديل</h2>
+      <button class="icon-btn" id="altSheetClose" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="altSheetBody"></div>
   </div>
 </div>
 
@@ -1106,10 +1134,11 @@ function altRowHTML(p){
   var a=p.alt;
   if(!a||!(a.name||a.price||a.image)) return "";
   var im=a.image?'<img src="'+a.image+'" alt="">':SVG_BOTTLE;
-  return '<div class="altrow">'+
-    '<div class="altthumb" data-altview="'+p.id+'">'+im+'</div>'+
+  return '<div class="altrow" data-altopen="'+p.id+'" role="button" tabindex="0" aria-label="تفاصيل العطر البديل">'+
+    '<div class="altthumb">'+im+'</div>'+
     '<div class="altmeta"><span class="altlbl">العطر البديل</span><span class="altname">'+esc(a.name||"—")+'</span></div>'+
     (a.price?'<span class="altprice">'+esc(a.price)+' <small>ج.م</small></span>':'')+
+    '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'+
   '</div>';
 }
 function cardHTML(p){
@@ -1195,8 +1224,13 @@ $("#list").addEventListener("change",function(e){
 });
 
 /* ---------- card actions ---------- */
+$("#list").addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  var t=e.target.closest("[data-altopen]"); if(!t) return;
+  e.preventDefault(); openAltSheet(t.dataset.altopen);
+});
 $("#list").addEventListener("click",function(e){
-  var t=e.target.closest("[data-edit],[data-del],[data-view],[data-altview]");
+  var t=e.target.closest("[data-edit],[data-del],[data-view],[data-altopen]");
   if(!t) return;
   if(t.dataset.edit) openForm(t.dataset.edit);
   else if(t.dataset.del) askDelete(t.dataset.del);
@@ -1204,10 +1238,7 @@ $("#list").addEventListener("click",function(e){
     var p=items.find(function(x){return x.id===t.dataset.view;});
     if(p&&p.image){ $("#viewerImg").src=p.image; $("#viewer").hidden=false; }
   }
-  else if(t.dataset.altview){
-    var pa=items.find(function(x){return x.id===t.dataset.altview;});
-    if(pa&&pa.alt&&pa.alt.image){ $("#viewerImg").src=pa.alt.image; $("#viewer").hidden=false; }
-  }
+  else if(t.dataset.altopen) openAltSheet(t.dataset.altopen);
 });
 
 /* ---------- search ---------- */
@@ -1253,7 +1284,7 @@ function openForm(id){
   $("#fRatio").value=p&&p.ratio?p.ratio:"";
   $("#fOil").value=p&&p.oil?p.oil:"";
   formImage=p&&p.image?p.image:null;
-  formAlt=(p&&p.alt)?{name:p.alt.name||"",price:String(p.alt.price==null?"":p.alt.price),image:p.alt.image||null}:{name:"",price:"",image:null};
+  formAlt=(p&&p.alt)?{name:p.alt.name||"",price:String(p.alt.price==null?"":p.alt.price),image:p.alt.image||null,pid:p.alt.pid||null}:{name:"",price:"",image:null,pid:null};
   $("#fAltName").value=formAlt.name;
   $("#fAltPrice").value=formAlt.price;
   $("#fAltPhoto").value="";
@@ -1305,22 +1336,69 @@ function altPriceFromName(nm){
   SIZES.forEach(function(sz){ var v=p.prices[sz]; if(v!=null&&String(v).trim()!=="") best=String(v); });
   return best;
 }
+function altMatch(a){
+  if(!a) return null;
+  if(a.pid){ var byId=items.find(function(x){return x.id===a.pid;}); if(byId) return byId; }
+  var n=norm(a.name||""); if(!n) return null;
+  return items.find(function(x){ return norm(x.name)===n; })||null;
+}
+var altSheetImg=null;
+function openAltSheet(id){
+  var p=items.find(function(x){return x.id===id;});
+  if(!p||!p.alt) return;
+  var a=p.alt, m=altMatch(a);
+  var img=a.image||(m&&m.image)||null;
+  altSheetImg=img;
+  var sizes="";
+  if(m&&m.prices){
+    var rows="";
+    SIZES.forEach(function(sz){
+      var v=m.prices[sz]; if(v==null||String(v).trim()==="") return;
+      rows+='<div class="sbox"><span class="sz">'+sz+' ملي</span><span class="altp">'+esc(v)+'</span></div>';
+    });
+    if(rows) sizes='<div class="sizes-title">أسعار أحجام '+esc(m.name)+'</div><div class="sizes">'+rows+'</div>';
+  }
+  $("#altSheetBody").innerHTML=
+    '<div class="altbig">'+
+      '<div class="pic" id="altSheetPic"'+(img?' data-zoom="1"':'')+'>'+(img?'<img src="'+img+'" alt="">':SVG_BOTTLE)+'</div>'+
+      '<div style="min-width:0">'+
+        '<div class="nm">'+esc(a.name||"بدون اسم")+'</div>'+
+        (a.price?'<div class="pr">'+esc(a.price)+' <small>ج.م</small></div>':'<div class="pr" style="font-size:13px;color:var(--muted)">مفيش سعر متسجل</div>')+
+      '</div>'+
+    '</div>'+
+    sizes+
+    (m?'<p class="altnote">العطر ده موجود في دليل عطورك، والأسعار فوق هي أسعاره الحالية.</p>'
+      :'<p class="altnote">العطر ده مش موجود في دليل عطورك، فمفيش له أسعار أحجام. اللي فوق هو اللي اتخزن مع العطر الأساسي.</p>');
+  $("#altSheet").hidden=false;
+  document.body.style.overflow="hidden";
+}
+$("#altSheetClose").addEventListener("click",function(){ $("#altSheet").hidden=true; document.body.style.overflow=""; });
+$("#altSheet").addEventListener("click",function(e){
+  if(e.target===this){ this.hidden=true; document.body.style.overflow=""; return; }
+  var pic=e.target.closest("[data-zoom]");
+  if(pic&&altSheetImg){ $("#viewerImg").src=altSheetImg; $("#viewer").hidden=false; }
+});
+
 $("#pickAltPhoto").addEventListener("click",function(){ $("#fAltPhoto").click(); });
 $("#rmAltPhoto").addEventListener("click",function(){ formAlt.image=null; $("#fAltPhoto").value=""; setAltPreview(); });
 $("#fAltPhoto").addEventListener("change",function(){
   var f=this.files&&this.files[0]; if(!f) return;
   shrinkImage(f).then(function(u){ formAlt.image=u; setAltPreview(); }).catch(function(){ toast("مش عارف أقرا الصورة دي"); });
 });
-$("#fAltName").addEventListener("input",function(){
-  fillAltList();
-  if(!$("#fAltPrice").value.trim()){
-    var pr=altPriceFromName(this.value);
-    if(pr) $("#fAltPrice").value=pr;
-  }
-});
-$("#fAltName").addEventListener("change",function(){
-  var pr=altPriceFromName(this.value);
-  if(pr) $("#fAltPrice").value=pr;
+function altSyncName(autoFill){
+  var nm=$("#fAltName").value.trim();
+  var m=items.find(function(x){ return norm(x.name)===norm(nm); })||null;
+  formAlt.pid=m?m.id:null;
+  var hint=$("#altPriceHint");
+  if(!m){ if(hint) hint.hidden=true; return; }
+  var pr=altPriceFromName(nm);
+  if(pr&&autoFill&&!$("#fAltPrice").value.trim()) $("#fAltPrice").value=pr;
+  if(hint) hint.hidden=!(pr&&String($("#fAltPrice").value.trim())===String(pr));
+}
+$("#fAltName").addEventListener("input",function(){ fillAltList(); altSyncName(true); });
+$("#fAltName").addEventListener("change",function(){ altSyncName(true); });
+$("#fAltPrice").addEventListener("input",function(){
+  var hint=$("#altPriceHint"); if(hint) hint.hidden=true;
 });
 
 function shrinkImage(file){
@@ -1362,7 +1440,8 @@ $("#saveBtn").addEventListener("click",function(){
   });
   var altName=$("#fAltName").value.trim();
   var altPrice=numOnly($("#fAltPrice").value);
-  var altRec=(altName||altPrice||formAlt.image)?{name:altName,price:altPrice,image:formAlt.image}:null;
+  altSyncName(false);
+  var altRec=(altName||altPrice||formAlt.image)?{name:altName,price:altPrice,image:formAlt.image,pid:formAlt.pid||null}:null;
   var now=Date.now();
   var rec;
   if(editingId){
