@@ -2412,10 +2412,9 @@ var COLL={
       var title=parts.map(function(p){return esc(p.n||"—");}).join(" + ")||"ميكس";
       var tot=0; parts.forEach(function(p){ tot+=parseFloat(p.p)||0; });
       tot=Math.round(tot*100)/100;
-      var chips=parts.map(function(p){ return esc(p.n||"—")+": "+(p.p?esc(p.p)+"%":"—"); });
-      if(parts.length&&tot!==100) chips.push('<span class="warn">المجموع '+esc(String(tot))+'%</span>');
+      var chips=parts.map(function(p){ return esc(p.n||"—")+": "+(p.p?esc(p.p)+" جم":"—"); });
       if(o.size) chips.push("حجم الزجاجة: "+esc(o.size)+" ملي");
-      return rowCard("mix",o.id,title,parts.length?esc(String(tot))+'%':"—",chips);
+      return rowCard("mix",o.id,title,parts.length?esc(String(tot))+' جم':"—",chips);
     },
     sum:function(){ return '<b>'+mixes.length+' ميكس</b> محفوظ'; }}
 };
@@ -2455,8 +2454,8 @@ function openCollForm(key,id){
       h+='<div class="field"><label>الأنواع</label><div class="pgrid" id="pnames">'+pv.map(function(p,i){
           return '<div class="inp"><input class="pname" type="text" value="'+esc(p.n||"")+'" placeholder="نوع '+(i+1)+'" autocomplete="off"></div>';
         }).join("")+'</div></div>'+
-        '<div class="field"><label>النسب</label><div class="pgrid" id="ppcts">'+pv.map(function(p,i){
-          return '<div class="inp"><input class="ppct" type="text" inputmode="decimal" value="'+esc(p.p||"")+'" placeholder="0"><span class="suf">%</span></div>';
+        '<div class="field"><label>النسب (بالجرام)</label><div class="pgrid" id="ppcts">'+pv.map(function(p,i){
+          return '<div class="inp"><input class="ppct" type="text" inputmode="decimal" value="'+esc(p.p||"")+'" placeholder="0"><span class="suf">جم</span></div>';
         }).join("")+'</div><div class="ptools"><button type="button" class="mini" id="partsAdd">+ إضافة نوع</button><span id="partsTotal"></span></div></div>'+
         '<div class="field"><label for="cf_size">حجم الزجاجة</label><div class="inp"><input id="cf_size" type="text" inputmode="decimal" value="'+esc(rec&&rec.size?rec.size:"")+'" placeholder="50"><span class="suf">ملي</span></div></div>';
       return;
@@ -2481,8 +2480,8 @@ function partsTotal(){
     var v=parseFloat(numOnly(i.value)); if(!isNaN(v)){ t+=v; n++; }
   });
   var r=Math.round(t*100)/100;
-  el.textContent="المجموع: "+r+"%";
-  el.className=(n&&r===100)?"":"bad";
+  el.textContent=n?("إجمالي الجرامات: "+r+" جم"):"إجمالي الجرامات: 0 جم";
+  el.className="";
 }
 function closeCollForm(){
   $("#cfOverlay").hidden=true;
@@ -2799,10 +2798,10 @@ function csvInventory(){
   toast("تم تنزيل ملف المخزون");
 }
 function csvMixes(){
-  var rows=[["الأنواع","النسب","حجم الزجاجة"]];
+  var rows=[["الأنواع","الجرامات","حجم الزجاجة"]];
   mixes.forEach(function(o){
     var parts=(o.parts||[]).filter(function(p){return p&&(p.n||p.p);});
-    rows.push([parts.map(function(p){return p.n||"";}).join(" + "), parts.map(function(p){return (p.p||"")+"%";}).join(" / "), o.size?o.size+" ملي":""]);
+    rows.push([parts.map(function(p){return p.n||"";}).join(" + "), parts.map(function(p){return (p.p||"")+" جم";}).join(" / "), o.size?o.size+" ملي":""]);
   });
   csvDownload("suraqa-mixes-"+ymd(new Date())+".csv",rows);
 }
@@ -2982,7 +2981,7 @@ function v4Mount(){
       if(!w||!q) return;
       var n=w.querySelectorAll(".pname").length+1;
       w.insertAdjacentHTML("beforeend",'<div class="inp"><input class="pname" type="text" placeholder="نوع '+n+'" autocomplete="off"></div>');
-      q.insertAdjacentHTML("beforeend",'<div class="inp"><input class="ppct" type="text" inputmode="decimal" placeholder="0"><span class="suf">%</span></div>');
+      q.insertAdjacentHTML("beforeend",'<div class="inp"><input class="ppct" type="text" inputmode="decimal" placeholder="0"><span class="suf">جم</span></div>');
       var ins=w.querySelectorAll(".pname"); if(ins.length) ins[ins.length-1].focus();
       partsTotal();
     });
