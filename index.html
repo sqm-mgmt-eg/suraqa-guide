@@ -58,33 +58,33 @@ button{cursor:pointer;border:0;background:none;color:inherit}
 #splash.gone{opacity:0;visibility:hidden}
 
 /* ---------- header ---------- */
-header.brand{padding:18px 0 6px;text-align:center;position:relative;isolation:isolate}
+header.brand{padding:8px 0 2px;text-align:center;position:relative;isolation:isolate}
 header.brand:before{content:"";position:absolute;left:-20px;right:-20px;top:-30px;bottom:-24px;background:radial-gradient(58% 92% at 50% 0%,rgba(3,104,90,.75),rgba(1,62,55,0) 72%);z-index:-1;pointer-events:none}
-header.brand .lockup{height:112px;width:auto;margin:0 auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.28))}
+header.brand .lockup{height:74px;width:auto;margin:0 auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.28))}
 header.brand .tag{
-  margin:10px 0 0;color:var(--gold);font-size:14px;letter-spacing:.14em;
+  margin:6px 0 0;color:var(--gold);font-size:12px;letter-spacing:.1em;
   font-weight:600;opacity:.95;
 }
 .menu-btn{
-  position:absolute;top:14px;right:0;left:auto;width:44px;height:44px;border-radius:14px;
+  position:absolute;top:8px;right:0;left:auto;width:42px;height:42px;border-radius:13px;
   display:flex;align-items:center;justify-content:center;
   border:1px solid rgba(230,182,133,.35);color:var(--gold);background:rgba(255,255,255,.04);
 }
-.menu-btn svg{width:20px;height:20px}
+.menu-btn svg{width:19px;height:19px}
 
 /* ---------- toolbar ---------- */
-.toolbar{position:sticky;top:0;z-index:40;padding:12px 0 12px;background:var(--green)}
+.toolbar{position:sticky;top:0;z-index:40;padding:8px 0 8px;background:var(--green)}
 .toolbar:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(rgba(1,40,36,.35),rgba(1,40,36,0));pointer-events:none;opacity:0;transition:opacity .2s}
 .toolbar.stuck:after{opacity:1}
 .search{
-  display:flex;align-items:center;gap:10px;background:var(--card);
-  border:1.5px solid var(--gold);border-radius:16px;padding:0 14px;height:54px;
+  display:flex;align-items:center;gap:8px;background:var(--card);
+  border:1.5px solid var(--gold);border-radius:13px;padding:0 12px;height:46px;
   box-shadow:0 6px 18px rgba(1,25,22,.22);
 }
-.search svg{width:22px;height:22px;flex:0 0 auto;color:var(--gold-d)}
+.search svg{width:19px;height:19px;flex:0 0 auto;color:var(--gold-d)}
 .search input{
   flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);
-  font-size:17px;height:100%;
+  font-size:16px;height:100%;
 }
 .search input::placeholder{color:#9AA8A2}
 .search .clr{width:30px;height:30px;border-radius:50%;display:none;align-items:center;justify-content:center;color:var(--muted);background:rgba(1,62,55,.07)}
@@ -92,64 +92,69 @@ header.brand .tag{
 
 .btn{
   display:flex;align-items:center;justify-content:center;gap:8px;
-  height:54px;border-radius:16px;font-size:17px;font-weight:800;
+  height:46px;border-radius:13px;font-size:15.5px;font-weight:800;
   transition:transform .12s ease, filter .12s ease;
 }
 .btn:active{transform:scale(.985)}
 .btn-gold{background:linear-gradient(180deg,#EDC69C,#E6B685 60%,#DCA972);color:#013E37;box-shadow:0 8px 20px rgba(0,0,0,.22)}
-.btn-gold svg{width:20px;height:20px}
-.add-row{margin-top:10px;display:flex;gap:8px;align-items:stretch}
+.btn-gold svg{width:18px;height:18px}
+.add-row{margin-top:8px;display:flex;gap:8px;align-items:stretch}
 .add-row .btn{flex:1 1 auto;min-width:0}
-.add-row .mini{height:54px;border-radius:16px;color:var(--gold);border-color:rgba(230,182,133,.75);font-size:13px;padding:0 14px}
+.add-row .mini{height:46px;border-radius:13px;color:var(--gold);border-color:rgba(230,182,133,.75);font-size:12px;padding:0 12px}
 
 /* ---------- cards ---------- */
-.list{margin-top:6px;display:flex;flex-direction:column;gap:14px}
+.list{margin-top:5px;display:flex;flex-direction:column;gap:8px}
 .card{
   background:var(--card);border:1px solid rgba(230,182,133,.65);border-radius:var(--r);
-  box-shadow:var(--shadow);padding:14px;color:var(--ink);
+  box-shadow:var(--shadow);padding:9px;color:var(--ink);
 }
-.card-top{display:flex;gap:12px;align-items:flex-start}
+.card-top{display:flex;gap:8px;align-items:flex-start}
 .thumb{
-  width:74px;height:74px;border-radius:14px;flex:0 0 auto;overflow:hidden;
+  width:46px;height:46px;border-radius:10px;flex:0 0 auto;overflow:hidden;
   background:linear-gradient(160deg,#F3EADC,#EFE3D2);
   border:1px solid rgba(230,182,133,.85);display:flex;align-items:center;justify-content:center;
   position:relative;
 }
 .thumb img{width:100%;height:100%;object-fit:cover}
-.thumb svg{width:34px;height:34px;color:var(--gold-d);opacity:.85}
+.thumb svg{width:26px;height:26px;color:var(--gold-d);opacity:.85}
 .meta{flex:1;min-width:0}
+.nrow{display:flex;align-items:center;gap:4px;min-width:0}
+.mchip{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:2px;white-space:nowrap;
+  background:var(--ivory);border:1px solid rgba(230,182,133,.75);border-radius:8px;padding:2px 5px}
+.mchip i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--muted)}
+.mchip b{font-size:11.5px;font-weight:800;color:var(--green)}
 .pname{
-  margin:0;font-size:19px;font-weight:800;color:var(--green);line-height:1.3;
-  overflow-wrap:anywhere;
+  margin:0;font-size:14.5px;font-weight:800;color:var(--green);line-height:1.25;
+  flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
 .chip{
-  display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;
   color:var(--green);background:var(--ivory);border:1px solid rgba(230,182,133,.7);
-  border-radius:999px;padding:3px 10px;
+  border-radius:999px;padding:2px 8px;
 }
 .chip b{font-weight:800;color:var(--green)}
 .chip span{color:var(--muted);font-weight:600}
-.card-actions{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.card-actions{display:flex;flex-direction:row;gap:5px;flex:0 0 auto;align-items:center}
 .icon-btn{
-  width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
   border:1px solid rgba(230,182,133,.6);color:var(--green);background:var(--ivory);
 }
-.icon-btn svg{width:17px;height:17px}
+.icon-btn svg{width:15px;height:15px}
 .icon-btn.del{color:var(--danger)}
 
 .sizes-title{
-  margin:14px 0 8px;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--gold-d);
+  margin:5px 0 3px;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--gold-d);
 }
-.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .sbox{
-  background:var(--ivory);border:1.5px solid var(--gold);border-radius:13px;
-  padding:7px 8px 8px;display:flex;flex-direction:column;gap:2px;min-width:0;
+  background:var(--ivory);border:1.5px solid var(--gold);border-radius:9px;
+  padding:2px 7px;display:flex;flex-direction:row;align-items:center;gap:5px;min-width:0;
 }
-.sbox .sz{font-size:12px;font-weight:800;color:var(--gold-d);letter-spacing:.03em}
+.sbox .sz{font-size:10px;line-height:1.2;white-space:nowrap;font-weight:800;color:var(--gold-d);letter-spacing:.03em}
 .sbox input{
   width:100%;border:0;outline:0;background:transparent;color:var(--green);
-  font-size:17px;font-weight:800;padding:0;text-align:right;min-width:0;
+  font-size:15px;font-weight:800;padding:0;text-align:left;min-width:0;flex:1 1 auto;line-height:1.3;
 }
 .sbox input::placeholder{color:#B9C2BC;font-weight:600}
 .sbox.cur{border-color:var(--green);box-shadow:0 0 0 3px rgba(1,62,55,.08)}
@@ -192,7 +197,7 @@ header.brand .tag{
   border:1.5px solid rgba(230,182,133,.9);border-radius:14px;padding:0 12px;height:52px;
 }
 .inp:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(1,62,55,.08)}
-.inp input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:17px;height:100%}
+.inp input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px;height:100%}
 .inp input::placeholder{color:#A9B4AE}
 .inp .suf{font-size:14px;font-weight:800;color:var(--gold-d);flex:0 0 auto}
 .quick{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
@@ -470,6 +475,17 @@ body{padding-bottom:16px}
 #menuOverlay.drawer .menu-item.on{background:rgba(230,182,133,.20)}
 #menuOverlay.drawer .menu-item.on .t{color:var(--green-deep)}
 .drawer-sec{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--gold-d);margin:14px 6px 6px}
+
+/* ===== alternative perfume ===== */
+.altrow{display:flex;align-items:center;gap:8px;margin-top:6px;background:rgba(1,62,55,.05);border:1.5px solid rgba(230,182,133,.55);border-radius:11px;padding:4px 8px}
+.altthumb{width:32px;height:32px;border-radius:8px;overflow:hidden;background:var(--ivory);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.altthumb img{width:100%;height:100%;object-fit:cover}
+.altthumb svg{width:17px;height:17px;color:var(--gold-d)}
+.altmeta{display:flex;flex-direction:column;gap:0;flex:1;min-width:0}
+.altlbl{font-size:10px;line-height:1.15;font-weight:800;color:var(--muted);letter-spacing:.03em}
+.altname{font-size:13px;line-height:1.25;font-weight:800;color:var(--green);overflow-wrap:anywhere}
+.altprice{font-size:13px;font-weight:800;color:var(--green-deep);white-space:nowrap}
+.altprice small{font-size:10px;color:var(--gold-d);font-weight:800}
 </style>
 </head>
 <body>
@@ -621,6 +637,28 @@ body{padding-bottom:16px}
           </div>
         </div>
         <input id="fPhoto" type="file" accept="image/*" class="sr">
+      </div>
+
+      <div class="sec-title">العطر البديل (اختياري)</div>
+      <div class="field">
+        <label for="fAltName">اسم العطر البديل</label>
+        <div class="inp"><input id="fAltName" type="text" list="altList" placeholder="اختار من عطورك أو اكتب اسم" autocomplete="off"></div>
+        <datalist id="altList"></datalist>
+      </div>
+      <div class="field">
+        <label for="fAltPrice">سعر العطر البديل</label>
+        <div class="inp"><input id="fAltPrice" type="text" inputmode="decimal" placeholder=""><span class="suf">ج.م</span></div>
+      </div>
+      <div class="field">
+        <label>صورة العطر البديل</label>
+        <div class="photo-row">
+          <div class="photo-prev" id="altPrev"></div>
+          <div class="photo-btns">
+            <button class="mini" id="pickAltPhoto" type="button">اختيار صورة</button>
+            <button class="mini ghost" id="rmAltPhoto" type="button" hidden>إزالة الصورة</button>
+          </div>
+        </div>
+        <input id="fAltPhoto" type="file" accept="image/*" class="sr">
       </div>
 
       <div class="sec-title">أسعار الأحجام</div>
@@ -1064,6 +1102,16 @@ var SVG_EDIT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 var SVG_TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.8A.8.8 0 0 1 9.8 4h4.4a.8.8 0 0 1 .8.8V7"/><path d="M6.5 7l.8 12.2a1.8 1.8 0 0 0 1.8 1.7h5.8a1.8 1.8 0 0 0 1.8-1.7L17.5 7"/></svg>';
 
 /* ---------- render ---------- */
+function altRowHTML(p){
+  var a=p.alt;
+  if(!a||!(a.name||a.price||a.image)) return "";
+  var im=a.image?'<img src="'+a.image+'" alt="">':SVG_BOTTLE;
+  return '<div class="altrow">'+
+    '<div class="altthumb" data-altview="'+p.id+'">'+im+'</div>'+
+    '<div class="altmeta"><span class="altlbl">العطر البديل</span><span class="altname">'+esc(a.name||"—")+'</span></div>'+
+    (a.price?'<span class="altprice">'+esc(a.price)+' <small>ج.م</small></span>':'')+
+  '</div>';
+}
 function cardHTML(p){
   var img = p.image
     ? '<img src="'+p.image+'" alt="'+esc(p.name)+'" loading="lazy">'
@@ -1079,10 +1127,10 @@ function cardHTML(p){
     '<div class="card-top">'+
       '<div class="thumb" data-view="'+p.id+'">'+img+'</div>'+
       '<div class="meta">'+
-        '<h2 class="pname">'+esc(p.name)+'</h2>'+
-        '<div class="chips">'+
-          (p.ratio?'<span class="chip"><span>التشغيل</span> <b>'+esc(p.ratio)+'%</b></span>':'')+
-          (p.oil?'<span class="chip"><span>جرام الزيت</span> <b>'+esc(p.oil)+'</b> <span>ج.م</span></span>':'')+
+        '<div class="nrow">'+
+          '<h2 class="pname" title="'+esc(p.name)+'">'+esc(p.name)+'</h2>'+
+          (p.ratio?'<span class="mchip"><i>تشغيل</i><b>'+esc(p.ratio)+'%</b></span>':'')+
+          (p.oil?'<span class="mchip"><i>زيت</i><b>'+esc(p.oil)+'</b><i>ج.م</i></span>':'')+
         '</div>'+
       '</div>'+
       '<div class="card-actions">'+
@@ -1092,13 +1140,14 @@ function cardHTML(p){
     '</div>'+
     '<div class="sizes-title">أسعار الأحجام</div>'+
     '<div class="sizes">'+sizes+'</div>'+
+    altRowHTML(p)+
   '</article>';
 }
 
 function visibleItems(){
   var q=norm($("#q").value);
   if(!q) return items.slice().sort(function(a,b){ return (b.updatedAt||0)-(a.updatedAt||0); });
-  return items.filter(function(p){ return norm(p.name).indexOf(q)>-1; })
+  return items.filter(function(p){ return norm(p.name).indexOf(q)>-1 || (p.alt&&norm(p.alt.name||"").indexOf(q)>-1); })
     .sort(function(a,b){ return (b.updatedAt||0)-(a.updatedAt||0); });
 }
 
@@ -1147,13 +1196,17 @@ $("#list").addEventListener("change",function(e){
 
 /* ---------- card actions ---------- */
 $("#list").addEventListener("click",function(e){
-  var t=e.target.closest("[data-edit],[data-del],[data-view]");
+  var t=e.target.closest("[data-edit],[data-del],[data-view],[data-altview]");
   if(!t) return;
   if(t.dataset.edit) openForm(t.dataset.edit);
   else if(t.dataset.del) askDelete(t.dataset.del);
   else if(t.dataset.view){
     var p=items.find(function(x){return x.id===t.dataset.view;});
     if(p&&p.image){ $("#viewerImg").src=p.image; $("#viewer").hidden=false; }
+  }
+  else if(t.dataset.altview){
+    var pa=items.find(function(x){return x.id===t.dataset.altview;});
+    if(pa&&pa.alt&&pa.alt.image){ $("#viewerImg").src=pa.alt.image; $("#viewer").hidden=false; }
   }
 });
 
@@ -1200,6 +1253,11 @@ function openForm(id){
   $("#fRatio").value=p&&p.ratio?p.ratio:"";
   $("#fOil").value=p&&p.oil?p.oil:"";
   formImage=p&&p.image?p.image:null;
+  formAlt=(p&&p.alt)?{name:p.alt.name||"",price:String(p.alt.price==null?"":p.alt.price),image:p.alt.image||null}:{name:"",price:"",image:null};
+  $("#fAltName").value=formAlt.name;
+  $("#fAltPrice").value=formAlt.price;
+  $("#fAltPhoto").value="";
+  fillAltList(); setAltPreview();
   $("#formSizes").innerHTML=formSizesHTML(p?p.prices:null);
   $("#fPhoto").value="";
   setPhotoPreview(); ratioChips();
@@ -1226,6 +1284,44 @@ $("#formSizes").addEventListener("input",function(e){
 
 $("#pickPhoto").addEventListener("click",function(){ $("#fPhoto").click(); });
 $("#rmPhoto").addEventListener("click",function(){ formImage=null; formImageTouched=true; $("#fPhoto").value=""; setPhotoPreview(); });
+
+var formAlt={name:"",price:"",image:null};
+function fillAltList(){
+  var dl=$("#altList"); if(!dl) return;
+  var cur=norm($("#fAltName").value);
+  dl.innerHTML=items.filter(function(p){ return norm(p.name)!==cur; })
+    .map(function(p){ return '<option value="'+esc(p.name)+'"></option>'; }).join("");
+}
+function setAltPreview(){
+  var box=$("#altPrev"); if(!box) return;
+  box.innerHTML=formAlt.image?'<img src="'+formAlt.image+'" alt="">':SVG_BOTTLE;
+  var rm=$("#rmAltPhoto"); if(rm) rm.hidden=!formAlt.image;
+}
+function altPriceFromName(nm){
+  var n=norm(nm); if(!n) return "";
+  var p=items.find(function(x){ return norm(x.name)===n; });
+  if(!p||!p.prices) return "";
+  var best="";
+  SIZES.forEach(function(sz){ var v=p.prices[sz]; if(v!=null&&String(v).trim()!=="") best=String(v); });
+  return best;
+}
+$("#pickAltPhoto").addEventListener("click",function(){ $("#fAltPhoto").click(); });
+$("#rmAltPhoto").addEventListener("click",function(){ formAlt.image=null; $("#fAltPhoto").value=""; setAltPreview(); });
+$("#fAltPhoto").addEventListener("change",function(){
+  var f=this.files&&this.files[0]; if(!f) return;
+  shrinkImage(f).then(function(u){ formAlt.image=u; setAltPreview(); }).catch(function(){ toast("مش عارف أقرا الصورة دي"); });
+});
+$("#fAltName").addEventListener("input",function(){
+  fillAltList();
+  if(!$("#fAltPrice").value.trim()){
+    var pr=altPriceFromName(this.value);
+    if(pr) $("#fAltPrice").value=pr;
+  }
+});
+$("#fAltName").addEventListener("change",function(){
+  var pr=altPriceFromName(this.value);
+  if(pr) $("#fAltPrice").value=pr;
+});
 
 function shrinkImage(file){
   return new Promise(function(res,rej){
@@ -1264,6 +1360,9 @@ $("#saveBtn").addEventListener("click",function(){
   [].forEach.call($("#formSizes").querySelectorAll("input[data-fprice]"),function(i){
     prices[i.dataset.fprice]=numOnly(i.value);
   });
+  var altName=$("#fAltName").value.trim();
+  var altPrice=numOnly($("#fAltPrice").value);
+  var altRec=(altName||altPrice||formAlt.image)?{name:altName,price:altPrice,image:formAlt.image}:null;
   var now=Date.now();
   var rec;
   if(editingId){
@@ -1272,11 +1371,12 @@ $("#saveBtn").addEventListener("click",function(){
     rec.ratio=numOnly($("#fRatio").value);
     rec.oil=numOnly($("#fOil").value);
     rec.prices=prices;
+    rec.alt=altRec;
     if(formImageTouched) rec.image=formImage;
     rec.updatedAt=now;
   }else{
     rec={id:uid(),name:name,ratio:numOnly($("#fRatio").value),oil:numOnly($("#fOil").value),
-         prices:prices,image:formImage,createdAt:now,updatedAt:now};
+         prices:prices,image:formImage,alt:altRec,createdAt:now,updatedAt:now};
   }
   persist(rec).then(function(){
     closeForm(); render();
@@ -1360,7 +1460,7 @@ $("#importFile").addEventListener("change",function(){
       var rec={
         id:p.id||uid(), name:String(p.name),
         ratio:p.ratio?String(p.ratio):"", oil:p.oil?String(p.oil):"",
-        prices:p.prices||{}, image:p.image||null,
+        prices:p.prices||{}, image:p.image||null, alt:p.alt||null,
         createdAt:p.createdAt||Date.now(), updatedAt:Date.now()
       };
       var ex=items.find(function(x){return x.id===rec.id;});
