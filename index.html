@@ -504,6 +504,13 @@ body{padding-bottom:16px}
 #altSheetBody{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 .sbox .altp{font-size:15px;font-weight:800;color:var(--green);flex:1 1 auto;text-align:left;min-width:0}
 .alt-hint{font-size:11.5px;color:var(--muted);margin:-6px 0 12px;line-height:1.6}
+/* mixes */
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pgrid .inp{margin:0;min-width:0}
+.pgrid .inp input{width:100%;min-width:0}
+.ptools{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+#partsTotal{font-size:12px;color:#4a6b63}
+#partsTotal.bad{color:#b4462f;font-weight:700}
 </style>
 </head>
 <body>
@@ -741,6 +748,10 @@ body{padding-bottom:16px}
       <button class="menu-item" data-goto="i">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
         <span><span class="t">المخزون</span><br><span class="s">الزجاجات والبخاخ والكراتين والكميات والحد الأدنى</span></span>
+      </button>
+      <button class="menu-item" data-goto="mx">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="15" r="3.2"/><circle cx="17" cy="15" r="3.2"/><path d="M12 4v6"/><path d="M9 7h6"/></svg>
+        <span><span class="t">ميكسات</span><br><span class="s">خلط نوعين أو أكتر مع نسب كل نوع</span></span>
       </button>
       <button class="menu-item" data-goto="m">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l5 3V9l5 3V6l6 4v10z"/><path d="M8 17h8"/></svg>
@@ -1046,12 +1057,12 @@ function openDB(){
   return new Promise(function(res,rej){
     if(!("indexedDB" in window)) return rej(new Error("no idb"));
     var r;
-    try{ r=indexedDB.open(DB_NAME,4); }catch(e){ return rej(e); }
+    try{ r=indexedDB.open(DB_NAME,5); }catch(e){ return rej(e); }
     r.onupgradeneeded=function(){ var d=r.result;
       if(!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE,{keyPath:"id"});
       if(!d.objectStoreNames.contains(OSTORE)) d.createObjectStore(OSTORE,{keyPath:"id"});
       if(!d.objectStoreNames.contains(CSTORE)) d.createObjectStore(CSTORE,{keyPath:"id"});
-      ["inv","sup","cus","mfg","exp","app"].forEach(function(n){
+      ["inv","sup","cus","mfg","exp","app","mix"].forEach(function(n){
         if(!d.objectStoreNames.contains(n)) d.createObjectStore(n,{keyPath:"id"});
       });
     };
@@ -1500,7 +1511,7 @@ $("#exportBtn").addEventListener("click",function(){
   var cfgOut={loyaltyPer:CFG.loyaltyPer,loyaltyValue:CFG.loyaltyValue};
   var data={app:"suraqa-perfume-guide",version:4,exportedAt:new Date().toISOString(),
     perfumes:items,orders:orders,costs:costs,
-    inventory:inv,suppliers:sups,customers:cuss,manufacturing:mfgs,expenses:exps,settings:cfgOut};
+    inventory:inv,suppliers:sups,customers:cuss,manufacturing:mfgs,expenses:exps,mixes:mixes,settings:cfgOut};
   var blob=new Blob([JSON.stringify(data,null,1)],{type:"application/json"});
   var a=document.createElement("a");
   var d=new Date();
@@ -1526,7 +1537,8 @@ $("#importFile").addEventListener("change",function(){
     var ulist=(obj&&obj.customers)||[];
     var mlist=(obj&&obj.manufacturing)||[];
     var xlist=(obj&&obj.expenses)||[];
-    if((!list||!list.length)&&(!olist||!olist.length)&&(!clist||!clist.length)&&(!ilist.length)&&(!slist.length)&&(!ulist.length)&&(!mlist.length)&&(!xlist.length)){ toast("مفيش بيانات في الملف"); return; }
+    var mxlist=(obj&&obj.mixes)||[];
+    if((!list||!list.length)&&(!olist||!olist.length)&&(!clist||!clist.length)&&(!ilist.length)&&(!slist.length)&&(!ulist.length)&&(!mlist.length)&&(!xlist.length)&&(!mxlist.length)){ toast("مفيش بيانات في الملف"); return; }
     function mergeInto(arr,storeKey,rows){
       (rows||[]).forEach(function(r){
         if(!r) return;
@@ -1574,6 +1586,7 @@ $("#importFile").addEventListener("change",function(){
     mergeInto(cuss,ST_CUS,ulist);
     mergeInto(mfgs,ST_MFG,mlist);
     mergeInto(exps,ST_EXP,xlist);
+    mergeInto(mixes,ST_MIX,mxlist);
     if(obj&&obj.settings){ if(obj.settings.loyaltyPer) CFG.loyaltyPer=obj.settings.loyaltyPer; if(obj.settings.loyaltyValue) CFG.loyaltyValue=obj.settings.loyaltyValue; chain=chain.then(function(){ return saveCfg(); }); }
     chain.then(function(){
       render(); renderOrders(); $("#menuOverlay").hidden=true;
@@ -1601,7 +1614,7 @@ function migrateLS(){
         {store:OSTORE, data:lsOrders()},
         {store:CSTORE, data:lsCosts()}
       ];
-      [ST_INV,ST_SUP,ST_CUS,ST_MFG,ST_EXP,ST_APP].forEach(function(st){
+      [ST_INV,ST_SUP,ST_CUS,ST_MFG,ST_EXP,ST_APP,ST_MIX].forEach(function(st){
         var d=lsGet(gKey(st),[]);
         if(!Array.isArray(d)) return;
         jobs.push({store:st,data:d.filter(function(x){ return x&&x.id&&x.id!=="migrated_ls_v1"; })});
@@ -2220,8 +2233,8 @@ $("#tabO").addEventListener("click",function(){ showTab("o"); });
 $("#tabR").addEventListener("click",function(){ showTab("r"); });
 
 /* ================= v4: أقسام التشغيل ================= */
-var ST_INV="inv",ST_SUP="sup",ST_CUS="cus",ST_MFG="mfg",ST_EXP="exp",ST_APP="app";
-var inv=[],sups=[],cuss=[],mfgs=[],exps=[];
+var ST_INV="inv",ST_SUP="sup",ST_CUS="cus",ST_MFG="mfg",ST_EXP="exp",ST_APP="app",ST_MIX="mix";
+var inv=[],sups=[],cuss=[],mfgs=[],exps=[],mixes=[];
 var CFG={pass:"",loyaltyPer:10,loyaltyValue:1};
 var STATUSES=["جديد","قيد التجهيز","تم الشحن","تم التسليم","ملغي"];
 var OFILTER="all",ACCP="month";
@@ -2390,7 +2403,20 @@ var COLL={
       var m=0,t=0;
       exps.forEach(function(e){ var v=parseFloat(e.amount)||0, tt=expTime(e); t+=v; if(tt>=a) m+=v; });
       return '<b>مصاريف الشهر: '+money(m)+' ج.م</b> · الإجمالي '+money(t)+' ج.م';
-    }}
+    }},
+  mix:{t:"الميكسات",add:"+ ميكس جديد",search:"ابحث في الميكسات",empty:"مفيش ميكسات لسه. اضغط «ميكس جديد» واكتب الأنواع ونسبها.",
+    arr:function(){return mixes;},store:"mix",
+    fields:[{k:"parts",l:"الأنواع والنسب",custom:"parts"}],
+    row:function(o){
+      var parts=(o.parts||[]).filter(function(p){return p&&(p.n||p.p);});
+      var title=parts.map(function(p){return esc(p.n||"—");}).join(" + ")||"ميكس";
+      var tot=0; parts.forEach(function(p){ tot+=parseFloat(p.p)||0; });
+      tot=Math.round(tot*100)/100;
+      var chips=parts.map(function(p){ return esc(p.n||"—")+": "+(p.p?esc(p.p)+"%":"—"); });
+      if(parts.length&&tot!==100) chips.push('<span class="warn">المجموع '+esc(String(tot))+'%</span>');
+      return rowCard("mix",o.id,title,parts.length?esc(String(tot))+'%':"—",chips);
+    },
+    sum:function(){ return '<b>'+mixes.length+' ميكس</b> محفوظ'; }}
 };
 
 function expTime(e){
@@ -2422,6 +2448,17 @@ function openCollForm(key,id){
   var h="";
   c.fields.forEach(function(f){
     var v=(rec&&rec[f.k]!=null)?rec[f.k]:"";
+    if(f.custom==="parts"){
+      var pv=(rec&&Array.isArray(rec.parts))?rec.parts.filter(function(x){return x&&(x.n||x.p);}):[];
+      while(pv.length<2) pv.push({n:"",p:""});
+      h+='<div class="field"><label>الأنواع</label><div class="pgrid" id="pnames">'+pv.map(function(p,i){
+          return '<div class="inp"><input class="pname" type="text" value="'+esc(p.n||"")+'" placeholder="نوع '+(i+1)+'" autocomplete="off"></div>';
+        }).join("")+'</div></div>'+
+        '<div class="field"><label>النسب</label><div class="pgrid" id="ppcts">'+pv.map(function(p,i){
+          return '<div class="inp"><input class="ppct" type="text" inputmode="decimal" value="'+esc(p.p||"")+'" placeholder="0"><span class="suf">%</span></div>';
+        }).join("")+'</div><div class="ptools"><button type="button" class="mini" id="partsAdd">+ إضافة نوع</button><span id="partsTotal"></span></div></div>';
+      return;
+    }
     if(f.opts){
       h+='<div class="field"><label for="cf_'+f.k+'">'+f.l+'</label><div class="inp"><select id="cf_'+f.k+'">'+
         f.opts.map(function(o){ return '<option value="'+esc(o)+'"'+(String(v)===String(o)?' selected':'')+'>'+esc(o)+'</option>'; }).join("")+
@@ -2431,8 +2468,19 @@ function openCollForm(key,id){
     }
   });
   $("#cfBody").innerHTML=h;
+  partsTotal();
   $("#cfOverlay").hidden=false;
   document.body.style.overflow="hidden";
+}
+function partsTotal(){
+  var el=document.getElementById("partsTotal"); if(!el) return;
+  var t=0,n=0;
+  [].slice.call(document.querySelectorAll("#cfBody .ppct")).forEach(function(i){
+    var v=parseFloat(numOnly(i.value)); if(!isNaN(v)){ t+=v; n++; }
+  });
+  var r=Math.round(t*100)/100;
+  el.textContent="المجموع: "+r+"%";
+  el.className=(n&&r===100)?"":"bad";
 }
 function closeCollForm(){
   $("#cfOverlay").hidden=true;
@@ -2445,6 +2493,20 @@ function saveCollForm(){
   var obj=rec?rec:{id:uid(),createdAt:Date.now()};
   var miss="";
   c.fields.forEach(function(f){
+    if(f.custom==="parts"){
+      var names=[].slice.call(document.querySelectorAll("#cfBody .pname"));
+      var pcts=[].slice.call(document.querySelectorAll("#cfBody .ppct"));
+      var parts=[];
+      names.forEach(function(n,i){
+        var nm=String(n.value||"").trim();
+        var p=numOnly(String(((pcts[i]||{}).value)||"")).trim();
+        if(!nm&&!p) return;
+        parts.push({n:nm,p:p});
+      });
+      if(!parts.length){ if(!miss) miss="نوع واحد على الأقل"; return; }
+      obj.parts=parts;
+      return;
+    }
     var e=$("#cf_"+f.k);
     var v=e?e.value:"";
     if(f.num) v=numOnly(v);
@@ -2465,7 +2527,7 @@ function saveCollForm(){
 function askCollDelete(kind,id){
   var c=COLL[kind]; if(!c) return;
   var rec=c.arr().find(function(x){return x.id===id;}); if(!rec) return;
-  var nm=rec.name||rec.product||rec.cat||"";
+  var nm=rec.name||rec.product||rec.cat||((rec.parts||[]).map(function(p){return p.n;}).filter(Boolean).join(" + "))||"";
   $("#confirmTitle").textContent="حذف";
   $("#confirmText").textContent="هتحذف «"+nm+"»؟ مش هينفع ترجع تاني.";
   $("#confirmOverlay").hidden=false;
@@ -2732,6 +2794,14 @@ function csvInventory(){
   csvDownload("suraqa-inventory-"+ymd(new Date())+".csv",rows);
   toast("تم تنزيل ملف المخزون");
 }
+function csvMixes(){
+  var rows=[["الأنواع","النسب"]];
+  mixes.forEach(function(o){
+    var parts=(o.parts||[]).filter(function(p){return p&&(p.n||p.p);});
+    rows.push([parts.map(function(p){return p.n||"";}).join(" + "), parts.map(function(p){return (p.p||"")+"%";}).join(" / ")]);
+  });
+  csvDownload("suraqa-mixes-"+ymd(new Date())+".csv",rows);
+}
 function csvCustomers(){
   var rows=[["العميل","الهاتف","العنوان","عدد الطلبات","إجمالي الشراء","نقاط الولاء","ملاحظات"]];
   cuss.forEach(function(c){
@@ -2750,6 +2820,7 @@ function doExport(kind){
   else if(kind==="exp") csvExpenses();
   else if(kind==="inv") csvInventory();
   else if(kind==="cus") csvCustomers();
+  else if(kind==="mix") csvMixes();
   else if(kind==="print") window.print();
 }
 
@@ -2799,7 +2870,7 @@ function v4Mount(){
   add("viewD",'<div id="dashBody"></div>');
   add("viewA",'<div class="periodrow" id="accPeriod"><button type="button" data-acc="today">اليوم</button><button type="button" data-acc="month" class="on">هذا الشهر</button><button type="button" data-acc="all">كل الفترة</button></div><div id="accBody"></div>');
   add("viewK",calcHTML());
-  ["inv","sup","cus","mfg","exp"].forEach(function(k){
+  ["inv","sup","cus","mfg","exp","mix"].forEach(function(k){
     var c=COLL[k];
     add("view_"+k,
       '<div class="toolbar"><div class="search" id="wrap_'+k+'">'+SEARCHSVG+
@@ -2827,6 +2898,7 @@ function v4Mount(){
   VIEWS.c={el:"view_cus",tag:"العملاء والولاء",render:function(){ renderColl("cus"); }};
   VIEWS.m={el:"view_mfg",tag:"التصنيع",render:function(){ renderColl("mfg"); }};
   VIEWS.x={el:"view_exp",tag:"المصاريف",render:function(){ renderColl("exp"); }};
+  VIEWS.mx={el:"view_mix",tag:"الميكسات",render:function(){ renderColl("mix"); }};
   VIEWS.a={el:"viewA",tag:"المحاسبة",render:renderAcc};
   VIEWS.k={el:"viewK",tag:"حاسبة السعر",render:renderCalc};
 
@@ -2842,7 +2914,7 @@ function v4Mount(){
       else askCollDelete(kind,id);
     }
   });
-  ["inv","sup","cus","mfg","exp"].forEach(function(k){
+  ["inv","sup","cus","mfg","exp","mix"].forEach(function(k){
     var q=$("#q_"+k); if(q) q.addEventListener("input",function(){ renderColl(k); });
     var cl=$("#clr_"+k); if(cl) cl.addEventListener("click",function(){ var i=$("#q_"+k); i.value=""; renderColl(k); i.focus(); });
   });
@@ -2898,6 +2970,22 @@ function v4Mount(){
   $("#cfClose").addEventListener("click",closeCollForm);
   $("#cfCancel").addEventListener("click",closeCollForm);
   $("#cfSave").addEventListener("click",saveCollForm);
+  var cf=document.getElementById("cfBody");
+  if(cf){
+    cf.addEventListener("click",function(e){
+      if(!e.target||e.target.id!=="partsAdd") return;
+      var w=document.getElementById("pnames"), q=document.getElementById("ppcts");
+      if(!w||!q) return;
+      var n=w.querySelectorAll(".pname").length+1;
+      w.insertAdjacentHTML("beforeend",'<div class="inp"><input class="pname" type="text" placeholder="نوع '+n+'" autocomplete="off"></div>');
+      q.insertAdjacentHTML("beforeend",'<div class="inp"><input class="ppct" type="text" inputmode="decimal" placeholder="0"><span class="suf">%</span></div>');
+      var ins=w.querySelectorAll(".pname"); if(ins.length) ins[ins.length-1].focus();
+      partsTotal();
+    });
+    cf.addEventListener("input",function(e){
+      if(e.target&&e.target.classList&&e.target.classList.contains("ppct")) partsTotal();
+    });
+  }
   $("#cfOverlay").addEventListener("click",function(e){ if(e.target===this) closeCollForm(); });
 
   $("#passBtn").addEventListener("click",function(){
@@ -2947,9 +3035,9 @@ function boot(){
   }).then(function(){
     return seedCosts();
   }).then(function(){
-    return Promise.all([gAll(ST_INV),gAll(ST_SUP),gAll(ST_CUS),gAll(ST_MFG),gAll(ST_EXP),gAll(ST_APP)]);
+    return Promise.all([gAll(ST_INV),gAll(ST_SUP),gAll(ST_CUS),gAll(ST_MFG),gAll(ST_EXP),gAll(ST_APP),gAll(ST_MIX)]);
   }).then(function(r){
-    inv=r[0]||[]; sups=r[1]||[]; cuss=r[2]||[]; mfgs=r[3]||[]; exps=r[4]||[];
+    inv=r[0]||[]; sups=r[1]||[]; cuss=r[2]||[]; mfgs=r[3]||[]; exps=r[4]||[]; mixes=r[6]||[];
     var row=(r[5]||[]).find(function(x){ return x.id==="cfg"; });
     if(row&&row.data){
       if(row.data.loyaltyPer) CFG.loyaltyPer=row.data.loyaltyPer;
