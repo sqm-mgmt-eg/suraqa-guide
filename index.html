@@ -508,6 +508,11 @@ body{padding-bottom:16px}
 .pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .pgrid .inp{margin:0;min-width:0}
 .pgrid .inp input{width:100%;min-width:0}
+.pfield label{text-align:center}
+.pfield .pgrid{gap:8px}
+.pfield .inp{height:44px;border-radius:12px}
+.pfield .inp input{font-size:15px}
+.pfield .inp .suf{font-size:13px}
 .ptools{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
 #partsTotal{font-size:12px;color:#4a6b63}
 #partsTotal.bad{color:#b4462f;font-weight:700}
@@ -2451,10 +2456,10 @@ function openCollForm(key,id){
     if(f.custom==="parts"){
       var pv=(rec&&Array.isArray(rec.parts))?rec.parts.filter(function(x){return x&&(x.n||x.p);}):[];
       while(pv.length<2) pv.push({n:"",p:""});
-      h+='<div class="field"><label>الأنواع</label><div class="pgrid" id="pnames">'+pv.map(function(p,i){
+      h+='<div class="field pfield"><label>الأنواع</label><div class="pgrid" id="pnames">'+pv.map(function(p,i){
           return '<div class="inp"><input class="pname" type="text" value="'+esc(p.n||"")+'" placeholder="نوع '+(i+1)+'" autocomplete="off"></div>';
         }).join("")+'</div></div>'+
-        '<div class="field"><label>النسب (بالجرام)</label><div class="pgrid" id="ppcts">'+pv.map(function(p,i){
+        '<div class="field pfield"><label>النسب</label><div class="pgrid" id="ppcts">'+pv.map(function(p,i){
           return '<div class="inp"><input class="ppct" type="text" inputmode="decimal" value="'+esc(p.p||"")+'" placeholder="0"><span class="suf">جم</span></div>';
         }).join("")+'</div><div class="ptools"><button type="button" class="mini" id="partsAdd">+ إضافة نوع</button><span id="partsTotal"></span></div></div>'+
         '<div class="field"><label for="cf_size">حجم الزجاجة</label><div class="inp"><input id="cf_size" type="text" inputmode="decimal" value="'+esc(rec&&rec.size?rec.size:"")+'" placeholder="50"><span class="suf">ملي</span></div></div>';
