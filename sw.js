@@ -1,4 +1,4 @@
-const V='suraqa-guide-v27';
+const V='suraqa-guide-v28';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 
 self.addEventListener('install',function(e){
