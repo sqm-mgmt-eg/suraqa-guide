@@ -2483,7 +2483,7 @@ function openCollForm(key,id){
           '<datalist id="cf_sizeList">'+SIZES.map(function(s){return '<option value="'+s+'"></option>';}).join("")+'</datalist></div>';
         return;
       }
-      h+='<div class="field"><label for="cf_date">'+f.l+'</label><div class="inp"><input id="cf_date" type="date" value="'+esc(lv)+'"></div></div>';
+      h+='<div class="field"><label for="cf_date">'+f.l+'</label><div class="inp"><input id="cf_date" type="text" inputmode="numeric" value="'+esc(dmyFromISO(lv))+'" placeholder="12/12/2026" autocomplete="off"></div></div>';
       if(rec&&lastE) h+='<p style="margin:-2px 0 4px;padding:0;border:0;background:none;font-size:12px;color:#6b6b6b;line-height:1.6">لو غيّرت الصنف أو الحجم هنا، بيتعدّل آخر سطر في السجل. عشان تضيف مرة جديدة اضغط «+ سجّل» من الكارت.</p>';
       return;
     }
@@ -2524,7 +2524,9 @@ function saveCollForm(){
     var se=document.getElementById("cf_size");
     logSize=se?numOnly(String(se.value||"")).trim():"";
     var de=document.getElementById("cf_date");
-    logDate=de?String(de.value||"").trim():"";
+    logDate=de?isoFromInput(de.value):"";
+    if(logDate===null){ toast("التاريخ مش مفهوم، اكتبه زي 12/12/2026"); if(de) de.focus(); return; }
+    if(!logDate) logDate=ymd(new Date());
   }
   var rec=CFORM.id?c.arr().find(function(x){return x.id===CFORM.id;}):null;
   var obj=rec?rec:{id:uid(),createdAt:Date.now()};
@@ -2588,11 +2590,21 @@ function cliTimes(n){
   if(n>=3&&n<=10) return n+" مرات";
   return n+" مرة";
 }
-function cliDate(s){
+function cliDate(s){ return dmyFromISO(s) || String(s||""); }
+function dmyFromISO(s){
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||""));
+  return m ? (m[3]+"/"+m[2]+"/"+m[1]) : String(s||"");
+}
+function isoFromInput(v){
+  var s=fixDigits(String(v||"")).replace(/\s+/g,"").replace(/[^0-9\/\-\.]/g,"");
   if(!s) return "";
-  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s));
-  if(!m) return String(s);
-  return (+m[3])+" "+MONTHS[+m[2]-1]+" "+m[1];
+  var m=/^(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})$/.exec(s);
+  if(m) return m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2);
+  m=/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/.exec(s);
+  if(m) return m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2);
+  m=/^(\d{2})(\d{2})(\d{4})$/.exec(s);
+  if(m) return m[3]+"-"+m[2]+"-"+m[1];
+  return null;
 }
 function openCli(id){
   var c=cuss.find(function(x){return x.id===id;}); if(!c) return;
@@ -2619,7 +2631,7 @@ function renderCliBody(){
   h+='<datalist id="cliItemList">'+names.map(function(n){return '<option value="'+esc(n)+'"></option>';}).join("")+'</datalist>';
   h+='<div class="field"><label for="cliSize">الحجم</label><div class="inp"><input id="cliSize" type="text" inputmode="decimal" list="cliSizeList" placeholder="50"><span class="suf">ملي</span></div></div>';
   h+='<datalist id="cliSizeList">'+SIZES.map(function(s){return '<option value="'+s+'"></option>';}).join("")+'</datalist>';
-  h+='<div class="field"><label for="cliDate">التاريخ</label><div class="inp"><input id="cliDate" type="date" value="'+ymd(new Date())+'"></div></div>';
+  h+='<div class="field"><label for="cliDate">التاريخ</label><div class="inp"><input id="cliDate" type="text" inputmode="numeric" value="'+dmyFromISO(ymd(new Date()))+'" placeholder="12/12/2026" autocomplete="off"></div></div>';
   h+='<button class="btn btn-gold" type="button" id="cliAdd" style="width:100%;margin:2px 0 16px">+ سجّل</button>';
   h+='<div class="sec-title" style="margin:0 0 8px">اللي خده ('+log.length+')</div>';
   h+= log.length? log.map(function(e){
@@ -2634,7 +2646,9 @@ function cliAddEntry(){
   var itemEl=$("#cliItem"), sizeEl=$("#cliSize"), dateEl=$("#cliDate");
   var item=String(itemEl?itemEl.value:"").trim();
   var size=numOnly(String(sizeEl?sizeEl.value:"")).trim();
-  var date=String(dateEl?dateEl.value:"").trim()||ymd(new Date());
+  var date=isoFromInput(dateEl?dateEl.value:"");
+  if(date===null){ toast("التاريخ مش مفهوم، اكتبه زي 12/12/2026"); if(dateEl) dateEl.focus(); return; }
+  if(!date) date=ymd(new Date());
   if(!item){ toast("اكتب الصنف"); if(itemEl) itemEl.focus(); return; }
   if(!Array.isArray(c.log)) c.log=[];
   c.log.push({id:uid(),item:item,size:size,date:date,ts:Date.now()});
@@ -2937,7 +2951,7 @@ function csvCustomers(){
     var log=cliLog(c).slice().sort(function(a,b){ return (a.ts||0)-(b.ts||0); });
     if(!log.length){ rows.push([c.name||"", c.address||"", "", "", ""]); return; }
     log.forEach(function(e){
-      rows.push([c.name||"", c.address||"", e.item||"", e.size?e.size+" ملي":"", e.date||""]);
+      rows.push([c.name||"", c.address||"", e.item||"", e.size?e.size+" ملي":"", e.date?dmyFromISO(e.date):""]);
     });
   });
   csvDownload("suraqa-clients-"+ymd(new Date())+".csv",rows);
@@ -3102,6 +3116,16 @@ function v4Mount(){
   if(cliB) cliB.addEventListener("click",function(e){
     if(e.target.closest("#cliAdd")){ cliAddEntry(); return; }
     var d=e.target.closest("[data-logdel]"); if(d){ cliDelEntry(d.dataset.logdel); return; }
+  });
+  document.addEventListener("focusin",function(e){
+    var t=e.target;
+    if(t&&(t.id==="cliDate"||t.id==="cf_date")){ try{ t.select(); }catch(err){} }
+  });
+  document.addEventListener("focusout",function(e){
+    var t=e.target;
+    if(!t||(t.id!=="cliDate"&&t.id!=="cf_date")) return;
+    var iso=isoFromInput(t.value);
+    if(iso) t.value=dmyFromISO(iso);
   });
   var cf=document.getElementById("cfBody");
   if(cf){
