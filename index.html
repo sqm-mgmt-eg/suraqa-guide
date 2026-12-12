@@ -202,6 +202,8 @@ header.brand .tag{
 .inp:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(1,62,55,.08)}
 .inp input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px;height:100%}
 .inp input::placeholder{color:#A9B4AE}
+.inp.inp-area{height:auto;padding:8px 12px;align-items:stretch}
+.inp.inp-area textarea{max-height:150px;overflow:auto;width:100%}
 .inp .suf{font-size:14px;font-weight:800;color:var(--gold-d);flex:0 0 auto}
 .quick{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .quick button{
@@ -958,7 +960,7 @@ body{padding-bottom:16px}
       <p class="note" style="margin:0 0 12px">الصق محتوى ملف CSV هنا، أو اختار الملف من جهازك. البرنامج بيعرف الأعمدة من اسم العمود: الاسم (أو الاسم بالعربي)، الاسم بالإنجليزي، الدار / البيت، سنة الإصدار، العيلة العطرية، النوع، الموسم، نوتات المقدمة / القلب / القاعدة، كلمات مفتاحية، العطار، ملاحظات، المصادر. مش لازم نفس الترتيب ولا نفس الأسماء بالحرف.</p>
       <div class="field">
         <label for="impText">نص الـCSV</label>
-        <div class="inp"><textarea id="impText" rows="7" placeholder="الاسم,الدار,سنة الإصدار,العيلة,..." style="width:100%;border:0;outline:0;background:transparent;font-family:inherit;font-size:13px;color:var(--green);resize:vertical;line-height:1.6"></textarea></div>
+        <div class="inp inp-area"><textarea id="impText" rows="5" placeholder="الاسم,الدار,سنة الإصدار,العيلة,..." style="width:100%;border:0;outline:0;background:transparent;font-family:inherit;font-size:13px;color:var(--green);resize:vertical;line-height:1.6"></textarea></div>
       </div>
       <input id="impFile" type="file" accept=".csv,text/csv,text/plain" hidden>
       <div style="display:flex;gap:8px;margin-bottom:10px">
@@ -3741,6 +3743,7 @@ function v4Mount(){
         (res.dup?' · اتخطى '+res.dup+' موجود بالفعل':'')+
         (res.bad?' · '+res.bad+' سطر من غير اسم':'')+'</div>';
       if(out) out.innerHTML=msg;
+      if(t) t.value="";
       render(); toast("اتضاف "+res.added+" عطر");
     });
   });
