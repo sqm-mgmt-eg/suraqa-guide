@@ -2829,8 +2829,8 @@ function askPool(){
   if(ASK.gender) base=base.filter(function(p){ return p.gender===ASK.gender||p.gender==="يونيسكس"||!p.gender; });
   return base;
 }
-function askClassified(){ return askPool().filter(function(p){ return p.fam&&p.time&&p.mood; }); }
-function askUnclassified(){ return (items||[]).filter(function(p){ return p&&!(p.fam&&p.time&&p.mood); }); }
+function askClassified(){ return askPool().filter(function(p){ return !!p.fam; }); }
+function askUnclassified(){ return (items||[]).filter(function(p){ return p&&!p.fam; }); }
 function askScore(p){
   var s=0;
   if((ASKFAM[ASK.fam]||[]).indexOf(p.fam)>-1) s+=2;
@@ -3007,7 +3007,7 @@ function renderAsk(){
   var total=askClassified().length, need=askUnclassified().length;
   var h="";
   if(need){
-    h+='<div class="askwarn">فيه '+need+' عطر لسه محتاج تصنيف (العيلة والوقت والطابع) ومش داخل في الترشيح.'+
+    h+='<div class="askwarn">فيه '+need+' عطر لسه من غير عيلة ومش داخل في الترشيح.'+
        '<button type="button" class="mini" data-askgoto="p">افتح دليل العطور</button></div>';
   }
   var q=(ASK.q||"").trim();
@@ -3022,7 +3022,7 @@ function renderAsk(){
   }
   if(!total){
     h+='<div class="askempty"><h3>لسه مفيش عطور مصنّفة</h3>'+
-       '<p>افتح أي عطر من دليل العطور، وفي آخر الفورم حدد العيلة والوقت والطابع ومكان الرف. بعد كده المساعد هيقدر يرشّح من عطورك.</p>'+
+       '<p>افتح أي عطر من دليل العطور، وفي آخر الفورم حدد العيلة (والوقت والطابع لو حبيت) ومكان الرف. بعد كده المساعد هيقدر يرشّح من عطورك.</p>'+
        '<button class="btn btn-gold" type="button" data-askgoto="p">افتح دليل العطور</button></div>';
     box.innerHTML=h; return;
   }
