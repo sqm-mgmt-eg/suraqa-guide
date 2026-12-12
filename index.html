@@ -149,15 +149,15 @@ header.brand .tag{
 .sizes-title{
   margin:5px 0 3px;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--gold-d);
 }
-.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;grid-auto-rows:min-content}
 .sbox{
-  background:var(--ivory);border:1.5px solid var(--gold);border-radius:9px;
-  padding:2px 7px;display:flex;flex-direction:row;align-items:center;gap:5px;min-width:0;
+  background:var(--ivory);border:1.5px solid var(--gold);border-radius:8px;
+  padding:1px 6px;display:flex;flex-direction:row;align-items:center;gap:4px;min-width:0;align-self:start;
 }
-.sbox .sz{font-size:10px;line-height:1.2;white-space:nowrap;font-weight:800;color:var(--gold-d);letter-spacing:.03em}
+.sbox .sz{font-size:10px;line-height:1.2;white-space:nowrap;font-weight:800;color:var(--gold-d);letter-spacing:.02em}
 .sbox input{
   width:100%;border:0;outline:0;background:transparent;color:var(--green);
-  font-size:15px;font-weight:800;padding:0;text-align:left;min-width:0;flex:1 1 auto;line-height:1.3;
+  font-size:15px;font-weight:800;padding:0;text-align:left;min-width:0;flex:1 1 auto;line-height:1.2;
 }
 .sbox input::placeholder{color:#B9C2BC;font-weight:600}
 .sbox.cur{border-color:var(--green);box-shadow:0 0 0 3px rgba(1,62,55,.08)}
@@ -482,7 +482,7 @@ body{padding-bottom:78px}
 .notebottle.mini .nb-lbl{font-size:6px}
 .notebottle.mini .nb-txt{font-size:7.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pcls{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
-.card-mid{display:flex;gap:8px;align-items:stretch}
+.card-mid{display:flex;gap:8px;align-items:center}
 .card-mid .sizes{flex:1;min-width:0}
 .nb-mini{flex:0 0 54px;background:none;border:0;padding:0;cursor:pointer;align-self:center;font-family:inherit}
 .nb-mini:active{transform:scale(.97)}
@@ -1342,8 +1342,8 @@ function cardHTML(p){
           (p.oil?'<span class="mchip"><i>زيت</i><b>'+esc(p.oil)+'</b><i>ج.م</i></span>':'')+
         '</div>'+
         ((p.season||p.gender)?'<div class="pcls">'+
-          (p.season?'<span class="mchip"><i>موسم</i><b>'+esc(p.season)+'</b></span>':'')+
-          (p.gender?'<span class="mchip"><i>نوع</i><b>'+esc(p.gender)+'</b></span>':'')+
+          (p.season?'<span class="mchip"><b>'+esc(p.season)+'</b></span>':'')+
+          (p.gender?'<span class="mchip"><b>'+esc(p.gender)+'</b></span>':'')+
         '</div>':'')+
       '</div>'+
       '<div class="card-actions">'+
@@ -2863,11 +2863,11 @@ function askSizesHTML(p){
 function askCardHTML(p){
   var img=p.image?'<img src="'+p.image+'" alt="'+esc(p.name)+'">':SVG_BOTTLE;
   var chips=[];
-  if(p.fam) chips.push("العيلة: "+esc(p.fam));
-  if(p.time) chips.push("الوقت: "+esc(p.time));
-  if(p.mood) chips.push("الطابع: "+esc(p.mood));
-  if(p.season) chips.push("الموسم: "+esc(p.season));
-  if(p.gender) chips.push("النوع: "+esc(p.gender));
+  if(p.fam) chips.push(esc(p.fam));
+  if(p.time) chips.push(esc(p.time));
+  if(p.mood) chips.push(esc(p.mood));
+  if(p.season) chips.push(esc(p.season));
+  if(p.gender) chips.push(esc(p.gender));
   var sz=askSizesHTML(p);
   return '<article class="askcard">'+
     '<div class="askhead"><div class="thumb">'+img+'</div><div class="askmeta"><h3>'+esc(p.name)+'</h3>'+
@@ -3090,11 +3090,11 @@ function openNotes(id){
   var t=$("#notesTitle"); if(t) t.textContent=p.name||"العطر";
   var body=$("#notesBody"); if(!body) return;
   var chips=[];
-  if(p.gender) chips.push("النوع: "+esc(p.gender));
-  if(p.fam) chips.push("العيلة: "+esc(p.fam));
-  if(p.time) chips.push("الوقت: "+esc(p.time));
-  if(p.mood) chips.push("الطابع: "+esc(p.mood));
-  if(p.season) chips.push("الموسم: "+esc(p.season));
+  if(p.gender) chips.push(esc(p.gender));
+  if(p.fam) chips.push(esc(p.fam));
+  if(p.time) chips.push(esc(p.time));
+  if(p.mood) chips.push(esc(p.mood));
+  if(p.season) chips.push(esc(p.season));
   var sz="";
   SIZES.forEach(function(sz2){
     var v=(p.prices&&p.prices[sz2])||"";
