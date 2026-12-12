@@ -461,6 +461,64 @@ body{padding-bottom:78px}
   .profcard,.rcard,.calcbox{border-color:#ccc!important;box-shadow:none!important}
 }
 
+/* ---- notes bottle ---- */
+.notebottle{width:100%;max-width:132px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.nb-cap{width:34%;height:12px;border-radius:5px 5px 2px 2px;background:var(--gold)}
+.nb-neck{width:24%;height:8px;background:rgba(230,182,133,.55);border-radius:0 0 3px 3px}
+.nb-body{width:100%;margin-top:2px;border:2px solid var(--gold);border-radius:14px 14px 18px 18px;background:var(--green);padding:7px 6px;display:flex;flex-direction:column;gap:5px;min-height:126px;box-shadow:inset 0 0 0 3px rgba(247,241,232,.10)}
+.nb-sec{background:var(--ivory);border-radius:9px;padding:4px 6px;display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.nb-sec.nb-top{background:rgba(247,241,232,.98)}
+.nb-sec.nb-heart{background:rgba(230,182,133,.85)}
+.nb-sec.nb-base{background:rgba(230,182,133,.55)}
+.nb-lbl{font-size:9px;font-weight:800;color:var(--green-deep);opacity:.75}
+.nb-txt{font-size:10.5px;font-weight:700;color:var(--green-deep);line-height:1.35;word-break:break-word}
+.notebottle.mini{max-width:54px}
+.notebottle.mini .nb-cap{height:7px}
+.notebottle.mini .nb-neck{height:5px}
+.notebottle.mini .nb-body{padding:4px 3px;gap:3px;min-height:88px;border-width:1.5px;border-radius:9px 9px 11px 11px}
+.notebottle.mini .nb-sec{padding:2px 3px;border-radius:5px}
+.notebottle.mini .nb-lbl{font-size:6px}
+.notebottle.mini .nb-txt{font-size:7.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcls{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.card-mid{display:flex;gap:8px;align-items:stretch}
+.card-mid .sizes{flex:1;min-width:0}
+.nb-mini{flex:0 0 54px;background:none;border:0;padding:0;cursor:pointer;align-self:center;font-family:inherit}
+.nb-mini:active{transform:scale(.97)}
+.legacyhint{font-size:12px;color:#6b6b6b;line-height:1.6;margin:-4px 0 10px;padding:8px 10px;background:rgba(230,182,133,.16);border-radius:10px}
+
+/* ---- perfume assistant ---- */
+.askwrap{padding:2px 0 18px}
+.askdots{display:flex;gap:6px;justify-content:center;margin:4px 0 14px}
+.askdots i{width:8px;height:8px;border-radius:50%;background:rgba(230,182,133,.45);display:block}
+.askdots i.on{background:var(--gold)}
+.askq{font-size:19px;font-weight:800;color:var(--gold);text-align:center;margin:0 0 16px;line-height:1.5}
+.askbtn{display:block;width:100%;min-height:96px;border-radius:18px;border:1.5px solid rgba(230,182,133,.9);background:var(--card);color:var(--green-deep);font-size:22px;font-weight:800;font-family:inherit;margin-bottom:12px;cursor:pointer;transition:transform .12s ease}
+.askbtn:active{transform:scale(.98)}
+.askbtn small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:5px}
+.askback{background:none;border:0;color:var(--muted);font-family:inherit;font-size:13px;font-weight:700;padding:8px;cursor:pointer}
+.askfoot{display:flex;gap:10px;margin-top:4px}
+.askfoot .btn{flex:1}
+.askcard{background:var(--card);border:1.5px solid rgba(230,182,133,.7);border-radius:20px;padding:14px;margin-bottom:12px}
+.askhead{display:flex;gap:12px;align-items:center}
+.askhead .thumb{width:64px;height:64px;border-radius:14px;overflow:hidden;background:var(--ivory);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.askhead .thumb img{width:100%;height:100%;object-fit:cover}
+.askhead .thumb svg{width:34px;height:34px;color:var(--gold)}
+.askmeta{min-width:0}
+.askhead h3{margin:0;font-size:19px;color:var(--green-deep);font-weight:800}
+.askchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.askshelf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;background:rgba(230,182,133,.20);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--green-deep)}
+.askshelf b{font-size:15px}
+.asksizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.asksize{background:var(--ivory);border:1px solid rgba(230,182,133,.55);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;color:var(--green-deep)}
+.asknotes{font-size:12.5px;color:#6b6b6b;line-height:1.6;margin-top:2px}
+.askwarn{background:rgba(230,182,133,.18);border:1px solid rgba(230,182,133,.6);border-radius:14px;padding:11px 12px;font-size:13px;line-height:1.7;color:var(--green-deep);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.askempty{text-align:center;padding:26px 10px}
+.askempty h3{margin:0 0 8px;color:var(--gold);font-size:18px}
+.askempty p{margin:0 0 16px;font-size:13.5px;line-height:1.8;color:var(--muted)}
+
+.askbtn-skip{min-height:64px;font-size:16px;border-style:dashed;color:var(--muted);background:transparent}
+.askbtn-skip small{margin-top:2px}
+
 /* ---- clients log ---- */
 .clirow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid rgba(230,182,133,.55);border-radius:12px;padding:9px 11px;margin-bottom:7px}
 .clirow .clit{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -549,6 +607,7 @@ body{padding-bottom:16px}
       </button>
     </div>
     <div class="add-row">
+      <button class="mini" id="impOpen" type="button" style="align-self:center;margin-inline-end:8px">استيراد عطور</button>
       <button class="btn btn-gold" id="addBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         إضافة عطر جديد
@@ -617,6 +676,19 @@ body{padding-bottom:16px}
     <div id="repBody"></div>
   </section>
 
+  <section class="view" id="viewAsk" hidden>
+    <div class="toolbar">
+      <div class="search" id="askWrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+        <input id="askQ" type="search" autocomplete="off" placeholder="ابحث بالاسم أو بالنوتة (فانيليا، حمضيات...)">
+        <button class="clr" id="askClr" aria-label="مسح البحث">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="askBody"></div>
+  </section>
+
   <div id="dynViews"></div>
 </div>
 
@@ -656,6 +728,72 @@ body{padding-bottom:16px}
         <label for="fOil">سعر جرام الزيت الخام</label>
         <div class="inp"><input id="fOil" type="text" inputmode="decimal" placeholder=""><span class="suf">ج.م</span></div>
       </div>
+
+      <div class="sec-title">تصنيف العطر (لمساعد العطر)</div>
+      <div class="field">
+        <label for="fGender">النوع</label>
+        <div class="inp"><select id="fGender">
+          <option value="">— اختار —</option>
+          <option value="رجالي">رجالي</option>
+          <option value="حريمي">حريمي</option>
+          <option value="يونيسكس">يونيسكس</option>
+        </select></div>
+      </div>
+      <div class="field">
+        <label for="fFam">العيلة</label>
+        <div class="inp"><select id="fFam">
+          <option value="">— اختار —</option>
+          <option value="شرقي">شرقي</option>
+          <option value="خشبي">خشبي</option>
+          <option value="حمضي">حمضي</option>
+          <option value="زهري">زهري</option>
+          <option value="مسكي">مسكي</option>
+        </select></div>
+      </div>
+      <div class="field">
+        <label for="fTime">الوقت</label>
+        <div class="inp"><select id="fTime">
+          <option value="">— اختار —</option>
+          <option value="نهار">نهار</option>
+          <option value="ليل">ليل</option>
+          <option value="الاتنين">الاتنين</option>
+        </select></div>
+      </div>
+      <div class="field">
+        <label for="fMood">الطابع</label>
+        <div class="inp"><select id="fMood">
+          <option value="">— اختار —</option>
+          <option value="دافي">دافي</option>
+          <option value="منعش">منعش</option>
+          <option value="متوازن">متوازن</option>
+        </select></div>
+      </div>
+      <div class="field">
+        <label for="fSeason">الموسم</label>
+        <div class="inp"><select id="fSeason">
+          <option value="">— اختار —</option>
+          <option value="صيفي">صيفي</option>
+          <option value="شتوي">شتوي</option>
+          <option value="الاتنين">الاتنين</option>
+        </select></div>
+      </div>
+      <div class="field">
+        <label for="fShelf">مكان الرف</label>
+        <div class="inp"><input id="fShelf" type="text" placeholder="رف 2 - شمال" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="fTop">المقدمة (افصل بينها بفاصلة)</label>
+        <div class="inp"><input id="fTop" type="text" placeholder="ليمون، برتقال" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="fHeart">القلب (افصل بينها بفاصلة)</label>
+        <div class="inp"><input id="fHeart" type="text" placeholder="ورد، ياسمين" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="fBase">القاعدة (افصل بينها بفاصلة)</label>
+        <div class="inp"><input id="fBase" type="text" placeholder="عود، مسك، فانيليا" autocomplete="off"></div>
+      </div>
+      <p class="legacyhint" id="legacyNotes" hidden></p>
 
       <div class="field">
         <label>صورة العطر</label>
@@ -738,6 +876,10 @@ body{padding-bottom:16px}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v2.5h-4z"/><path d="M9 4.5h6l1.2 3.2c.2.5.3 1 .3 1.6V19a2.5 2.5 0 0 1-2.5 2.5h-4A2.5 2.5 0 0 1 7.5 19V9.3c0-.6.1-1.1.3-1.6z"/><path d="M7.6 13.5h8.8"/></svg>
         <span><span class="t">دليل العطور</span><br><span class="s">الأسعار والصور وأحجام كل عطر</span></span>
       </button>
+      <button class="menu-item" data-goto="ask">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6 4.6 1.9-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18 16.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg>
+        <span><span class="t">مساعد العطر</span><br><span class="s">تلات ضغطات وتطلّع للزبون عطر مناسب</span></span>
+      </button>
       <button class="menu-item" data-goto="mx">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="15" r="3.2"/><circle cx="17" cy="15" r="3.2"/><path d="M12 4v6"/><path d="M9 7h6"/></svg>
         <span><span class="t">ميكسات</span><br><span class="s">خلط نوعين أو أكتر مع نسب كل نوع</span></span>
@@ -800,6 +942,44 @@ body{padding-bottom:16px}
       </button>
     </div>
     <div class="sheet-body" id="cliBody"></div>
+  </div>
+</div>
+
+<!-- import perfumes -->
+<div class="overlay" id="impOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2>استيراد عطور</h2>
+      <button class="icon-btn" id="impClose" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <p class="note" style="margin:0 0 12px">الصق محتوى ملف CSV هنا، أو اختار الملف من جهازك. البرنامج بيقرأ الأعمدة بأسمائها: الاسم، الدار، سنة الإصدار، العيلة، النوع، الموسم، المقدمة، القلب، القاعدة، كلمات مفتاحية، ملاحظات، المصادر. أي عمود تاني بيتحفظ زي ما هو.</p>
+      <div class="field">
+        <label for="impText">نص الـCSV</label>
+        <div class="inp"><textarea id="impText" rows="7" placeholder="الاسم,الدار,سنة الإصدار,العيلة,..." style="width:100%;border:0;outline:0;background:transparent;font-family:inherit;font-size:13px;color:var(--green);resize:vertical;line-height:1.6"></textarea></div>
+      </div>
+      <input id="impFile" type="file" accept=".csv,text/csv,text/plain" hidden>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <button class="mini" type="button" id="impPick">اختيار ملف CSV</button>
+      </div>
+      <button class="btn btn-gold" type="button" id="impGo" style="width:100%">استورد العطور</button>
+      <div id="impOut" style="margin-top:12px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- perfume notes sheet -->
+<div class="overlay" id="notesOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2 id="notesTitle">العطر</h2>
+      <button class="icon-btn" id="notesClose" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="notesBody"></div>
   </div>
 </div>
 
@@ -1158,6 +1338,10 @@ function cardHTML(p){
           (p.ratio?'<span class="mchip"><i>تشغيل</i><b>'+esc(p.ratio)+'%</b></span>':'')+
           (p.oil?'<span class="mchip"><i>زيت</i><b>'+esc(p.oil)+'</b><i>ج.م</i></span>':'')+
         '</div>'+
+        ((p.season||p.gender)?'<div class="pcls">'+
+          (p.season?'<span class="mchip"><i>موسم</i><b>'+esc(p.season)+'</b></span>':'')+
+          (p.gender?'<span class="mchip"><i>نوع</i><b>'+esc(p.gender)+'</b></span>':'')+
+        '</div>':'')+
       '</div>'+
       '<div class="card-actions">'+
         '<button class="icon-btn" data-edit="'+p.id+'" aria-label="تعديل">'+SVG_EDIT+'</button>'+
@@ -1165,7 +1349,9 @@ function cardHTML(p){
       '</div>'+
     '</div>'+
     '<div class="sizes-title">أسعار الأحجام</div>'+
-    '<div class="sizes">'+sizes+'</div>'+
+    '<div class="card-mid"><div class="sizes">'+sizes+'</div>'+
+      (noteBottleHTML(p,true)?'<button class="nb-mini" type="button" data-notes="'+p.id+'" aria-label="نوتات العطر">'+noteBottleHTML(p,true)+'</button>':'')+
+    '</div>'+
     altRowHTML(p)+
   '</article>';
 }
@@ -1280,6 +1466,23 @@ function openForm(id){
   $("#fName").value=p?p.name:"";
   $("#fRatio").value=p&&p.ratio?p.ratio:"";
   $("#fOil").value=p&&p.oil?p.oil:"";
+  var famEl=$("#fFam"), timeEl=$("#fTime"), moodEl=$("#fMood");
+  if(famEl) famEl.value=p&&p.fam?p.fam:"";
+  if(timeEl) timeEl.value=p&&p.time?p.time:"";
+  if(moodEl) moodEl.value=p&&p.mood?p.mood:"";
+  var seEl=$("#fSeason"); if(seEl) seEl.value=p&&p.season?p.season:"";
+  var gdEl=$("#fGender"); if(gdEl) gdEl.value=p&&p.gender?p.gender:"";
+  var shEl=$("#fShelf"); if(shEl) shEl.value=p&&p.shelf?p.shelf:"";
+  var tEl=$("#fTop"), hEl=$("#fHeart"), bEl=$("#fBase");
+  if(tEl) tEl.value=p&&Array.isArray(p.top)?p.top.join("، "):"";
+  if(hEl) hEl.value=p&&Array.isArray(p.heart)?p.heart.join("، "):"";
+  if(bEl) bEl.value=p&&Array.isArray(p.base)?p.base.join("، "):"";
+  var lg=$("#legacyNotes");
+  if(lg){
+    var hasLayers=p&&((Array.isArray(p.top)&&p.top.length)||(Array.isArray(p.heart)&&p.heart.length)||(Array.isArray(p.base)&&p.base.length));
+    if(p&&p.notes&&!hasLayers){ lg.textContent="النوتات القديمة: "+p.notes+" — قسّمها على التلات خانات فوق."; lg.hidden=false; }
+    else { lg.textContent=""; lg.hidden=true; }
+  }
   formImage=p&&p.image?p.image:null;
   formAlt=(p&&p.alt)?{name:p.alt.name||"",price:String(p.alt.price==null?"":p.alt.price),image:p.alt.image||null,pid:p.alt.pid||null}:{name:"",price:"",image:null,pid:null};
   $("#fAltName").value=formAlt.name;
@@ -1440,6 +1643,16 @@ $("#saveBtn").addEventListener("click",function(){
   altSyncName(false);
   var altRec=(altName||altPrice||formAlt.image)?{name:altName,price:altPrice,image:formAlt.image,pid:formAlt.pid||null}:null;
   var now=Date.now();
+  var famEl=$("#fFam"), timeEl=$("#fTime"), moodEl=$("#fMood"), shEl=$("#fShelf");
+  var seEl2=$("#fSeason"), gdEl2=$("#fGender");
+  var topEl=$("#fTop"), heartEl=$("#fHeart"), baseEl=$("#fBase");
+  var cls={gender:gdEl2?gdEl2.value:"",season:seEl2?seEl2.value:"",fam:famEl?famEl.value:"",time:timeEl?timeEl.value:"",mood:moodEl?moodEl.value:"",
+           shelf:shEl?String(shEl.value||"").trim():""};
+  cls.top=splitNotes(topEl?topEl.value:"");
+  cls.heart=splitNotes(heartEl?heartEl.value:"");
+  cls.base=splitNotes(baseEl?baseEl.value:"");
+  cls.notesArr=cls.top.concat(cls.heart,cls.base);
+  cls.notes=cls.notesArr.join("، ");
   var rec;
   if(editingId){
     rec=items.find(function(x){return x.id===editingId;});
@@ -1448,11 +1661,14 @@ $("#saveBtn").addEventListener("click",function(){
     rec.oil=numOnly($("#fOil").value);
     rec.prices=prices;
     rec.alt=altRec;
+    rec.fam=cls.fam; rec.time=cls.time; rec.mood=cls.mood; rec.shelf=cls.shelf; rec.notes=cls.notes; rec.notesArr=cls.notesArr; rec.notes=cls.notes; rec.top=cls.top; rec.heart=cls.heart; rec.base=cls.base; rec.season=cls.season; rec.gender=cls.gender;
     if(formImageTouched) rec.image=formImage;
     rec.updatedAt=now;
   }else{
     rec={id:uid(),name:name,ratio:numOnly($("#fRatio").value),oil:numOnly($("#fOil").value),
-         prices:prices,image:formImage,alt:altRec,createdAt:now,updatedAt:now};
+         prices:prices,image:formImage,alt:altRec,
+         fam:cls.fam,time:cls.time,mood:cls.mood,shelf:cls.shelf,notes:cls.notes,notesArr:cls.notesArr,notes:cls.notes,top:cls.top,heart:cls.heart,base:cls.base,season:cls.season,gender:cls.gender,
+         createdAt:now,updatedAt:now};
   }
   persist(rec).then(function(){
     closeForm(); render();
@@ -2581,6 +2797,266 @@ function saveCollForm(){
     renderDash();
   }).catch(function(){ toast("حصلت مشكلة في الحفظ"); });
 }
+/* ================= perfume assistant ================= */
+var ASK={step:1,gender:"",fam:"",time:"",mood:"",season:"",q:""};
+var ASKFAM={"حلو":["شرقي","زهري","مسكي"],"خشبي":["خشبي","حمضي"]};
+function splitNotes(v){
+  return String(v||"").split(/[,\u060C;|\/\n]+/).map(function(x){ return x.trim(); }).filter(Boolean);
+}
+function noteKey(v){ return norm(String(v||"")).replace(/^ال/,"").replace(/\s+/g,""); }
+function perfumeNotes(p){
+  var arr=(p&&Array.isArray(p.notesArr)&&p.notesArr.length)?p.notesArr:splitNotes(p?p.notes:"");
+  return arr;
+}
+function askSearch(q){
+  var k=noteKey(q); if(!k) return [];
+  return (items||[]).filter(function(p){
+    if(!p) return false;
+    if(noteKey(p.name).indexOf(k)>-1) return true;
+    if(p.gender && noteKey(p.gender).indexOf(k)>-1) return true;
+    if(p.keywords && noteKey(p.keywords).indexOf(k)>-1) return true;
+    if(p.house && noteKey(p.house).indexOf(k)>-1) return true;
+    return perfumeNotes(p).some(function(n){
+      var nk=noteKey(n);
+      if(!nk) return false;
+      if(nk.indexOf(k)>-1) return true;
+      return k.length>=3 && k.indexOf(nk)>-1;
+    });
+  });
+}
+function askPool(){
+  var base=(items||[]).filter(function(p){ return p; });
+  if(ASK.gender) base=base.filter(function(p){ return p.gender===ASK.gender||p.gender==="يونيسكس"||!p.gender; });
+  return base;
+}
+function askClassified(){ return askPool().filter(function(p){ return p.fam&&p.time&&p.mood; }); }
+function askUnclassified(){ return (items||[]).filter(function(p){ return p&&!(p.fam&&p.time&&p.mood); }); }
+function askScore(p){
+  var s=0;
+  if((ASKFAM[ASK.fam]||[]).indexOf(p.fam)>-1) s+=2;
+  if(p.time===ASK.time||p.time==="الاتنين") s+=2;
+  if(p.mood===ASK.mood||p.mood==="متوازن") s+=2;
+  if(ASK.season && (p.season===ASK.season||p.season==="الاتنين")) s+=2;
+  return s;
+}
+function askPick(){
+  var all=askClassified().map(function(p){ return {p:p,s:askScore(p)}; });
+  all.sort(function(a,b){ return (b.s-a.s)||((b.p.updatedAt||0)-(a.p.updatedAt||0)); });
+  var good=all.filter(function(x){ return x.s>=2; }).slice(0,2);
+  return good.length?good:all.slice(0,1);
+}
+function askSizesHTML(p){
+  var out="";
+  SIZES.forEach(function(sz){
+    var v=(p.prices&&p.prices[sz])||"";
+    if(!v) return;
+    out+='<span class="asksize">'+sz+' ملي · '+esc(v)+' ج.م</span>';
+  });
+  return out;
+}
+function askCardHTML(p){
+  var img=p.image?'<img src="'+p.image+'" alt="'+esc(p.name)+'">':SVG_BOTTLE;
+  var chips=[];
+  if(p.fam) chips.push("العيلة: "+esc(p.fam));
+  if(p.time) chips.push("الوقت: "+esc(p.time));
+  if(p.mood) chips.push("الطابع: "+esc(p.mood));
+  if(p.season) chips.push("الموسم: "+esc(p.season));
+  if(p.gender) chips.push("النوع: "+esc(p.gender));
+  var sz=askSizesHTML(p);
+  return '<article class="askcard">'+
+    '<div class="askhead"><div class="thumb">'+img+'</div><div class="askmeta"><h3>'+esc(p.name)+'</h3>'+
+      (perfumeNotes(p).length?'<div class="asknotes">'+esc(perfumeNotes(p).join(" · "))+'</div>':'')+
+    '</div></div>'+
+    (chips.length?'<div class="askchips">'+chips.map(function(c){return '<span class="chip">'+c+'</span>';}).join("")+'</div>':'')+
+    (p.shelf?'<div class="askshelf"><span>مكانه على الرف</span><b>'+esc(p.shelf)+'</b></div>':'')+
+    (sz?'<div class="asksizes">'+sz+'</div>':'<div class="asknotes" style="margin-top:10px">الأسعار لسه متكتبتش.</div>')+
+  '</article>';
+}
+/* ================= import perfumes (CSV) ================= */
+var IMPMAP={
+  name:["الاسم","اسم العطر","اسم","name","perfume"],
+  house:["الدار","الماركة","البراند","brand","house"],
+  year:["سنة الاصدار","السنة","سنة","year"],
+  fam:["العيلة","العائلة","family"],
+  gender:["النوع","الجنس","gender"],
+  season:["الموسم","season"],
+  top:["المقدمة","مقدمة","top","topnotes"],
+  heart:["القلب","قلب","heart","middle"],
+  base:["القاعدة","قاعدة","base"],
+  keywords:["كلمات مفتاحية للبحث","كلمات مفتاحية","كلمات","keywords","tags"],
+  notesTxt:["ملاحظات","notes","comments"],
+  sources:["المصادر","مصادر","sources","source"],
+  shelf:["مكان الرف","الرف","shelf"],
+  time:["الوقت","time"],
+  mood:["الطابع","mood"]
+};
+function impKey(v){
+  return norm(String(v||""))
+    .replace(/[\u064B-\u0652]/g,"")
+    .replace(/[\s_\-\/\\.:،,()\[\]]+/g,"")
+    .replace(/^ال/,"");
+}
+function parseCSV(txt){
+  txt=String(txt||"").replace(/\r\n/g,"\n").replace(/\r/g,"\n");
+  var rows=[],row=[],cur="",q=false,i=0,ch;
+  for(i=0;i<txt.length;i++){
+    ch=txt[i];
+    if(q){
+      if(ch==='"'){ if(txt[i+1]==='"'){ cur+='"'; i++; } else q=false; }
+      else cur+=ch;
+    }else if(ch==='"'){ q=true; }
+    else if(ch===","||ch===";"||ch==="\t"){ row.push(cur); cur=""; }
+    else if(ch==="\n"){ row.push(cur); rows.push(row); row=[]; cur=""; }
+    else cur+=ch;
+  }
+  if(cur!==""||row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(function(r){ return r.some(function(c){ return String(c).trim()!==""; }); });
+}
+function importPerfumes(text,cb){
+  var rows=parseCSV(text);
+  if(rows.length<2){ cb({ok:false,msg:"الملف فاضي أو مش CSV."}); return; }
+  var map={};
+  rows[0].forEach(function(h,i){
+    var k=impKey(h); if(!k) return;
+    Object.keys(IMPMAP).forEach(function(key){
+      if(map[key]!==undefined) return;
+      if(IMPMAP[key].some(function(a){ return impKey(a)===k; })) map[key]=i;
+    });
+  });
+  if(map.name===undefined){ cb({ok:false,msg:"مفيش عمود اسم العطر. لازم يكون فيه عمود اسمه «الاسم» أو «اسم العطر»."}); return; }
+  var existing={};
+  (items||[]).forEach(function(p){ if(p&&p.name) existing[norm(p.name)]=1; });
+  var added=0,dup=0,bad=0,chain=Promise.resolve();
+  rows.slice(1).forEach(function(r){
+    var g=function(k){ return map[k]===undefined?"":String(r[map[k]]==null?"":r[map[k]]).trim(); };
+    var name=g("name");
+    if(!name){ bad++; return; }
+    if(existing[norm(name)]){ dup++; return; }
+    var rec={id:uid(),name:name,ratio:"",oil:"",prices:{},image:null,alt:null,
+      fam:g("fam"),time:g("time"),mood:g("mood"),season:g("season"),gender:g("gender"),
+      shelf:g("shelf"),house:g("house"),year:g("year"),keywords:g("keywords"),
+      notesTxt:g("notesTxt"),sources:g("sources"),
+      top:splitNotes(g("top")),heart:splitNotes(g("heart")),base:splitNotes(g("base")),
+      createdAt:Date.now(),updatedAt:Date.now()};
+    rec.notesArr=rec.top.concat(rec.heart,rec.base);
+    rec.notes=rec.notesArr.join("، ");
+    existing[norm(name)]=1; added++;
+    items.push(rec);
+    chain=chain.then(function(){ return persist(rec); });
+  });
+  chain.then(function(){ cb({ok:true,added:added,dup:dup,bad:bad,cols:Object.keys(map)}); })
+       .catch(function(){ cb({ok:false,msg:"حصلت مشكلة في الحفظ."}); });
+}
+
+function perfumeLayers(p){
+  var t=(p&&Array.isArray(p.top))?p.top:[];
+  var h=(p&&Array.isArray(p.heart))?p.heart:[];
+  var b=(p&&Array.isArray(p.base))?p.base:[];
+  if(!t.length&&!h.length&&!b.length){
+    var all=perfumeNotes(p);
+    if(all.length) h=all;
+  }
+  return {t:t,h:h,b:b};
+}
+function noteBottleHTML(p,mini){
+  var L=perfumeLayers(p);
+  if(!L.t.length&&!L.h.length&&!L.b.length) return "";
+  function sec(cls,lbl,arr){
+    if(!arr.length) return "";
+    return '<div class="nb-sec '+cls+'"><span class="nb-lbl">'+lbl+'</span><span class="nb-txt">'+esc(arr.join("، "))+'</span></div>';
+  }
+  return '<div class="notebottle'+(mini?' mini':'')+'" aria-hidden="true">'+
+    '<div class="nb-cap"></div><div class="nb-neck"></div>'+
+    '<div class="nb-body">'+sec("nb-top","مقدمة",L.t)+sec("nb-heart","قلب",L.h)+sec("nb-base","قاعدة",L.b)+'</div>'+
+  '</div>';
+}
+function openNotes(id){
+  var p=(items||[]).find(function(x){return x.id===id;}); if(!p) return;
+  var t=$("#notesTitle"); if(t) t.textContent=p.name||"العطر";
+  var body=$("#notesBody"); if(!body) return;
+  var chips=[];
+  if(p.gender) chips.push("النوع: "+esc(p.gender));
+  if(p.fam) chips.push("العيلة: "+esc(p.fam));
+  if(p.time) chips.push("الوقت: "+esc(p.time));
+  if(p.mood) chips.push("الطابع: "+esc(p.mood));
+  if(p.season) chips.push("الموسم: "+esc(p.season));
+  var sz="";
+  SIZES.forEach(function(sz2){
+    var v=(p.prices&&p.prices[sz2])||"";
+    if(!v) return;
+    sz+='<span class="asksize">'+sz2+' ملي · '+esc(v)+' ج.م</span>';
+  });
+  var h="";
+  if(p.house||p.year) h+='<p class="asknotes" style="text-align:center;margin:0 0 10px;font-size:13px">'+esc([p.house,p.year].filter(Boolean).join(" · "))+'</p>';
+  h+=noteBottleHTML(p,false);
+  h+='<div class="askchips" style="justify-content:center;margin-top:14px">'+chips.map(function(c){return '<span class="chip">'+c+'</span>';}).join("")+'</div>';
+  if(p.shelf) h+='<div class="askshelf"><span>مكانه على الرف</span><b>'+esc(p.shelf)+'</b></div>';
+  if(sz) h+='<div class="asksizes" style="justify-content:center">'+sz+'</div>';
+  if(p.notesTxt) h+='<p class="asknotes" style="margin-top:12px">'+esc(p.notesTxt)+'</p>';
+  if(p.sources) h+='<p class="asknotes" style="margin-top:6px;font-size:11.5px">المصادر: '+esc(p.sources)+'</p>';
+  body.innerHTML=h;
+  $("#notesOverlay").hidden=false;
+  document.body.style.overflow="hidden";
+}
+function closeNotes(){
+  var o=$("#notesOverlay"); if(o) o.hidden=true;
+  document.body.style.overflow="";
+}
+function renderAsk(){
+  var box=$("#askBody"); if(!box) return;
+  var total=askClassified().length, need=askUnclassified().length;
+  var h="";
+  if(need){
+    h+='<div class="askwarn">فيه '+need+' عطر لسه محتاج تصنيف (العيلة والوقت والطابع) ومش داخل في الترشيح.'+
+       '<button type="button" class="mini" data-askgoto="p">افتح دليل العطور</button></div>';
+  }
+  var q=(ASK.q||"").trim();
+  if(q){
+    var res=askSearch(q);
+    h+='<div class="askwrap">';
+    h+='<p class="askq" style="font-size:16px">'+(res.length?("لقيت "+res.length+" عطر فيه «"+esc(q)+"»"):("مفيش عطر فيه «"+esc(q)+"»"))+'</p>';
+    res.forEach(function(p){ h+=askCardHTML(p); });
+    if(!res.length) h+='<div class="askempty"><p>جرّب نوتة تانية زي «فانيليا» أو «حمضيات»، أو امسح البحث واسأل الزبون تلات أسئلة.</p></div>';
+    h+='</div>';
+    box.innerHTML=h; return;
+  }
+  if(!total){
+    h+='<div class="askempty"><h3>لسه مفيش عطور مصنّفة</h3>'+
+       '<p>افتح أي عطر من دليل العطور، وفي آخر الفورم حدد العيلة والوقت والطابع ومكان الرف. بعد كده المساعد هيقدر يرشّح من عطورك.</p>'+
+       '<button class="btn btn-gold" type="button" data-askgoto="p">افتح دليل العطور</button></div>';
+    box.innerHTML=h; return;
+  }
+  if(ASK.step<=5){
+    var qs=[
+      {k:"gender",q:"العطر لمين؟",a:[["رجالي","عطور رجالي"],["حريمي","عطور حريمي"],["يونيسكس","ينفع للاتنين"]]},
+      {k:"fam",q:"الزبون بيحب إيه؟",a:[["حلو","شرقي / زهري / مسكي"],["خشبي","خشبي / حمضي"]]},
+      {k:"time",q:"هيستعمله إمتى؟",a:[["نهار","خفيف للصبح والشغل"],["ليل","أقوى للسهرة"]]},
+      {k:"mood",q:"بيدور على إيه؟",a:[["دافي","حلو ودافي"],["منعش","بارد ومنعش"]]},
+      {k:"season",q:"هيلبسه في أي موسم؟",a:[["صيفي","خفيف في الحر"],["شتوي","دفا في البرد"]],skip:"مش مهم"}
+    ];
+    var cur=qs[ASK.step-1];
+    h+='<div class="askwrap">';
+    h+='<div class="askdots">'+qs.map(function(_,i){return '<i class="'+(i<ASK.step?'on':'')+'"></i>';}).join("")+'</div>';
+    h+='<p class="askq">'+cur.q+'</p>';
+    cur.a.forEach(function(o){
+      h+='<button class="askbtn" type="button" data-ask="'+cur.k+'" data-val="'+esc(o[0])+'">'+esc(o[0])+'<small>'+esc(o[1])+'</small></button>';
+    });
+    if(cur.skip) h+='<button class="askbtn askbtn-skip" type="button" data-askskip="1">'+esc(cur.skip)+'<small>كمّل على طول</small></button>';
+    if(ASK.step>1) h+='<div style="text-align:center"><button class="askback" type="button" data-askback="1">رجوع</button></div>';
+    h+='</div>';
+  }else{
+    var picks=askPick();
+    var best=picks[0];
+    h+='<div class="askwrap">';
+    h+='<p class="askq">'+((best&&best.s>=2)?"دي أحسن حاجة عندك":"دي أقرب حاجة عندك")+'</p>';
+    picks.forEach(function(x){ h+=askCardHTML(x.p); });
+    h+='<div class="askfoot"><button class="btn btn-gold" type="button" data-askagain="1">زبون تاني</button>'+
+       '<button class="btn-ghost" type="button" data-askback="1">تعديل الإجابات</button></div>';
+    h+='</div>';
+  }
+  box.innerHTML=h;
+}
+
 /* ================= clients log ================= */
 var CLIID="";
 function cliLog(o){ return (o&&Array.isArray(o.log))?o.log:[]; }
@@ -3036,6 +3512,7 @@ function v4Mount(){
   VIEWS.p={el:"viewP",tag:"دليل العطور والأسعار",render:render};
   VIEWS.mx={el:"view_mix",tag:"الميكسات",render:function(){ renderColl("mix"); }};
   VIEWS.cli={el:"view_cli",tag:"العملاء",render:function(){ renderColl("cli"); }};
+  VIEWS.ask={el:"viewAsk",tag:"مساعد العطر",render:renderAsk};
 
   host.addEventListener("click",function(e){
     var a=e.target.closest("[data-add]");
@@ -3116,6 +3593,60 @@ function v4Mount(){
   if(cliB) cliB.addEventListener("click",function(e){
     if(e.target.closest("#cliAdd")){ cliAddEntry(); return; }
     var d=e.target.closest("[data-logdel]"); if(d){ cliDelEntry(d.dataset.logdel); return; }
+  });
+  var impOpen=$("#impOpen");
+  if(impOpen) impOpen.addEventListener("click",function(){
+    var o=$("#impOverlay"); if(o) o.hidden=false;
+    document.body.style.overflow="hidden";
+    var out=$("#impOut"); if(out) out.innerHTML="";
+  });
+  var impClose=$("#impClose");
+  if(impClose) impClose.addEventListener("click",function(){ $("#impOverlay").hidden=true; document.body.style.overflow=""; });
+  var impOv=$("#impOverlay");
+  if(impOv) impOv.addEventListener("click",function(e){ if(e.target===this){ this.hidden=true; document.body.style.overflow=""; } });
+  var impPick=$("#impPick");
+  if(impPick) impPick.addEventListener("click",function(){ var f=$("#impFile"); if(f) f.click(); });
+  var impFile=$("#impFile");
+  if(impFile) impFile.addEventListener("change",function(){
+    var f=this.files&&this.files[0]; if(!f) return;
+    var fr=new FileReader();
+    fr.onload=function(){ var t=$("#impText"); if(t) t.value=String(fr.result||""); toast("اتقرأ الملف، اضغط استورد"); };
+    fr.readAsText(f);
+    this.value="";
+  });
+  var impGo=$("#impGo");
+  if(impGo) impGo.addEventListener("click",function(){
+    var t=$("#impText"); var out=$("#impOut");
+    if(out) out.innerHTML='<p class="asknotes">بيستورد…</p>';
+    importPerfumes(t?t.value:"",function(res){
+      if(!res.ok){ if(out) out.innerHTML='<p class="asknotes" style="color:#a33">'+esc(res.msg)+'</p>'; return; }
+      var msg='<div class="askwarn" style="margin:0"><b>اتضاف '+res.added+' عطر</b>'+
+        (res.dup?' · اتخطى '+res.dup+' موجود بالفعل':'')+
+        (res.bad?' · '+res.bad+' سطر من غير اسم':'')+'</div>';
+      if(out) out.innerHTML=msg;
+      render(); toast("اتضاف "+res.added+" عطر");
+    });
+  });
+  var ntClose=$("#notesClose"); if(ntClose) ntClose.addEventListener("click",closeNotes);
+  var ntOv=$("#notesOverlay"); if(ntOv) ntOv.addEventListener("click",function(e){ if(e.target===this) closeNotes(); });
+  var ntWrap=$("#list");
+  if(ntWrap) ntWrap.addEventListener("click",function(e){
+    var b=e.target.closest("[data-notes]");
+    if(b){ e.preventDefault(); openNotes(b.dataset.notes); }
+  });
+  var askQ=$("#askQ");
+  if(askQ) askQ.addEventListener("input",function(){ ASK.q=this.value; renderAsk(); });
+  var askClr=$("#askClr");
+  if(askClr) askClr.addEventListener("click",function(){ var i=$("#askQ"); if(i){ i.value=""; ASK.q=""; renderAsk(); i.focus(); } });
+  var askB=$("#askBody");
+  if(askB) askB.addEventListener("click",function(e){
+    var b=e.target.closest("[data-ask]");
+    if(b){ ASK[b.dataset.ask]=b.dataset.val; ASK.step=Math.min(ASK.step+1,6); renderAsk(); window.scrollTo(0,0); return; }
+    if(e.target.closest("[data-askskip]")){ ASK.season=""; ASK.step=6; renderAsk(); window.scrollTo(0,0); return; }
+    if(e.target.closest("[data-askback]")){ ASK.step=Math.max(ASK.step-1,1); renderAsk(); window.scrollTo(0,0); return; }
+    if(e.target.closest("[data-askagain]")){ ASK={step:1,gender:"",fam:"",time:"",mood:"",season:"",q:""}; var aq=$("#askQ"); if(aq) aq.value=""; renderAsk(); window.scrollTo(0,0); return; }
+    var g=e.target.closest("[data-askgoto]");
+    if(g){ showTab(g.dataset.askgoto); return; }
   });
   document.addEventListener("focusin",function(e){
     var t=e.target;
