@@ -955,7 +955,7 @@ body{padding-bottom:16px}
       </button>
     </div>
     <div class="sheet-body">
-      <p class="note" style="margin:0 0 12px">الصق محتوى ملف CSV هنا، أو اختار الملف من جهازك. البرنامج بيقرأ الأعمدة بأسمائها: الاسم، الدار، سنة الإصدار، العيلة، النوع، الموسم، المقدمة، القلب، القاعدة، كلمات مفتاحية، ملاحظات، المصادر. أي عمود تاني بيتحفظ زي ما هو.</p>
+      <p class="note" style="margin:0 0 12px">الصق محتوى ملف CSV هنا، أو اختار الملف من جهازك. البرنامج بيعرف الأعمدة من اسم العمود: الاسم (أو الاسم بالعربي)، الاسم بالإنجليزي، الدار / البيت، سنة الإصدار، العيلة العطرية، النوع، الموسم، نوتات المقدمة / القلب / القاعدة، كلمات مفتاحية، العطار، ملاحظات، المصادر. مش لازم نفس الترتيب ولا نفس الأسماء بالحرف.</p>
       <div class="field">
         <label for="impText">نص الـCSV</label>
         <div class="inp"><textarea id="impText" rows="7" placeholder="الاسم,الدار,سنة الإصدار,العيلة,..." style="width:100%;border:0;outline:0;background:transparent;font-family:inherit;font-size:13px;color:var(--green);resize:vertical;line-height:1.6"></textarea></div>
@@ -1164,6 +1164,7 @@ function fixDigits(s){
 }
 function norm(s){
   return fixDigits(s).toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f\u0653-\u0655]/g,"")
     .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
     .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
     .replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/\s+/g," ").trim();
@@ -1359,7 +1360,7 @@ function cardHTML(p){
 function visibleItems(){
   var q=norm($("#q").value);
   if(!q) return items.slice().sort(function(a,b){ return (b.updatedAt||0)-(a.updatedAt||0); });
-  return items.filter(function(p){ return norm(p.name).indexOf(q)>-1 || (p.alt&&norm(p.alt.name||"").indexOf(q)>-1); })
+  return items.filter(function(p){ return norm(p.name).indexOf(q)>-1 || norm(p.eng||"").indexOf(q)>-1 || (p.alt&&norm(p.alt.name||"").indexOf(q)>-1); })
     .sort(function(a,b){ return (b.updatedAt||0)-(a.updatedAt||0); });
 }
 
@@ -1663,6 +1664,7 @@ $("#saveBtn").addEventListener("click",function(){
     rec.alt=altRec;
     rec.fam=cls.fam; rec.time=cls.time; rec.mood=cls.mood; rec.shelf=cls.shelf; rec.notes=cls.notes; rec.notesArr=cls.notesArr; rec.notes=cls.notes; rec.top=cls.top; rec.heart=cls.heart; rec.base=cls.base; rec.season=cls.season; rec.gender=cls.gender;
     if(formImageTouched) rec.image=formImage;
+    rec.auto="";
     rec.updatedAt=now;
   }else{
     rec={id:uid(),name:name,ratio:numOnly($("#fRatio").value),oil:numOnly($("#fOil").value),
@@ -2816,6 +2818,8 @@ function askSearch(q){
     if(p.gender && noteKey(p.gender).indexOf(k)>-1) return true;
     if(p.keywords && noteKey(p.keywords).indexOf(k)>-1) return true;
     if(p.house && noteKey(p.house).indexOf(k)>-1) return true;
+    if(p.eng && noteKey(p.eng).indexOf(k)>-1) return true;
+    if(p.perfumer && noteKey(p.perfumer).indexOf(k)>-1) return true;
     return perfumeNotes(p).some(function(n){
       var nk=noteKey(n);
       if(!nk) return false;
@@ -2865,6 +2869,7 @@ function askCardHTML(p){
   var sz=askSizesHTML(p);
   return '<article class="askcard">'+
     '<div class="askhead"><div class="thumb">'+img+'</div><div class="askmeta"><h3>'+esc(p.name)+'</h3>'+
+      (p.eng?'<div class="asknotes" style="font-size:11.5px;opacity:.85">'+esc(p.eng)+'</div>':'')+
       (perfumeNotes(p).length?'<div class="asknotes">'+esc(perfumeNotes(p).join(" · "))+'</div>':'')+
     '</div></div>'+
     (chips.length?'<div class="askchips">'+chips.map(function(c){return '<span class="chip">'+c+'</span>';}).join("")+'</div>':'')+
@@ -2891,13 +2896,13 @@ var IMPMAP={
   mood:["الطابع","mood"]
 };
 function impKey(v){
-  return norm(String(v||""))
+  return norm(String(v||"").replace(/^\ufeff+/,"").replace(/"/g,""))
     .replace(/[\u064B-\u0652]/g,"")
     .replace(/[\s_\-\/\\.:،,()\[\]]+/g,"")
     .replace(/^ال/,"");
 }
 function parseCSV(txt){
-  txt=String(txt||"").replace(/\r\n/g,"\n").replace(/\r/g,"\n");
+  txt=String(txt||"").replace(/^\ufeff/,"").replace(/\r\n/g,"\n").replace(/\r/g,"\n");
   var rows=[],row=[],cur="",q=false,i=0,ch;
   for(i=0;i<txt.length;i++){
     ch=txt[i];
@@ -2912,18 +2917,113 @@ function parseCSV(txt){
   if(cur!==""||row.length){ row.push(cur); rows.push(row); }
   return rows.filter(function(r){ return r.some(function(c){ return String(c).trim()!==""; }); });
 }
+
+/* ---- import: smart column mapping + classification normalisers ---- */
+var IMPRULES=[
+  [/انجليز|english|latin/i,"eng"],
+  [/اسم|name|perfume/i,"name"],
+  [/سنه|اصدار|year/i,"year"],
+  [/دار|بيت|ماركة|براند|brand|house/i,"house"],
+  [/عيله|عائله|family/i,"fam"],
+  [/نوع|جنس|gender/i,"gender"],
+  [/موسم|season/i,"season"],
+  [/مقدمه|topnote|top/i,"top"],
+  [/قلب|heart|middle/i,"heart"],
+  [/قاعده|base/i,"base"],
+  [/كل النوتات|ليستة|allnote|noteslist/i,"allNotes"],
+  [/كلمات|keyword|tags/i,"keywords"],
+  [/عطار|perfumer/i,"perfumer"],
+  [/نوتات|notes/i,"allNotes"],
+  [/ملاحظات|comments/i,"notesTxt"],
+  [/مصادر|source/i,"sources"],
+  [/رف|shelf/i,"shelf"],
+  [/وقت|time/i,"time"],
+  [/طابع|mood/i,"mood"]
+];
+function impField(h){
+  var raw=String(h||"").replace(/^\ufeff+/,"").replace(/"/g,"");
+  var t=norm(raw);
+  for(var i=0;i<IMPRULES.length;i++){ if(IMPRULES[i][0].test(t)) return IMPRULES[i][1]; }
+  var k=impKey(raw),found=null;
+  Object.keys(IMPMAP).forEach(function(key){
+    if(found) return;
+    if(IMPMAP[key].some(function(a){ return impKey(a)===k; })) found=key;
+  });
+  return found;
+}
+var FAMWORDS=[
+  ["شرقي","عنبري","امبر","جورماند","فوجير","فوچير","oriental","amber","gourmand","fougere"],
+  ["خشبي","خشب","اخشاب","wood","woody","sandal"],
+  ["حمضي","حمض","عطري","ماي","بحري","سيتارس","citrus","aromatic","aquatic","fresh"],
+  ["زهري","فلورينتال","ورد","floral","rose"],
+  ["مسكي","مسك","musk"]
+];
+var FAMCANON=["شرقي","خشبي","حمضي","زهري","مسكي"];
+function famCanon(txt){
+  var t=norm(String(txt||"")); if(!t) return "";
+  var best=-1,pick="";
+  FAMWORDS.forEach(function(list,gi){
+    list.forEach(function(w){
+      var i=t.indexOf(norm(w));
+      if(i<0) return;
+      if(best<0||i<best){ best=i; pick=FAMCANON[gi]; }
+    });
+  });
+  return pick;
+}
+function genderCanon(v){
+  var t=norm(String(v||""));
+  if(!t) return "";
+  if(/يونيس|للجنسين|مشترك|unisex/.test(t)) return "يونيسكس";
+  if(/حريم|نسائ|ستات|women|female/.test(t)) return "حريمي";
+  if(/رجال|men|male/.test(t)) return "رجالي";
+  return "";
+}
+function seasonCanon(v){
+  var t=norm(String(v||""));
+  if(!t) return "";
+  if(/صيف|summer/.test(t)) return "صيفي";
+  if(/شتو|winter/.test(t)) return "شتوي";
+  if(/الاتنين|كل|all|both/.test(t)) return "الاتنين";
+  return "";
+}
+function timeCanon(v){
+  var t=norm(String(v||""));
+  if(/نهار|day/.test(t)) return "نهار";
+  if(/ليل|night/.test(t)) return "ليل";
+  if(/الاتنين|كل|both/.test(t)) return "الاتنين";
+  return "";
+}
+function moodCanon(v){
+  var t=norm(String(v||""));
+  if(/دافي|دافئ|warm/.test(t)) return "دافي";
+  if(/منعش|fresh/.test(t)) return "منعش";
+  if(/متوازن|balanced/.test(t)) return "متوازن";
+  return "";
+}
+var DERWARM=["توابل","فانيليا","عنبر","امبر","خشب","خشا","جورماند","مسك","قهوه","عسل","كراميل","توفي","برالين","عود","بخور","لوز","حلو","تونكا","بنزوين","جاوي","امبروكسان","شامواه","صندل","زعفران","جوز"];
+var DERFRESH=["حمض","ماي","بحري","عطري","ليمون","لايم","برغموت","نعناع","لافندر","خزامي","تفاح","جريب","يوسفي","برتقال","فواكه","زهري","ورد","ياسمين","منعش","نيرولي","فريزيا","كالون","اخشاب"];
+function derCount(t,list){ var n=0; list.forEach(function(w){ if(t.indexOf(norm(w))>-1) n++; }); return n; }
+function deriveTimeMood(txt){
+  var t=norm(String(txt||""));
+  var warm=derCount(t,DERWARM), fresh=derCount(t,DERFRESH);
+  var mood="",time="";
+  if(warm>fresh){ mood="دافي"; time="ليل"; }
+  else if(fresh>warm){ mood="منعش"; time="نهار"; }
+  else if(warm&&fresh){ mood="متوازن"; time="الاتنين"; }
+  return {mood:mood,time:time,warm:warm,fresh:fresh};
+}
+
 function importPerfumes(text,cb){
   var rows=parseCSV(text);
   if(rows.length<2){ cb({ok:false,msg:"الملف فاضي أو مش CSV."}); return; }
   var map={};
   rows[0].forEach(function(h,i){
-    var k=impKey(h); if(!k) return;
-    Object.keys(IMPMAP).forEach(function(key){
-      if(map[key]!==undefined) return;
-      if(IMPMAP[key].some(function(a){ return impKey(a)===k; })) map[key]=i;
-    });
+    var f=impField(h);
+    if(!f||map[f]!==undefined) return;
+    map[f]=i;
   });
-  if(map.name===undefined){ cb({ok:false,msg:"مفيش عمود اسم العطر. لازم يكون فيه عمود اسمه «الاسم» أو «اسم العطر»."}); return; }
+  if(map.name===undefined){ cb({ok:false,msg:"مفيش عمود اسم العطر. لازم يكون فيه عمود اسمه «الاسم» أو «الاسم بالعربي»."}); return; }
   var existing={};
   (items||[]).forEach(function(p){ if(p&&p.name) existing[norm(p.name)]=1; });
   var added=0,dup=0,bad=0,chain=Promise.resolve();
@@ -2932,14 +3032,27 @@ function importPerfumes(text,cb){
     var name=g("name");
     if(!name){ bad++; return; }
     if(existing[norm(name)]){ dup++; return; }
-    var rec={id:uid(),name:name,ratio:"",oil:"",prices:{},image:null,alt:null,
-      fam:g("fam"),time:g("time"),mood:g("mood"),season:g("season"),gender:g("gender"),
-      shelf:g("shelf"),house:g("house"),year:g("year"),keywords:g("keywords"),
+    var famRaw=g("fam");
+    var top=splitNotes(g("top")), heart=splitNotes(g("heart")), base=splitNotes(g("base"));
+    var notesArr=top.concat(heart,base);
+    if(!notesArr.length) notesArr=splitNotes(g("allNotes"));
+    var yearM=g("year").match(/\d{4}/);
+    var time=timeCanon(g("time")), mood=moodCanon(g("mood")), auto="";
+    if(!time||!mood){
+      var d=deriveTimeMood([famRaw,g("keywords"),notesArr.join(" ")].join(" "));
+      if(!time&&d.time){ time=d.time; auto="1"; }
+      if(!mood&&d.mood){ mood=d.mood; auto="1"; }
+    }
+    var rec={id:uid(),name:name,eng:g("eng"),ratio:"",oil:"",prices:{},image:null,alt:null,
+      fam:famCanon(famRaw),famTxt:famRaw,time:time,mood:mood,
+      season:seasonCanon(g("season")),gender:genderCanon(g("gender")),
+      shelf:g("shelf"),house:g("house"),year:yearM?yearM[0]:"",
+      keywords:g("keywords"),perfumer:g("perfumer"),
       notesTxt:g("notesTxt"),sources:g("sources"),
-      top:splitNotes(g("top")),heart:splitNotes(g("heart")),base:splitNotes(g("base")),
+      top:top,heart:heart,base:base,notesArr:notesArr,
       createdAt:Date.now(),updatedAt:Date.now()};
-    rec.notesArr=rec.top.concat(rec.heart,rec.base);
-    rec.notes=rec.notesArr.join("، ");
+    if(auto) rec.auto=auto;
+    rec.notes=notesArr.join("، ");
     existing[norm(name)]=1; added++;
     items.push(rec);
     chain=chain.then(function(){ return persist(rec); });
@@ -2988,11 +3101,15 @@ function openNotes(id){
   });
   var h="";
   if(p.house||p.year) h+='<p class="asknotes" style="text-align:center;margin:0 0 10px;font-size:13px">'+esc([p.house,p.year].filter(Boolean).join(" · "))+'</p>';
+  if(p.eng) h+='<p class="asknotes" style="text-align:center;margin:-4px 0 8px;font-size:12px">'+esc(p.eng)+'</p>';
   h+=noteBottleHTML(p,false);
   h+='<div class="askchips" style="justify-content:center;margin-top:14px">'+chips.map(function(c){return '<span class="chip">'+c+'</span>';}).join("")+'</div>';
   if(p.shelf) h+='<div class="askshelf"><span>مكانه على الرف</span><b>'+esc(p.shelf)+'</b></div>';
   if(sz) h+='<div class="asksizes" style="justify-content:center">'+sz+'</div>';
+  if(p.famTxt&&p.famTxt!==p.fam) h+='<p class="asknotes" style="margin-top:12px;font-size:12px">العيلة العطرية: '+esc(p.famTxt)+'</p>';
+  if(p.perfumer) h+='<p class="asknotes" style="margin-top:6px;font-size:12px">العطار: '+esc(p.perfumer)+'</p>';
   if(p.notesTxt) h+='<p class="asknotes" style="margin-top:12px">'+esc(p.notesTxt)+'</p>';
+  if(p.auto) h+='<p class="asknotes" style="margin-top:10px;font-size:11.5px;opacity:.8">الوقت والطابع متوقعين من كلمات العطر المفتاحية. عدّلهم من «تعديل» لو مش مظبوطين.</p>';
   if(p.sources) h+='<p class="asknotes" style="margin-top:6px;font-size:11.5px">المصادر: '+esc(p.sources)+'</p>';
   body.innerHTML=h;
   $("#notesOverlay").hidden=false;
