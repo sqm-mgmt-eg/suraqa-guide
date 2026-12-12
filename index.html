@@ -2389,7 +2389,10 @@ var COLL={
     arr:function(){return cuss;},store:"cus",
     fields:[
       {k:"name",l:"اسم العميل",req:true,ph:"اسم العميل"},
-      {k:"address",l:"العنوان",ph:"المحافظة، المدينة، الشارع"}
+      {k:"address",l:"العنوان",ph:"المحافظة، المدينة، الشارع"},
+      {k:"item",l:"الصنف اللي خده",log:true,ph:"اسم العطر"},
+      {k:"size",l:"الحجم",log:true,num:true,ph:"50"},
+      {k:"date",l:"التاريخ",log:true,ph:"2026-01-31"}
     ],
     row:function(o){
       var log=cliLog(o).slice().sort(function(a,b){return (b.ts||0)-(a.ts||0);});
@@ -2465,6 +2468,25 @@ function openCollForm(key,id){
         '<div class="field"><label for="cf_desc">الوصف</label><div class="inp"><input id="cf_desc" type="text" value="'+esc(rec&&rec.desc?rec.desc:"")+'" placeholder="وصف الميكس" autocomplete="off"></div></div>';
       return;
     }
+    if(f.log){
+      var lastE=null;
+      if(rec){ var lg=cliLog(rec).slice().sort(function(a,b){return (b.ts||0)-(a.ts||0);}); lastE=lg[0]||null; }
+      var lv = f.k==="item" ? (lastE?lastE.item:"") : (f.k==="size" ? (lastE?lastE.size:"") : ((lastE&&lastE.date)?lastE.date:ymd(new Date())));
+      if(f.k==="item"){
+        var pnames=(items||[]).map(function(i){return i&&i.name;}).filter(Boolean);
+        h+='<div class="field"><label for="cf_item">'+f.l+'</label><div class="inp"><input id="cf_item" type="text" list="cf_itemList" value="'+esc(lv)+'" placeholder="'+esc(f.ph||"")+'" autocomplete="off"></div>'+
+          '<datalist id="cf_itemList">'+pnames.map(function(n){return '<option value="'+esc(n)+'"></option>';}).join("")+'</datalist></div>';
+        return;
+      }
+      if(f.k==="size"){
+        h+='<div class="field"><label for="cf_size">'+f.l+'</label><div class="inp"><input id="cf_size" type="text" inputmode="decimal" list="cf_sizeList" value="'+esc(lv)+'" placeholder="'+esc(f.ph||"")+'"><span class="suf">ملي</span></div>'+
+          '<datalist id="cf_sizeList">'+SIZES.map(function(s){return '<option value="'+s+'"></option>';}).join("")+'</datalist></div>';
+        return;
+      }
+      h+='<div class="field"><label for="cf_date">'+f.l+'</label><div class="inp"><input id="cf_date" type="date" value="'+esc(lv)+'"></div></div>';
+      if(rec&&lastE) h+='<p style="margin:-2px 0 4px;padding:0;border:0;background:none;font-size:12px;color:#6b6b6b;line-height:1.6">لو غيّرت الصنف أو الحجم هنا، بيتعدّل آخر سطر في السجل. عشان تضيف مرة جديدة اضغط «+ سجّل» من الكارت.</p>';
+      return;
+    }
     if(f.opts){
       h+='<div class="field"><label for="cf_'+f.k+'">'+f.l+'</label><div class="inp"><select id="cf_'+f.k+'">'+
         f.opts.map(function(o){ return '<option value="'+esc(o)+'"'+(String(v)===String(o)?' selected':'')+'>'+esc(o)+'</option>'; }).join("")+
@@ -2495,10 +2517,20 @@ function closeCollForm(){
 }
 function saveCollForm(){
   var c=COLL[CFORM.key]; if(!c) return;
+  var logItem=null,logSize="",logDate="";
+  if(CFORM.key==="cli"){
+    var ie=document.getElementById("cf_item");
+    logItem=ie?String(ie.value||"").trim():"";
+    var se=document.getElementById("cf_size");
+    logSize=se?numOnly(String(se.value||"")).trim():"";
+    var de=document.getElementById("cf_date");
+    logDate=de?String(de.value||"").trim():"";
+  }
   var rec=CFORM.id?c.arr().find(function(x){return x.id===CFORM.id;}):null;
   var obj=rec?rec:{id:uid(),createdAt:Date.now()};
   var miss="";
   c.fields.forEach(function(f){
+    if(f.log) return;
     if(f.custom==="parts"){
       var names=[].slice.call(document.querySelectorAll("#cfBody .pname"));
       var pcts=[].slice.call(document.querySelectorAll("#cfBody .ppct"));
@@ -2525,6 +2557,19 @@ function saveCollForm(){
     obj[f.k]=v;
   });
   if(miss){ toast("اكتب "+miss); return; }
+  if(CFORM.key==="cli" && logItem){
+    if(!Array.isArray(obj.log)) obj.log=[];
+    var lastIdx=-1;
+    obj.log.forEach(function(e,i){ if(lastIdx<0||(e.ts||0)>(obj.log[lastIdx].ts||0)) lastIdx=i; });
+    if(CFORM.id && lastIdx>-1){
+      obj.log[lastIdx].item=logItem;
+      obj.log[lastIdx].size=logSize;
+      obj.log[lastIdx].date=logDate||obj.log[lastIdx].date||ymd(new Date());
+      obj.log[lastIdx].ts=obj.log[lastIdx].ts||Date.now();
+    }else{
+      obj.log.push({id:uid(),item:logItem,size:logSize,date:logDate||ymd(new Date()),ts:Date.now()});
+    }
+  }
   obj.updatedAt=Date.now();
   var key=CFORM.key;
   gPut(c.store,obj).then(function(){
