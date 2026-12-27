@@ -1016,7 +1016,7 @@ body{padding-bottom:16px}
       </button>
     </div>
     <div class="sheet-body">
-      <p class="note" style="margin:0 0 10px">أي حجم تضيفه هنا بيظهر في كل العطور بخانة سعر فاضية. اللي بتشيله بيختفي من الشاشة، وسعره المحفوظ مش بيتمسح.</p>
+      <p class="note" style="margin:0 0 10px">أي حجم تضيفه هنا يظهر في العطر ده بس. اللي بتشيله بيختفي من الشاشة، وسعره المحفوظ مش بيتمسح عشان ترجّعه وقت ما تحب.</p>
       <div class="sizechips" id="sizeChips"></div>
       <div class="field">
         <label for="sizeNew">حجم جديد (ملي)</label>
@@ -1740,9 +1740,10 @@ $("#saveBtn").addEventListener("click",function(){
          fam:cls.fam,time:cls.time,mood:cls.mood,shelf:cls.shelf,notes:cls.notes,notesArr:cls.notesArr,notes:cls.notes,top:cls.top,heart:cls.heart,base:cls.base,season:cls.season,gender:cls.gender,
          createdAt:now,updatedAt:now};
   }
+  var wasEdit=!!editingId;
   persist(rec).then(function(){
     closeForm(); render();
-    toast(editingId?"تم تعديل العطر":"تمت إضافة العطر");
+    toast(wasEdit?"تم تعديل العطر":"تمت إضافة العطر");
   }).catch(function(){ toast("حصلت مشكلة في الحفظ"); });
 });
 
