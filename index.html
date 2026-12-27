@@ -1369,12 +1369,12 @@ function cardHTML(p){
       '<div class="meta">'+
         '<div class="nrow">'+
           '<h2 class="pname" title="'+esc(p.name)+'">'+esc(p.name)+'</h2>'+
-          (p.oil?'<span class="mchip"><i>زيت</i><b>'+esc(p.oil)+'</b><i>ج.م</i></span>':'')+
         '</div>'+
-        ((p.season||p.gender||p.ratio)?'<div class="pcls">'+
+        ((p.season||p.gender||p.ratio||p.oil)?'<div class="pcls">'+
           (p.gender?'<span class="mchip"><b>'+esc(p.gender)+'</b></span>':'')+
           (p.season?'<span class="mchip"><b>'+esc(p.season)+'</b></span>':'')+
           (p.ratio?'<span class="mchip"><i>تشغيل</i><b>'+esc(p.ratio)+'%</b></span>':'')+
+          (p.oil?'<span class="mchip"><i>زيت</i><b>'+esc(p.oil)+'</b><i>ج.م</i></span>':'')+
         '</div>':'')+
       '</div>'+
       '<div class="card-actions">'+
