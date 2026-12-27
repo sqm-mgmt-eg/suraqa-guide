@@ -819,18 +819,18 @@ body{padding-bottom:16px}
         <input id="fPhoto" type="file" accept="image/*" class="sr">
       </div>
 
-      <div class="sec-title">العطر البديل (اختياري)</div>
-      <div class="field">
+      <div class="sec-title" hidden>العطر البديل (اختياري)</div>
+      <div class="field" hidden>
         <label for="fAltName">اسم العطر البديل</label>
         <div class="inp"><input id="fAltName" type="text" list="altList" placeholder="اختار من عطورك أو اكتب اسم" autocomplete="off"></div>
         <datalist id="altList"></datalist>
       </div>
-      <div class="field">
+      <div class="field" hidden>
         <label for="fAltPrice">سعر العطر البديل</label>
         <div class="inp"><input id="fAltPrice" type="text" inputmode="decimal" placeholder=""><span class="suf">ج.م</span></div>
         <p class="alt-hint" id="altPriceHint" hidden>السعر اتكتب لوحده من أكبر حجم للعطر اللي اختارته. غيّره لو عايز.</p>
       </div>
-      <div class="field">
+      <div class="field" hidden>
         <label>صورة العطر البديل</label>
         <div class="photo-row">
           <div class="photo-prev" id="altPrev"></div>
@@ -1386,7 +1386,6 @@ function cardHTML(p){
     '<div class="card-mid"><div class="sizes">'+sizes+'<button class="sbox-add" type="button" data-sizeadd="1" aria-label="إضافة حجم">+</button></div>'+
       (noteBottleHTML(p,true)?'<button class="nb-mini" type="button" data-notes="'+p.id+'" aria-label="نوتات العطر">'+noteBottleHTML(p,true)+'</button>':'')+
     '</div>'+
-    altRowHTML(p)+
   '</article>';
 }
 
@@ -1694,7 +1693,7 @@ $("#saveBtn").addEventListener("click",function(){
     rec.ratio=numOnly($("#fRatio").value);
     rec.oil=numOnly($("#fOil").value);
     rec.prices=prices;
-    rec.alt=altRec;
+    if(altRec) rec.alt=altRec;
     rec.fam=cls.fam; rec.time=cls.time; rec.mood=cls.mood; rec.shelf=cls.shelf; rec.notes=cls.notes; rec.notesArr=cls.notesArr; rec.notes=cls.notes; rec.top=cls.top; rec.heart=cls.heart; rec.base=cls.base; rec.season=cls.season; rec.gender=cls.gender;
     if(formImageTouched) rec.image=formImage;
     rec.auto="";
