@@ -492,6 +492,10 @@ body{padding-bottom:78px}
 .notebottle.mini .nb-lbl{font-size:6px}
 .notebottle.mini .nb-txt{font-size:7.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pcls{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.pcls-full{flex-wrap:nowrap;overflow:hidden;margin:6px 2px 0;gap:4px}
+.pcls-full .mchip{padding:2px 5px;min-width:0}
+.pcls-full .mchip b{font-size:11px}
+.pcls-full .mchip i{font-size:9px}
 .card-mid{display:flex;gap:8px;align-items:center}
 .card-mid .sizes{flex:1;min-width:0}
 .nb-mini{flex:0 0 54px;background:none;border:0;padding:0;cursor:pointer;align-self:center;font-family:inherit}
@@ -1363,6 +1367,11 @@ function cardHTML(p){
       '<input data-price="'+s+'" data-id="'+p.id+'" type="text" inputmode="decimal" '+
       'value="'+esc(v)+'" placeholder="—" aria-label="سعر '+s+' ملي"></div>';
   });
+  var cls=[];
+  if(p.gender) cls.push('<span class="mchip"><b>'+esc(p.gender)+'</b></span>');
+  if(p.season) cls.push('<span class="mchip"><b>'+esc(p.season)+'</b></span>');
+  if(p.ratio) cls.push('<span class="mchip"><i>تشغيل</i><b>'+esc(p.ratio)+'%</b></span>');
+  if(p.oil) cls.push('<span class="mchip"><i>زيت</i><b>'+esc(p.oil)+'</b><i>ج.م</i></span>');
   return '<article class="card" data-card="'+p.id+'">'+
     '<div class="card-top">'+
       '<div class="thumb" data-view="'+p.id+'">'+img+'</div>'+
@@ -1370,18 +1379,13 @@ function cardHTML(p){
         '<div class="nrow">'+
           '<h2 class="pname" title="'+esc(p.name)+'">'+esc(p.name)+'</h2>'+
         '</div>'+
-        ((p.season||p.gender||p.ratio||p.oil)?'<div class="pcls">'+
-          (p.gender?'<span class="mchip"><b>'+esc(p.gender)+'</b></span>':'')+
-          (p.season?'<span class="mchip"><b>'+esc(p.season)+'</b></span>':'')+
-          (p.ratio?'<span class="mchip"><i>تشغيل</i><b>'+esc(p.ratio)+'%</b></span>':'')+
-          (p.oil?'<span class="mchip"><i>زيت</i><b>'+esc(p.oil)+'</b><i>ج.م</i></span>':'')+
-        '</div>':'')+
       '</div>'+
       '<div class="card-actions">'+
         '<button class="icon-btn" data-edit="'+p.id+'" aria-label="تعديل">'+SVG_EDIT+'</button>'+
         '<button class="icon-btn del" data-del="'+p.id+'" aria-label="حذف">'+SVG_TRASH+'</button>'+
       '</div>'+
     '</div>'+
+    (cls.length?'<div class="pcls pcls-full">'+cls.join("")+'</div>':'')+
     '<div class="sizes-title">أسعار الأحجام</div>'+
     '<div class="card-mid"><div class="sizes">'+sizes+'<button class="sbox-add" type="button" data-sizeadd="1" aria-label="إضافة حجم">+</button></div>'+
       (noteBottleHTML(p,true)?'<button class="nb-mini" type="button" data-notes="'+p.id+'" aria-label="نوتات العطر">'+noteBottleHTML(p,true)+'</button>':'')+
