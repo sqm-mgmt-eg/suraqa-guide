@@ -4237,8 +4237,31 @@ function syncAgo(ts){
   if(d<86400) return "من "+Math.round(d/3600)+" ساعة";
   return "من "+Math.round(d/86400)+" يوم";
 }
+function syncPairFromLink(){
+  var code="";
+  try{
+    var m=/[#&?]sync=([^&]+)/.exec(location.hash||"") || /[?&]sync=([^&]+)/.exec(location.search||"");
+    if(m) code=decodeURIComponent(m[1]);
+  }catch(e){}
+  if(!code) return false;
+  SYNC.token=code; syncSaveCfg();
+  try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){ try{ location.hash=""; }catch(e2){} }
+  return true;
+}
 function syncBoot(){
-  syncInit(); syncPaint();
+  syncInit();
+  var paired=syncPairFromLink();
+  syncPaint();
+  if(paired){
+    setTimeout(function(){
+      var ov=$("#syncOverlay"); if(ov) ov.hidden=false;
+      var st=$("#syncState"); if(st) st.textContent="بيزامن...";
+      syncNow("link").then(function(ok){
+        if(ok){ toast("تم ربط التليفون ده، ومتزامن دلوقتي"); }
+        else { toast("الربط محتاج نت، جرّب تفتح اللينك تاني"); }
+      });
+    },700);
+  }
   $("#syncBtn").addEventListener("click",function(){ syncPaint(); $("#syncOverlay").hidden=false; });
   $("#syncClose").addEventListener("click",function(){ $("#syncOverlay").hidden=true; });
   $("#syncOverlay").addEventListener("click",function(e){ if(e.target===this) this.hidden=true; });
