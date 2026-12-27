@@ -161,6 +161,16 @@ header.brand .tag{
 }
 .sbox input::placeholder{color:#B9C2BC;font-weight:600}
 .sbox.cur{border-color:var(--green);box-shadow:0 0 0 3px rgba(1,62,55,.08)}
+.sbox-add{
+  background:transparent;border:1.5px dashed rgba(230,182,133,.95);border-radius:8px;color:var(--gold-d);
+  font-size:19px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;
+  padding:4px 8px;align-self:start;font-family:inherit;cursor:pointer;min-width:0;
+}
+.sbox-add:active{background:rgba(230,182,133,.2)}
+.sizechips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.sizechip{display:inline-flex;align-items:center;gap:8px;background:var(--ivory);border:1.5px solid var(--gold);
+  border-radius:999px;padding:7px 12px;font-size:14px;font-weight:800;color:var(--green)}
+.sizechip button{background:none;border:0;color:var(--danger);font-size:17px;font-weight:800;line-height:1;padding:0 2px;font-family:inherit}
 
 /* ---------- empty ---------- */
 .empty{
@@ -985,6 +995,27 @@ body{padding-bottom:16px}
   </div>
 </div>
 
+<!-- sizes manager -->
+<div class="overlay" id="sizeOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2>أحجام العطور</h2>
+      <button class="icon-btn" id="sizeClose" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <p class="note" style="margin:0 0 10px">أي حجم تضيفه هنا بيظهر في كل العطور بخانة سعر فاضية. اللي بتشيله بيختفي من الشاشة، وسعره المحفوظ مش بيتمسح.</p>
+      <div class="sizechips" id="sizeChips"></div>
+      <div class="field">
+        <label for="sizeNew">حجم جديد (ملي)</label>
+        <div class="inp"><input id="sizeNew" type="text" inputmode="numeric" placeholder="50" autocomplete="off"><span class="suf">ملي</span></div>
+      </div>
+      <button class="btn btn-gold" type="button" id="sizeAddBtn" style="width:100%">ضيف الحجم</button>
+    </div>
+  </div>
+</div>
+
 <!-- alternative perfume details -->
 <div class="overlay" id="altSheet" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="altSheetTitle">
@@ -1352,7 +1383,7 @@ function cardHTML(p){
       '</div>'+
     '</div>'+
     '<div class="sizes-title">أسعار الأحجام</div>'+
-    '<div class="card-mid"><div class="sizes">'+sizes+'</div>'+
+    '<div class="card-mid"><div class="sizes">'+sizes+'<button class="sbox-add" type="button" data-sizeadd="1" aria-label="إضافة حجم">+</button></div>'+
       (noteBottleHTML(p,true)?'<button class="nb-mini" type="button" data-notes="'+p.id+'" aria-label="نوتات العطر">'+noteBottleHTML(p,true)+'</button>':'')+
     '</div>'+
     altRowHTML(p)+
@@ -1710,7 +1741,7 @@ $("#menuClose").addEventListener("click",function(){ $("#menuOverlay").hidden=tr
 $("#menuOverlay").addEventListener("click",function(e){ if(e.target===this) this.hidden=true; });
 
 $("#exportBtn").addEventListener("click",function(){
-  var cfgOut={loyaltyPer:CFG.loyaltyPer,loyaltyValue:CFG.loyaltyValue};
+  var cfgOut={loyaltyPer:CFG.loyaltyPer,loyaltyValue:CFG.loyaltyValue,sizes:SIZES};
   var data={app:"suraqa-perfume-guide",version:4,exportedAt:new Date().toISOString(),
     perfumes:items,orders:orders,costs:costs,
     inventory:inv,suppliers:sups,customers:cuss,manufacturing:mfgs,expenses:exps,mixes:mixes,settings:cfgOut};
@@ -1789,7 +1820,9 @@ $("#importFile").addEventListener("change",function(){
     mergeInto(mfgs,ST_MFG,mlist);
     mergeInto(exps,ST_EXP,xlist);
     mergeInto(mixes,ST_MIX,mxlist);
-    if(obj&&obj.settings){ if(obj.settings.loyaltyPer) CFG.loyaltyPer=obj.settings.loyaltyPer; if(obj.settings.loyaltyValue) CFG.loyaltyValue=obj.settings.loyaltyValue; chain=chain.then(function(){ return saveCfg(); }); }
+    if(obj&&obj.settings){ if(obj.settings.loyaltyPer) CFG.loyaltyPer=obj.settings.loyaltyPer; if(obj.settings.loyaltyValue) CFG.loyaltyValue=obj.settings.loyaltyValue;
+      if(Array.isArray(obj.settings.sizes)&&obj.settings.sizes.length) SIZES=obj.settings.sizes.filter(function(x){ return +x>0; }).map(Number).sort(function(a,b){ return a-b; });
+      chain=chain.then(function(){ return saveCfg(); }); }
     chain.then(function(){
       render(); renderOrders(); $("#menuOverlay").hidden=true;
       toast("تمت الاستعادة: "+(added+oadded)+" جديد، "+(updated+oupdated)+" محدّث");
@@ -2482,7 +2515,7 @@ function gDel(st,id){
     }catch(e){ rej(e); }
   });
 }
-function saveCfg(){ return gPut(ST_APP,{id:"cfg",data:{loyaltyPer:CFG.loyaltyPer,loyaltyValue:CFG.loyaltyValue,pass:CFG.pass}}); }
+function saveCfg(){ return gPut(ST_APP,{id:"cfg",data:{loyaltyPer:CFG.loyaltyPer,loyaltyValue:CFG.loyaltyValue,pass:CFG.pass,sizes:SIZES}}); }
 
 /* ---- shared bits ---- */
 function statusChip(o){
@@ -2801,6 +2834,43 @@ function saveCollForm(){
     renderDash();
   }).catch(function(){ toast("حصلت مشكلة في الحفظ"); });
 }
+/* ================= sizes manager ================= */
+function initSizes(){
+  var ov=$("#sizeOverlay"); if(!ov) return;
+  function chips(){
+    var box=$("#sizeChips"); if(!box) return;
+    box.innerHTML=SIZES.map(function(v){
+      return '<span class="sizechip">'+v+' ملي<button type="button" data-sizedel="'+v+'" aria-label="مسح الحجم">×</button></span>';
+    }).join("");
+  }
+  function openSizes(){
+    chips(); ov.hidden=false; document.body.style.overflow="hidden";
+    var inp=$("#sizeNew"); if(inp){ inp.value=""; }
+  }
+  function closeSizes(){ ov.hidden=true; document.body.style.overflow=""; }
+  window.__openSizes=openSizes;
+  document.addEventListener("click",function(e){
+    if(e.target.closest("[data-sizeadd]")){ e.preventDefault(); openSizes(); }
+  });
+  $("#sizeClose").addEventListener("click",closeSizes);
+  ov.addEventListener("click",function(e){ if(e.target===this) closeSizes(); });
+  $("#sizeAddBtn").addEventListener("click",function(){
+    var inp=$("#sizeNew"), v=parseInt(numOnly(String((inp||{}).value||"")),10);
+    if(!v||v<1||v>2000){ toast("اكتب حجم بين 1 و2000"); if(inp) inp.focus(); return; }
+    if(SIZES.indexOf(v)>-1){ toast("الحجم ده موجود بالفعل"); if(inp) inp.focus(); return; }
+    SIZES.push(v); SIZES.sort(function(a,b){ return a-b; });
+    saveCfg(); chips(); if(inp) inp.value=""; render();
+    toast("اتضاف حجم "+v+" ملي");
+  });
+  $("#sizeChips").addEventListener("click",function(e){
+    var b=e.target.closest("[data-sizedel]"); if(!b) return;
+    var v=parseInt(b.dataset.sizedel,10);
+    if(SIZES.length<=1){ toast("لازم يفضل حجم واحد على الأقل"); return; }
+    SIZES=SIZES.filter(function(x){ return x!==v; });
+    saveCfg(); chips(); render(); toast("اتشال حجم "+v+" ملي");
+  });
+}
+
 /* ================= perfume assistant ================= */
 var ASK={step:1,gender:"",fam:"",time:"",mood:"",season:"",q:""};
 var ASKFAM={"حلو":["شرقي","زهري","مسكي"],"خشبي":["خشبي","حمضي"]};
@@ -3690,6 +3760,7 @@ function v4Mount(){
   if(rep) rep.addEventListener("click",function(e){
     var b=e.target.closest("[data-x]"); if(b) doExport(b.dataset.x);
   });
+  initSizes();
   var osr=$("#oStatusRow");
   if(osr) osr.addEventListener("click",function(e){
     var b=e.target.closest("[data-of]"); if(!b) return;
@@ -3851,6 +3922,7 @@ function boot(){
       if(row.data.loyaltyPer) CFG.loyaltyPer=row.data.loyaltyPer;
       if(row.data.loyaltyValue) CFG.loyaltyValue=row.data.loyaltyValue;
       if(row.data.pass) CFG.pass=row.data.pass;
+      if(Array.isArray(row.data.sizes)&&row.data.sizes.length) SIZES=row.data.sizes.filter(function(x){ return +x>0; }).map(Number).sort(function(a,b){ return a-b; });
     }
   }).catch(function(){ return null; }).then(function(){
     var lk=$("#lockup"); if(lk){ lk.src=$("#splash img").src; }
