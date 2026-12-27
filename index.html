@@ -889,6 +889,32 @@ body{padding-bottom:16px}
 </div>
 
 <!-- menu -->
+<div class="overlay" id="syncOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2>مزامنة التليفونين</h2>
+      <button class="icon-btn" id="syncClose" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <p class="note" style="margin:0 0 12px">أي تعديل تعمله هنا (عطر جديد، سعر، حجم، ميكس) بيوصل للتليفون التاني لوحده في خلال ثواني. البيانات بتتخزن في مخزن خاص بيك على حسابك في GitHub، مش ظاهرة لأي حد تاني.</p>
+      <div id="syncPairBox">
+        <div class="field">
+          <label for="syncCode">كود الربط</label>
+          <div class="inp"><input id="syncCode" type="text" placeholder="الصق الكود هنا" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        </div>
+        <button class="btn-save" id="syncPairBtn">ربط التليفون ده</button>
+        <p class="note" style="margin-top:10px">الكود ده بتلصقه مرة واحدة على كل تليفون. لو ظهر «الكود مش شغال» يبقى اتنسخ ناقص.</p>
+      </div>
+      <div id="syncLiveBox" hidden>
+        <p class="note" id="syncState" style="margin:0 0 10px"></p>
+        <button class="btn-save" id="syncNowBtn">مزامنة دلوقتي</button>
+        <button class="mini ghost" id="syncOffBtn" style="margin-top:10px;width:100%">فصل التليفون ده</button>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="overlay" id="menuOverlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true">
     <div class="sheet-head">
@@ -915,6 +941,11 @@ body{padding-bottom:16px}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
         <span><span class="t">كلمة السر</span><br><span class="s">قفل البرنامج على الجهاز ده</span></span>
       </button>
+      <div class="drawer-sec">المزامنة</div>
+      <button class="menu-item" id="syncBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8" height="15" rx="2"/><rect x="13.5" y="5" width="8" height="15" rx="2"/><path d="M10.5 9.5h3"/><path d="M13.5 12.5h-3"/></svg>
+        <span><span class="t">مزامنة التليفونين</span><br><span class="s" id="syncSub">اربط التليفونين مرة واحدة عشان أي تعديل يوصل لوحده</span></span>
+      </button>
       <div class="drawer-sec">الإعدادات والنسخ</div>
       <button class="menu-item" id="costBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
@@ -929,7 +960,7 @@ body{padding-bottom:16px}
         <span><span class="t">استعادة من نسخة</span><br><span class="s">يضيف العطور والطلبات اللي في الملف، وبيحدّث الموجود</span></span>
       </button>
       <p class="note" style="margin-top:14px">
-        العطور والطلبات محفوظين على الجهاز ده لوحده، جوه البرنامج. مش بيترفعوا على الإنترنت ومش بيتزامنوا لوحدهم بين الأجهزة. لو مسحت بيانات المتصفح أو غيّرت الموبايل: نزّل نسخة احتياطية الأول، وبعدين استخدم «استعادة من نسخة» في الجهاز الجديد. النسخة الاحتياطية هي الطريقة الوحيدة لنقل البيانات بين الأجهزة.
+        العطور والطلبات محفوظين على الجهاز ده جوه البرنامج، ولو ربطت التليفونين من «مزامنة التليفونين» بيتزامنوا لوحدهم. النسخة الاحتياطية بتفضل احتياطك لو مسحت بيانات المتصفح أو غيّرت الموبايل.
       </p>
       <p class="note" style="margin-top:10px" id="storageNote"></p>
     </div>
@@ -1301,12 +1332,14 @@ function lsAll(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)||"[]"); }c
 function lsSave(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(items)); return true; }catch(e){ return false; } }
 
 function persist(item){
+  syncTouch();
   var i=items.findIndex(function(x){return x.id===item.id;});
   if(i>-1) items[i]=item; else items.push(item);
   if(useLS) return Promise.resolve(lsSave());
   return idbPut(item);
 }
 function removeItem(id){
+  syncMarkDel("perfumes",id);
   items=items.filter(function(x){return x.id!==id;});
   if(useLS) return Promise.resolve(lsSave());
   return idbDel(id);
@@ -1335,12 +1368,15 @@ function idbDelCost(id){
 function lsCosts(){ try{ return JSON.parse(localStorage.getItem(LS_COSTS)||"[]"); }catch(e){ return []; } }
 function lsSaveCosts(){ try{ localStorage.setItem(LS_COSTS,JSON.stringify(costs)); return true; }catch(e){ return false; } }
 function persistCost(o){
+  if(o) o.updatedAt=Date.now();
+  syncTouch();
   var i=costs.findIndex(function(x){return x.id===o.id;});
   if(i>-1) costs[i]=o; else costs.push(o);
   if(useLS) return Promise.resolve(lsSaveCosts());
   return idbPutCost(o);
 }
 function removeCost(id){
+  syncMarkDel("costs",id);
   costs=costs.filter(function(x){return x.id!==id;});
   if(useLS) return Promise.resolve(lsSaveCosts());
   return idbDelCost(id);
@@ -1731,12 +1767,12 @@ $("#saveBtn").addEventListener("click",function(){
     rec.sizes=formSizeList.slice();
     if(altRec) rec.alt=altRec;
     rec.fam=cls.fam; rec.time=cls.time; rec.mood=cls.mood; rec.shelf=cls.shelf; rec.notes=cls.notes; rec.notesArr=cls.notesArr; rec.notes=cls.notes; rec.top=cls.top; rec.heart=cls.heart; rec.base=cls.base; rec.season=cls.season; rec.gender=cls.gender;
-    if(formImageTouched) rec.image=formImage;
+    if(formImageTouched){ if(rec.image!==formImage) rec.imgAt=now; rec.image=formImage; }
     rec.auto="";
     rec.updatedAt=now;
   }else{
     rec={id:uid(),name:name,ratio:numOnly($("#fRatio").value),oil:numOnly($("#fOil").value),
-         prices:mergePrices(null),sizes:formSizeList.slice(),image:formImage,alt:altRec,
+         prices:mergePrices(null),sizes:formSizeList.slice(),image:formImage,alt:altRec,imgAt:formImage?now:0,
          fam:cls.fam,time:cls.time,mood:cls.mood,shelf:cls.shelf,notes:cls.notes,notesArr:cls.notesArr,notes:cls.notes,top:cls.top,heart:cls.heart,base:cls.base,season:cls.season,gender:cls.gender,
          createdAt:now,updatedAt:now};
   }
@@ -2028,12 +2064,15 @@ function lsOrders(){ try{ return JSON.parse(localStorage.getItem(LS_ORDERS)||"[]
 function lsSaveOrders(){ try{ localStorage.setItem(LS_ORDERS,JSON.stringify(orders)); return true; }catch(e){ return false; } }
 
 function persistOrder(o){
+  if(o&&!o.updatedAt) o.updatedAt=Date.now();
+  syncTouch();
   var i=orders.findIndex(function(x){return x.id===o.id;});
   if(i>-1) orders[i]=o; else orders.push(o);
   if(useLS) return Promise.resolve(lsSaveOrders());
   return idbPutOrder(o);
 }
 function removeOrder(id){
+  syncMarkDel("orders",id);
   orders=orders.filter(function(x){return x.id!==id;});
   if(useLS) return Promise.resolve(lsSaveOrders());
   return idbDelOrder(id);
@@ -2525,6 +2564,8 @@ function gAll(st){
   });
 }
 function gPut(st,o){
+  if(o&&o.id&&!o.updatedAt) o.updatedAt=Date.now();
+  if(st!==ST_APP) syncTouch();
   if(useLS){
     var a=lsGet(gKey(st),[]);
     var i=a.findIndex(function(x){return x.id===o.id;});
@@ -2539,6 +2580,7 @@ function gPut(st,o){
   });
 }
 function gDel(st,id){
+  if(st!==ST_APP) syncMarkDel(st,id);
   if(useLS){
     var a=lsGet(gKey(st),[]).filter(function(x){return x.id!==id;});
     lsSet(gKey(st),a); return Promise.resolve(true);
@@ -2550,7 +2592,7 @@ function gDel(st,id){
     }catch(e){ rej(e); }
   });
 }
-function saveCfg(){ return gPut(ST_APP,{id:"cfg",data:{loyaltyPer:CFG.loyaltyPer,loyaltyValue:CFG.loyaltyValue,pass:CFG.pass,sizes:SIZES}}); }
+function saveCfg(){ lsSet("suraqa_sync_setat",Date.now()); return gPut(ST_APP,{id:"cfg",data:{loyaltyPer:CFG.loyaltyPer,loyaltyValue:CFG.loyaltyValue,pass:CFG.pass,sizes:SIZES}}).then(function(r){ syncTouch(); return r; }); }
 
 /* ---- shared bits ---- */
 function statusChip(o){
@@ -3966,6 +4008,261 @@ function v4Mount(){
 }
 
 
+/* ================= two-phone sync (GitHub private repo) ================= */
+var SYNC_LS="suraqa_sync_v1", SYNC_DEL="suraqa_sync_del", SYNC_SETAT="suraqa_sync_setat";
+var SYNC={token:"",device:"",repo:"sqm-mgmt-eg/suraqa-sync",branch:"main",lastAt:0,busy:false,status:""};
+var syncDeb=null, syncSilent=false;
+function syncCfgObj(){ return lsGet(SYNC_LS,{})||{}; }
+function syncInit(){
+  var o=syncCfgObj();
+  SYNC.token=o.token||""; SYNC.device=o.device||""; SYNC.lastAt=o.lastAt||0;
+  if(!SYNC.device){ SYNC.device="d"+Math.random().toString(36).slice(2,10); syncSaveCfg(); }
+}
+function syncSaveCfg(){ lsSet(SYNC_LS,{token:SYNC.token,device:SYNC.device,lastAt:SYNC.lastAt}); }
+function syncOn(){ return !!SYNC.token; }
+function syncDelMap(){ return lsGet(SYNC_DEL,{})||{}; }
+function syncMarkDel(st,id){
+  if(!id||syncSilent) return;
+  var m=syncDelMap(); m[st+":"+id]=Date.now();
+  var ks=Object.keys(m);
+  if(ks.length>600){ ks.sort(function(a,b){return (m[a]||0)-(m[b]||0);}).slice(0,ks.length-600).forEach(function(k){delete m[k];}); }
+  lsSet(SYNC_DEL,m); syncTouch();
+}
+function syncB64e(str){
+  var b=new TextEncoder().encode(str), s="";
+  for(var i=0;i<b.length;i+=0x8000){ s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); }
+  return btoa(s);
+}
+function syncB64d(b64){
+  var s=atob(String(b64||"").replace(/[^A-Za-z0-9+/=]/g,"")), a=new Uint8Array(s.length);
+  for(var i=0;i<s.length;i++) a[i]=s.charCodeAt(i);
+  return new TextDecoder().decode(a);
+}
+function syncUrl(p){ return "https://api.github.com/repos/"+SYNC.repo+"/contents/"+p; }
+function syncHead(raw){
+  return {Authorization:"Bearer "+SYNC.token,
+    Accept: raw?"application/vnd.github.raw":"application/vnd.github+json",
+    "X-GitHub-Api-Version":"2022-11-28"};
+}
+function syncGet(path){
+  return fetch(syncUrl(path)+"?ref="+SYNC.branch,{headers:syncHead(false),cache:"no-store"}).then(function(r){
+    if(r.status===404) return null;
+    if(r.status===401||r.status===403) throw new Error("الكود مش مقبول أو مش عنده صلاحية");
+    if(!r.ok) throw new Error("github "+r.status);
+    return r.json();
+  }).then(function(j){
+    if(!j) return null;
+    if(j.content) return {sha:j.sha,text:syncB64d(j.content)};
+    return fetch(syncUrl(path)+"?ref="+SYNC.branch,{headers:syncHead(true),cache:"no-store"}).then(function(r2){
+      if(!r2.ok) throw new Error("github raw "+r2.status);
+      return r2.text().then(function(t){ return {sha:j.sha,text:t}; });
+    });
+  });
+}
+function syncPut(path,text,sha,msg){
+  var body={message:msg||("sync "+new Date().toISOString()),content:syncB64e(text),branch:SYNC.branch};
+  if(sha) body.sha=sha;
+  return fetch(syncUrl(path),{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},syncHead(false)),body:JSON.stringify(body)}).then(function(r){
+    if(r.ok) return r.json();
+    return r.text().then(function(t){ var e=new Error("github "+r.status); e.status=r.status; e.body=t; throw e; });
+  });
+}
+var SYNC_SETS=[["perfumes",function(){return items;}],["orders",function(){return orders;}],["costs",function(){return costs;}],
+  ["inv",function(){return inv;}],["sup",function(){return sups;}],["mfg",function(){return mfgs;}],["exp",function(){return exps;}],["mix",function(){return mixes;}]];
+function syncStoreName(key){ return {inv:ST_INV,sup:ST_SUP,mfg:ST_MFG,exp:ST_EXP,mix:ST_MIX}[key]; }
+function syncPerfumeOut(p){
+  var o={}; for(var k in p){ if(k==="image") continue; o[k]=p[k]; }
+  o.updatedAt=p.updatedAt||p.createdAt||0;
+  o.imgAt=p.image?(p.imgAt||p.updatedAt||0):0;
+  return o;
+}
+function syncSnapshot(){
+  var stores={}, dl=syncDelMap();
+  SYNC_SETS.forEach(function(s){
+    stores[s[0]]=s[1]().filter(function(r){return r&&r.id;}).map(function(r){
+      if(s[0]==="perfumes") return syncPerfumeOut(r);
+      var o=Object.assign({},r); o.updatedAt=o.updatedAt||o.createdAt||0; return o;
+    }).filter(function(o){
+      var d=dl[s[0]+":"+o.id]||0; return !(d && d>=(o.updatedAt||0));
+    });
+  });
+  return {v:1,at:Date.now(),device:SYNC.device,stores:stores,
+    settings:{loyaltyPer:CFG.loyaltyPer,loyaltyValue:CFG.loyaltyValue,sizes:SIZES},
+    settingsAt:lsGet(SYNC_SETAT,0)||0,del:syncDelMap()};
+}
+function syncWrite(key,rec){
+  if(key==="perfumes") return persist(rec);
+  if(key==="orders") return persistOrder(rec);
+  if(key==="costs") return persistCost(rec);
+  return gPut(syncStoreName(key),rec);
+}
+function syncDrop(key,id){
+  if(key==="perfumes") return removeItem(id);
+  if(key==="orders") return removeOrder(id);
+  if(key==="costs") return removeCost(id);
+  return gDel(syncStoreName(key),id);
+}
+function syncApply(remote){
+  var localDel=syncDelMap(), remoteDel=(remote&&remote.del)||{}, R=(remote&&remote.stores)||{};
+  var jobs=[], wanted=[];
+  syncSilent=true;
+  SYNC_SETS.forEach(function(s){
+    var key=s[0], local=s[1]();
+    var lmap={}, ids=[];
+    local.forEach(function(r){ if(r&&r.id){ lmap[r.id]=r; ids.push(r.id); } });
+    (R[key]||[]).forEach(function(r){
+      if(!r||!r.id) return;
+      var tomb=localDel[key+":"+r.id]||0;
+      if(tomb && tomb>=(r.updatedAt||0)) return;
+      var l=lmap[r.id];
+      if(!l){ lmap[r.id]=r; ids.push(r.id); jobs.push(["put",key,r.id]); }
+      else if((r.updatedAt||0)>(l.updatedAt||0)){ lmap[r.id]=r; jobs.push(["put",key,r.id]); }
+    });
+    Object.keys(remoteDel).forEach(function(k){
+      var i=k.indexOf(":"); if(i<0) return;
+      if(k.slice(0,i)!==key) return;
+      var id=k.slice(i+1), ts=remoteDel[k]||0;
+      var cur=lmap[id]; if(!cur) return;
+      if(ts>=(cur.updatedAt||0)){ delete lmap[id]; localDel[k]=ts; jobs.push(["del",key,id]); }
+    });
+    ids=ids.filter(function(id){
+      var rec=lmap[id]; if(!rec) return false;
+      var d=localDel[key+":"+id]||0;
+      return !(d && d>=(rec.updatedAt||0));
+    });
+    jobs.push(["sync",key,ids]);
+  });
+  // apply sequentially
+  var chain=Promise.resolve();
+  jobs.forEach(function(j){
+    chain=chain.then(function(){
+      if(j[0]==="del") return syncDrop(j[1],j[2]);
+      if(j[0]==="sync") return null;
+      var key=j[1], id=j[2];
+      var arr=SYNC_SETS.find(function(x){return x[0]===key;})[1]();
+      var l=arr.find(function(x){return x.id===id;});
+      var r=(R[key]||[]).find(function(x){return x.id===id;});
+      if(!r) return null;
+      if(key==="perfumes"){
+        var merged=Object.assign({},l||{},r);
+        if(l&&l.image&&(r.imgAt||0)<=(l.imgAt||0)) merged.image=l.image;
+        else if(r.imgAt){ merged.image=l?l.image:null; if(!l||(l.imgAt||0)<r.imgAt) wanted.push(r); }
+        return syncWrite(key,merged);
+      }
+      return syncWrite(key,Object.assign({},l||{},r));
+    });
+  });
+  // images newer on the other phone
+  wanted.forEach(function(r){
+    chain=chain.then(function(){
+      return syncGet("img/"+r.id+".json").then(function(f){
+        if(!f) return null;
+        var obj=JSON.parse(f.text);
+        if(!obj||!obj.image) return null;
+        var cur=items.find(function(x){return x.id===r.id;});
+        if(!cur) return null;
+        if((cur.imgAt||0)>(obj.at||0)) return null;
+        cur.image=obj.image; cur.imgAt=obj.at||Date.now();
+        return persist(cur);
+      }).catch(function(){ return null; });
+    });
+  });
+  lsSet(SYNC_DEL,localDel);
+  return chain.then(function(){ syncSilent=false; return true; }).catch(function(e){ syncSilent=false; throw e; });
+}
+function syncPushImages(remote){
+  var rem={};
+  ((remote&&remote.stores&&remote.stores.perfumes)||[]).forEach(function(p){ rem[p.id]=p.imgAt||0; });
+  var jobs=items.filter(function(p){ return p.image && (p.imgAt||p.updatedAt||0)>(rem[p.id]||0); });
+  var chain=Promise.resolve();
+  jobs.forEach(function(p){
+    chain=chain.then(function(){
+      return syncGet("img/"+p.id+".json").then(function(f){
+        var body=JSON.stringify({id:p.id,at:p.imgAt||p.updatedAt||Date.now(),image:p.image});
+        return syncPut("img/"+p.id+".json",body,f?f.sha:null,"image "+p.id);
+      });
+    });
+  });
+  return chain;
+}
+function syncPush(remoteSha,remote){
+  var local=syncSnapshot();
+  var same=!!remote && JSON.stringify(remote.stores||{})===JSON.stringify(local.stores) &&
+    JSON.stringify(remote.del||{})===JSON.stringify(local.del||{}) &&
+    JSON.stringify(remote.settings||{})===JSON.stringify(local.settings||{});
+  var p = (same && remoteSha) ? Promise.resolve(null) : syncPut("data.json",JSON.stringify(local),remoteSha,"sync "+SYNC.device);
+  return p.then(function(){ return syncPushImages(remote); });
+}
+function syncNow(reason){
+  if(!syncOn()||SYNC.busy) return Promise.resolve(false);
+  SYNC.busy=true; SYNC.status="بيزامن..."; syncPaint();
+  var remoteSha=null, remote=null;
+  return syncGet("data.json").then(function(f){
+    if(f){ remoteSha=f.sha; try{ remote=JSON.parse(f.text); }catch(e){ remote=null; } }
+    return syncApply(remote);
+  }).then(function(){
+    return syncPush(remoteSha,remote);
+  }).then(function(){
+    SYNC.lastAt=Date.now(); syncSaveCfg(); SYNC.status="متزامن";
+    render(); renderOrders(); if(typeof renderMixes==="function") try{ renderMixes(); }catch(e){}
+    SYNC.busy=false; syncPaint(); return true;
+  }).catch(function(e){
+    SYNC.status="مشكلة: "+(e&&e.message?e.message:"مش عارف أزامن");
+    SYNC.busy=false; syncPaint(); return false;
+  });
+}
+window.__syncNow=syncNow; window.__syncTouch=syncTouch;
+function syncTouch(){
+  if(!syncOn()) return;
+  clearTimeout(syncDeb);
+  syncDeb=setTimeout(function(){ syncNow("edit"); },3500);
+}
+function syncPaint(){
+  var sub=$("#syncSub"), st=$("#syncState");
+  if(sub){
+    if(!syncOn()) sub.textContent="اربط التليفونين مرة واحدة عشان أي تعديل يوصل لوحده";
+    else if(SYNC.busy) sub.textContent="بيزامن دلوقتي...";
+    else if(SYNC.lastAt) sub.textContent="آخر مزامنة "+syncAgo(SYNC.lastAt)+(SYNC.status&&SYNC.status.indexOf("مشكلة")===0?" · "+SYNC.status:"");
+    else sub.textContent="متصل، مستني أول مزامنة";
+  }
+  if(st) st.textContent=SYNC.status||"";
+  var live=$("#syncLiveBox"), pair=$("#syncPairBox");
+  if(live) live.hidden=!syncOn();
+  if(pair) pair.hidden=syncOn();
+}
+function syncAgo(ts){
+  var d=Math.max(0,Math.round((Date.now()-ts)/1000));
+  if(d<60) return "دلوقتي";
+  if(d<3600) return "من "+Math.round(d/60)+" دقيقة";
+  if(d<86400) return "من "+Math.round(d/3600)+" ساعة";
+  return "من "+Math.round(d/86400)+" يوم";
+}
+function syncBoot(){
+  syncInit(); syncPaint();
+  $("#syncBtn").addEventListener("click",function(){ syncPaint(); $("#syncOverlay").hidden=false; });
+  $("#syncClose").addEventListener("click",function(){ $("#syncOverlay").hidden=true; });
+  $("#syncOverlay").addEventListener("click",function(e){ if(e.target===this) this.hidden=true; });
+  $("#syncPairBtn").addEventListener("click",function(){
+    var v=($("#syncCode").value||"").trim();
+    if(!v){ toast("الصق كود الربط الأول"); return; }
+    SYNC.token=v; syncSaveCfg(); $("#syncCode").value="";
+    SYNC.status="بنجرب الكود..."; syncPaint();
+    syncNow("pair").then(function(ok){
+      toast(ok?"تم ربط التليفون":"الكود مش شغال، جرب تاني");
+      syncPaint();
+    });
+  });
+  $("#syncNowBtn").addEventListener("click",function(){ syncNow("manual").then(function(ok){ toast(ok?"تمت المزامنة":"حصلت مشكلة في المزامنة"); }); });
+  $("#syncOffBtn").addEventListener("click",function(){
+    SYNC.token=""; SYNC.lastAt=0; syncSaveCfg(); SYNC.status=""; syncPaint(); toast("اتفصل التليفون ده");
+  });
+  document.addEventListener("visibilitychange",function(){ if(!document.hidden&&syncOn()) syncNow("show"); });
+  window.addEventListener("focus",function(){ if(syncOn()) syncNow("focus"); });
+  window.addEventListener("online",function(){ if(syncOn()) syncNow("online"); });
+  setInterval(function(){ if(syncOn()&&!document.hidden&&navigator.onLine!==false) syncNow("tick"); },90000);
+  if(syncOn()) setTimeout(function(){ syncNow("boot"); },1200);
+}
+
 /* ---------- boot ---------- */
 function boot(){
   var splash=$("#splash");
@@ -3999,6 +4296,7 @@ function boot(){
     watchDigits();
     render(); renderOrders(); renderReports();
     showTab("p");
+    syncBoot();
     setTimeout(hideSplash,520);
     if(CFG.pass) lockShow();
     var swOK = location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1";
