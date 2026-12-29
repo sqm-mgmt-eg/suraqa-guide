@@ -514,6 +514,9 @@ body{padding-bottom:78px}
 .card-mid .sizes{flex:1;min-width:0}
 .nb-mini{flex:0 0 96px;background:none;border:0;padding:0;cursor:pointer;align-self:center;font-family:inherit}
 .nb-mini:active{transform:scale(.97)}
+.nb-tile{flex:0 0 125px;width:125px;height:125px;background:none;border:0;padding:0;cursor:pointer;align-self:center;border-radius:16px;overflow:hidden;position:relative}
+.nb-tile img{width:100%;height:100%;object-fit:cover;display:block;border-radius:16px;border:1px solid rgba(230,182,133,.85)}
+.nb-tile:active{transform:scale(.98)}
 .legacyhint{font-size:12px;color:#6b6b6b;line-height:1.6;margin:-4px 0 10px;padding:8px 10px;background:rgba(230,182,133,.16);border-radius:10px}
 
 /* ---- perfume assistant ---- */
@@ -1407,6 +1410,7 @@ function altRowHTML(p){
   '</div>';
 }
 function cardHTML(p){
+  var tile = (p.image && String(p.image).indexOf("ptile/")===0) ? p.image : null;
   var img = p.image
     ? '<img src="'+p.image+'" alt="'+esc(p.name)+'" loading="lazy">'
     : SVG_BOTTLE;
@@ -1424,7 +1428,7 @@ function cardHTML(p){
   if(p.oil) cls.push('<span class="mchip"><i>زيت</i><b>'+esc(p.oil)+'</b><i>ج.م</i></span>');
   return '<article class="card" data-card="'+p.id+'">'+
     '<div class="card-top">'+
-      '<div class="thumb'+(p.image?' hasimg':'')+'" data-view="'+p.id+'" role="button" tabindex="0" aria-label="تكبير صورة العطر">'+img+(p.image?'<span class="zoombadge" aria-hidden="true">⤢</span>':'')+'</div>'+
+      (tile?'':'<div class="thumb'+(p.image?' hasimg':'')+'" data-view="'+p.id+'" role="button" tabindex="0" aria-label="تكبير صورة العطر">'+img+(p.image?'<span class="zoombadge" aria-hidden="true">⤢</span>':'')+'</div>')+
       '<div class="meta">'+
         '<div class="nrow">'+
           '<h2 class="pname" title="'+esc(p.name)+'">'+esc(p.name)+'</h2>'+
@@ -1438,7 +1442,9 @@ function cardHTML(p){
     (cls.length?'<div class="pcls pcls-full">'+cls.join("")+'</div>':'')+
     '<div class="sizes-title">أسعار الأحجام</div>'+
     '<div class="card-mid"><div class="sizes">'+sizes+'</div>'+
-      (noteBottleHTML(p,true)?'<button class="nb-mini" type="button" data-notes="'+p.id+'" aria-label="نوتات العطر">'+noteBottleHTML(p,true)+'</button>':'')+
+      (tile
+        ? '<button class="nb-tile" type="button" data-view="'+p.id+'" aria-label="تكبير صورة العطر ونوتاته"><img src="'+esc(tile)+'" alt="'+esc(p.name)+'" loading="lazy"></button>'
+        : (noteBottleHTML(p,true)?'<button class="nb-mini" type="button" data-notes="'+p.id+'" aria-label="نوتات العطر">'+noteBottleHTML(p,true)+'</button>':''))+
     '</div>'+
   '</article>';
 }
@@ -1536,13 +1542,16 @@ function syncRatioChips(){
     b.classList.toggle("on", b.textContent===v+"%");
   });
 }
-var PMAP={"سترونجر ويز يو": "pimg/01.jpg", "الثاير": "pimg/02.jpg", "سترونجر ويز يو انستنلي": "pimg/03.jpg", "مضاوي": "pimg/04.jpg", "خمره قهوه": "pimg/05.jpg", "بيانكو لاتيه": "pimg/06.jpg", "بلاك ليكسس": "pimg/07.jpg", "bmw": "pimg/08.jpg", "بربري هير": "pimg/09.jpg", "اكوا دي چيو": "pimg/10.jpg", "يارا كاندي": "pimg/11.jpg", "مسك الرمان": "pimg/12.jpg", "ابل چوسي": "pimg/13.jpg", "ايربابورا": "pimg/14.jpg", "التراميل": "pimg/15.jpg", "اولمبيا": "pimg/16.jpg", "سيلفر سنت": "pimg/17.jpg", "لاكوست اسنشال": "pimg/18.jpg", "لاكوست وايت": "pimg/19.jpg", "كريد افينتوس": "pimg/20.jpg", "امجنيشن": "pimg/21.jpg", "ناكسوس": "pimg/22.jpg", "كريد سيلفر": "pimg/23.jpg", "انجل شير": "pimg/24.jpg", "ميجامير": "pimg/25.jpg", "جود اوف فاير": "pimg/26.jpg", "كوكو فانيليا": "pimg/27.jpg", "كلمات": "pimg/28.jpg", "خمره دخان": "pimg/29.jpg", "بربوس 50": "pimg/30.jpg", "لاميل لا برفيوم": "pimg/31.jpg", "لاميل الكسير": "pimg/32.jpg", "امبريال فالي": "pimg/33.jpg", "مسك غزل بنات": "pimg/34.jpg", "جواد الليل": "pimg/35.jpg"};
+var PMAP={"سترونجر ويز يو": "ptile/01.jpg", "الثاير": "ptile/02.jpg", "سترونجر ويز يو انستنلي": "ptile/03.jpg", "مضاوي": "ptile/04.jpg", "خمره قهوه": "ptile/05.jpg", "بيانكو لاتيه": "ptile/06.jpg", "بلاك ليكسس": "ptile/07.jpg", "bmw": "ptile/08.jpg", "بربري هير": "ptile/09.jpg", "اكوا دي چيو": "ptile/10.jpg", "يارا كاندي": "ptile/11.jpg", "مسك الرمان": "ptile/12.jpg", "ابل چوسي": "ptile/13.jpg", "ايربابورا": "ptile/14.jpg", "التراميل": "ptile/15.jpg", "اولمبيا": "ptile/16.jpg", "سيلفر سنت": "ptile/17.jpg", "لاكوست اسنشال": "ptile/18.jpg", "لاكوست وايت": "ptile/19.jpg", "كريد افينتوس": "ptile/20.jpg", "امجنيشن": "ptile/21.jpg", "ناكسوس": "ptile/22.jpg", "كريد سيلفر": "ptile/23.jpg", "انجل شير": "ptile/24.jpg", "ميجامير": "ptile/25.jpg", "جود اوف فاير": "ptile/26.jpg", "كوكو فانيليا": "ptile/27.jpg", "كلمات": "ptile/28.jpg", "خمره دخان": "ptile/29.jpg", "بربوس 50": "ptile/30.jpg", "لاميل لا برفيوم": "ptile/31.jpg", "لاميل الكسير": "ptile/32.jpg", "امبريال فالي": "ptile/33.jpg", "مسك غزل بنات": "ptile/34.jpg", "جواد الليل": "ptile/35.jpg"};
 function applyPerfumeImages(){
   var n=0;
   items.forEach(function(p){
-    if(!p||p.image||p.imgOff) return;
+    if(!p) return;
     var f=PMAP[norm(p.name)];
     if(!f) return;
+    if(p.image===f) return;
+    if(p.image && p.image.indexOf("pimg/")!==0) return;
+    if(!p.image && p.imgOff) return;
     p.image=f; p.imgAt=Date.now(); p.updatedAt=Date.now(); n++;
     try{ persist(p); }catch(e){}
   });
