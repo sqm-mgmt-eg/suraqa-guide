@@ -1,5 +1,5 @@
-const V='suraqa-guide-v45';
-const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
+const V='suraqa-guide-v46';
+const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','./pimg/01.jpg','./pimg/02.jpg','./pimg/03.jpg','./pimg/04.jpg','./pimg/05.jpg','./pimg/06.jpg','./pimg/07.jpg','./pimg/08.jpg','./pimg/09.jpg','./pimg/10.jpg','./pimg/11.jpg','./pimg/12.jpg','./pimg/13.jpg','./pimg/14.jpg','./pimg/15.jpg','./pimg/16.jpg','./pimg/17.jpg','./pimg/18.jpg','./pimg/19.jpg','./pimg/20.jpg','./pimg/21.jpg','./pimg/22.jpg','./pimg/23.jpg','./pimg/24.jpg','./pimg/25.jpg','./pimg/26.jpg','./pimg/27.jpg','./pimg/28.jpg','./pimg/29.jpg','./pimg/30.jpg','./pimg/31.jpg','./pimg/32.jpg','./pimg/33.jpg','./pimg/34.jpg','./pimg/35.jpg'];
 
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(V).then(function(c){ return c.addAll(FILES); }).then(function(){ return self.skipWaiting(); }));

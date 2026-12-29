@@ -1536,6 +1536,18 @@ function syncRatioChips(){
     b.classList.toggle("on", b.textContent===v+"%");
   });
 }
+var PMAP={"سترونجر ويز يو": "pimg/01.jpg", "الثاير": "pimg/02.jpg", "سترونجر ويز يو انستنلي": "pimg/03.jpg", "مضاوي": "pimg/04.jpg", "خمره قهوه": "pimg/05.jpg", "بيانكو لاتيه": "pimg/06.jpg", "بلاك ليكسس": "pimg/07.jpg", "bmw": "pimg/08.jpg", "بربري هير": "pimg/09.jpg", "اكوا دي چيو": "pimg/10.jpg", "يارا كاندي": "pimg/11.jpg", "مسك الرمان": "pimg/12.jpg", "ابل چوسي": "pimg/13.jpg", "ايربابورا": "pimg/14.jpg", "التراميل": "pimg/15.jpg", "اولمبيا": "pimg/16.jpg", "سيلفر سنت": "pimg/17.jpg", "لاكوست اسنشال": "pimg/18.jpg", "لاكوست وايت": "pimg/19.jpg", "كريد افينتوس": "pimg/20.jpg", "امجنيشن": "pimg/21.jpg", "ناكسوس": "pimg/22.jpg", "كريد سيلفر": "pimg/23.jpg", "انجل شير": "pimg/24.jpg", "ميجامير": "pimg/25.jpg", "جود اوف فاير": "pimg/26.jpg", "كوكو فانيليا": "pimg/27.jpg", "كلمات": "pimg/28.jpg", "خمره دخان": "pimg/29.jpg", "بربوس 50": "pimg/30.jpg", "لاميل لا برفيوم": "pimg/31.jpg", "لاميل الكسير": "pimg/32.jpg", "امبريال فالي": "pimg/33.jpg", "مسك غزل بنات": "pimg/34.jpg", "جواد الليل": "pimg/35.jpg"};
+function applyPerfumeImages(){
+  var n=0;
+  items.forEach(function(p){
+    if(!p||p.image||p.imgOff) return;
+    var f=PMAP[norm(p.name)];
+    if(!f) return;
+    p.image=f; p.imgAt=Date.now(); p.updatedAt=Date.now(); n++;
+    try{ persist(p); }catch(e){}
+  });
+  return n;
+}
 function perfumeSizes(p){
   if(p&&Array.isArray(p.sizes)&&p.sizes.length) return p.sizes.slice();
   return SIZES.slice();
@@ -1779,7 +1791,7 @@ $("#saveBtn").addEventListener("click",function(){
     rec.sizes=formSizeList.slice();
     if(altRec) rec.alt=altRec;
     rec.fam=cls.fam; rec.time=cls.time; rec.mood=cls.mood; rec.shelf=cls.shelf; rec.notes=cls.notes; rec.notesArr=cls.notesArr; rec.notes=cls.notes; rec.top=cls.top; rec.heart=cls.heart; rec.base=cls.base; rec.season=cls.season; rec.gender=cls.gender;
-    if(formImageTouched){ if(rec.image!==formImage) rec.imgAt=now; rec.image=formImage; }
+    if(formImageTouched){ if(rec.image!==formImage) rec.imgAt=now; rec.image=formImage; rec.imgOff=formImage?0:1; }
     rec.auto="";
     rec.updatedAt=now;
   }else{
@@ -4329,6 +4341,7 @@ function boot(){
     purgeCustomers();
     v4Mount();
     watchDigits();
+    applyPerfumeImages();
     render(); renderOrders(); renderReports();
     showTab("p");
     syncBoot();
