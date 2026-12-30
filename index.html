@@ -145,6 +145,13 @@ header.brand .tag{
 .chip b{font-weight:800;color:var(--green)}
 .chip span{color:var(--muted);font-weight:600}
 .card-actions{display:flex;flex-direction:row;gap:5px;flex:0 0 auto;align-items:center}
+.card-side{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:0 0 auto}
+.cstats{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.cstat{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;
+  background:var(--ivory);border:1px solid rgba(230,182,133,.75);border-radius:7px;padding:1px 5px}
+.cstat i{font-style:normal;font-size:9px;font-weight:700;color:var(--muted)}
+.cstat b{font-size:11px;font-weight:800;color:var(--green)}
+.cstat b.na{color:#b9b0a2}
 .icon-btn{
   width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
   border:1px solid rgba(230,182,133,.6);color:var(--green);background:var(--ivory);
@@ -1424,8 +1431,8 @@ function cardHTML(p){
   var cls=[];
   if(p.gender) cls.push('<span class="mchip"><b>'+esc(p.gender)+'</b></span>');
   if(p.season) cls.push('<span class="mchip"><b>'+esc(p.season)+'</b></span>');
-  if(p.ratio) cls.push('<span class="mchip"><i>تشغيل</i><b>'+esc(p.ratio)+'%</b></span>');
-  if(p.oil) cls.push('<span class="mchip"><i>زيت</i><b>'+esc(p.oil)+'</b><i>ج.م</i></span>');
+  var stats='<span class="cstat"><i>تشغيل</i>'+(p.ratio?'<b>'+esc(p.ratio)+'%</b>':'<b class="na">—</b>')+'</span>'+
+    '<span class="cstat"><i>الجرام</i>'+(p.oil?'<b>'+esc(p.oil)+'</b><i>ج.م</i>':'<b class="na">—</b>')+'</span>';
   return '<article class="card" data-card="'+p.id+'">'+
     '<div class="card-top">'+
       (tile
@@ -1435,13 +1442,16 @@ function cardHTML(p){
         '<div class="nrow">'+
           '<h2 class="pname" title="'+esc(p.name)+'">'+esc(p.name)+'</h2>'+
         '</div>'+
+        (cls.length?'<div class="pcls">'+cls.join("")+'</div>':'')+
       '</div>'+
-      '<div class="card-actions">'+
-        '<button class="icon-btn" data-edit="'+p.id+'" aria-label="تعديل">'+SVG_EDIT+'</button>'+
-        '<button class="icon-btn del" data-del="'+p.id+'" aria-label="حذف">'+SVG_TRASH+'</button>'+
+      '<div class="card-side">'+
+        '<div class="card-actions">'+
+          '<button class="icon-btn" data-edit="'+p.id+'" aria-label="تعديل">'+SVG_EDIT+'</button>'+
+          '<button class="icon-btn del" data-del="'+p.id+'" aria-label="حذف">'+SVG_TRASH+'</button>'+
+        '</div>'+
+        (stats?'<div class="cstats">'+stats+'</div>':'')+
       '</div>'+
     '</div>'+
-    (cls.length?'<div class="pcls pcls-full">'+cls.join("")+'</div>':'')+
     '<div class="sizes-title">أسعار الأحجام</div>'+
     '<div class="card-mid"><div class="sizes">'+sizes+'</div>'+
       (tile?'':(noteBottleHTML(p,true)?'<button class="nb-mini" type="button" data-notes="'+p.id+'" aria-label="نوتات العطر">'+noteBottleHTML(p,true)+'</button>':''))+
