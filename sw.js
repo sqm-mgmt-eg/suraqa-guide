@@ -1,4 +1,4 @@
-const V='suraqa-guide-v50';
+const V='suraqa-guide-v51';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','./ptile/01.jpg','./ptile/02.jpg','./ptile/03.jpg','./ptile/04.jpg','./ptile/05.jpg','./ptile/06.jpg','./ptile/07.jpg','./ptile/08.jpg','./ptile/09.jpg','./ptile/10.jpg','./ptile/11.jpg','./ptile/12.jpg','./ptile/13.jpg','./ptile/14.jpg','./ptile/15.jpg','./ptile/16.jpg','./ptile/17.jpg','./ptile/18.jpg','./ptile/19.jpg','./ptile/20.jpg','./ptile/21.jpg','./ptile/22.jpg','./ptile/23.jpg','./ptile/24.jpg','./ptile/25.jpg','./ptile/26.jpg','./ptile/27.jpg','./ptile/28.jpg','./ptile/29.jpg','./ptile/30.jpg','./ptile/31.jpg','./ptile/32.jpg','./ptile/33.jpg','./ptile/34.jpg','./ptile/35.jpg'];
 
 self.addEventListener('install',function(e){
