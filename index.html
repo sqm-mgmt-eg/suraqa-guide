@@ -514,8 +514,8 @@ body{padding-bottom:78px}
 .card-mid .sizes{flex:1;min-width:0}
 .nb-mini{flex:0 0 96px;background:none;border:0;padding:0;cursor:pointer;align-self:center;font-family:inherit}
 .nb-mini:active{transform:scale(.97)}
-.nb-tile{flex:0 0 125px;width:125px;height:125px;background:none;border:0;padding:0;cursor:pointer;align-self:center;border-radius:16px;overflow:hidden;position:relative}
-.nb-tile img{width:100%;height:100%;object-fit:cover;display:block;border-radius:16px;border:1px solid rgba(230,182,133,.85)}
+.nb-tile{flex:0 0 100px;width:100px;height:100px;background:none;border:0;padding:0;cursor:pointer;align-self:center;border-radius:14px;overflow:hidden;position:relative}
+.nb-tile img{width:100%;height:100%;object-fit:cover;display:block;border-radius:14px;border:1px solid rgba(230,182,133,.85)}
 .nb-tile:active{transform:scale(.98)}
 .legacyhint{font-size:12px;color:#6b6b6b;line-height:1.6;margin:-4px 0 10px;padding:8px 10px;background:rgba(230,182,133,.16);border-radius:10px}
 
@@ -1428,7 +1428,9 @@ function cardHTML(p){
   if(p.oil) cls.push('<span class="mchip"><i>زيت</i><b>'+esc(p.oil)+'</b><i>ج.م</i></span>');
   return '<article class="card" data-card="'+p.id+'">'+
     '<div class="card-top">'+
-      (tile?'':'<div class="thumb'+(p.image?' hasimg':'')+'" data-view="'+p.id+'" role="button" tabindex="0" aria-label="تكبير صورة العطر">'+img+(p.image?'<span class="zoombadge" aria-hidden="true">⤢</span>':'')+'</div>')+
+      (tile
+        ? '<button class="nb-tile" type="button" data-view="'+p.id+'" aria-label="تكبير صورة العطر ونوتاته"><img src="'+esc(tile)+'" alt="'+esc(p.name)+'" loading="lazy"></button>'
+        : '<div class="thumb'+(p.image?' hasimg':'')+'" data-view="'+p.id+'" role="button" tabindex="0" aria-label="تكبير صورة العطر">'+img+(p.image?'<span class="zoombadge" aria-hidden="true">⤢</span>':'')+'</div>')+
       '<div class="meta">'+
         '<div class="nrow">'+
           '<h2 class="pname" title="'+esc(p.name)+'">'+esc(p.name)+'</h2>'+
@@ -1442,9 +1444,7 @@ function cardHTML(p){
     (cls.length?'<div class="pcls pcls-full">'+cls.join("")+'</div>':'')+
     '<div class="sizes-title">أسعار الأحجام</div>'+
     '<div class="card-mid"><div class="sizes">'+sizes+'</div>'+
-      (tile
-        ? '<button class="nb-tile" type="button" data-view="'+p.id+'" aria-label="تكبير صورة العطر ونوتاته"><img src="'+esc(tile)+'" alt="'+esc(p.name)+'" loading="lazy"></button>'
-        : (noteBottleHTML(p,true)?'<button class="nb-mini" type="button" data-notes="'+p.id+'" aria-label="نوتات العطر">'+noteBottleHTML(p,true)+'</button>':''))+
+      (tile?'':(noteBottleHTML(p,true)?'<button class="nb-mini" type="button" data-notes="'+p.id+'" aria-label="نوتات العطر">'+noteBottleHTML(p,true)+'</button>':''))+
     '</div>'+
   '</article>';
 }
